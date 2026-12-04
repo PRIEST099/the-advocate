@@ -91,6 +91,9 @@ const ALL_TYPES: ArgType[] = [
   'VULNERABILITY',
   'EVIDENCE_GAP',
   'FAVOURABLE_LATER',
+  'RENEWAL_CHANGE',
+  'MISREP_REMEDY',
+  'EXCLUSION_UNPROVEN',
 ];
 
 /** A pack whose templates print every variable the rules supply, so tests can read them back. */

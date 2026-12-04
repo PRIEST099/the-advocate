@@ -93,6 +93,15 @@ A control has one edition, and that edition contains the term. So the four rules
 
 The protocol says "139 decisions screened for test 1". That is the number of distinct decisions. Test 1's `screening.json` has 142 rows because three decisions were listed by two finders.
 
+## Reproducing after later engine changes
+
+The engine has changed since this test (engine 1.2 added two arguments). To reproduce these predictions exactly, check out the tag at this test's seal; the fingerprint then matches `SEAL.json`:
+
+```bash
+git checkout fos2-seal
+cd apps/advocate && npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts
+```
+
 ## Every case
 
 | Decision | Group | Product | Ombudsman | Score | Arguments raised | Result |

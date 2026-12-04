@@ -35,8 +35,11 @@ export const GALLERY: GalleryItem[] = [
   { app: 'adv', src: 'live/adv-08-rovo.png', w: 660, h: 1000, title: '8. Ask The Advocate in Rovo Chat', caption: 'Asked to check the decline letter, the agent answers from the case: clause 4.7 first appears in E4, the customer is bound by E3.' },
   { app: 'adv', src: 'live/adv-07-letter.png', w: 1150, h: 560, title: '9. Read the decline letter before it goes out', caption: 'The quoted words are matched against every edition: they are in E4, not in E3. One click fills the review facts.' },
   { app: 'adv', src: 'live/adv-09-search.png', w: 1180, h: 690, title: '10. Case reviews in the Teamwork Graph', caption: 'The connector writes each review as a Document, visible only to people on the case; Rovo Search finds it.' },
+  { app: 'adv', src: 'live/adv-10-confirm.png', w: 658, h: 690, title: '11. One write through Rovo, confirmed first', caption: 'The handler gives their own reason; Rovo shows “Please review → Answer argument” before anything is recorded.' },
+  { app: 'adv', src: 'live/adv-11-rebutted.png', w: 1160, h: 800, title: '12. Recorded as the handler, under the panel’s rules', caption: 'Argument 3 is rebutted with the handler’s words; Jira still refuses the decline while 1 and 2 are unanswered.' },
+  { app: 'adv', src: 'live/adv-12-commits.png', w: 1800, h: 850, title: '13. The order is in the public git history', caption: 'Each sealed test: the seal (cases, labels, hashes), then the engine’s predictions, then the score.' },
   {
-    app: 'adv', src: '', w: 0, h: 0, title: '11. Tested blind on 48 real ombudsman decisions',
+    app: 'adv', src: '', w: 0, h: 0, title: '14. Tested blind on 48 real ombudsman decisions',
     caption: 'Cases, labels and hashes committed before the engine ran, then predictions, then scores. Every case, miss and false alarm is published.',
     stats: {
       head: ['', 'Test 1 (engine 1.0)', 'Test 2 (engine 1.1, fresh)'],

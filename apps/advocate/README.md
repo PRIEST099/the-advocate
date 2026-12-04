@@ -33,7 +33,7 @@ Layout:
 src/core/      types.ts (frozen contract), dates, normalize, hash, ports (type-only)
   terms/       parse/render edition pages, build the terms index, resolve the edition in force
   diff/        tokenize, word diff, clause diff
-  rules/       the nine argument rules
+  rules/       the ten argument rules
   review/      runReview, risk, fingerprint, carryForward
   state/       argument and review state machines, the decline gate
   report/      backtest, outcomes, board pack, customer paragraph

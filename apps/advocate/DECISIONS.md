@@ -197,3 +197,18 @@ Rovo Search rendered the case review's connector icon as `<img src="resource:adv
 image: it uses the manifest's `icons` strings as-is (Atlassian's manifest reference shows URLs). `base.yml` now carries
 the same SVGs as `data:image/svg+xml;base64,…` URIs; the manifest test derives the expected value from `assets/`. The
 connect instruction on the Admin page and in Preflight now follows the real admin path (Connectors → Add connector).
+
+## M6-9. Engine 1.2: the gaps sealed test 2 named (Dec 4 2026)
+Sealed test 2 (`evaluation/fos2`) named two gaps and one source of false alarms. Engine 1.2 addresses each one. These changes are **not** re-scored on tests 1 or 2. They are judged only on test 3, which is sealed after this change.
+- **Misrepresentation remedy.** New fact `misrepresentationRemedy`. When it is set, an absent clause is argued as `MISREP_REMEDY` (weight 30) instead of `CLAUSE_ABSENT` (weight 60).
+  - It is kept **decisive**, so a rebuttal still needs evidence, four-eyes still applies and conceding it still blocks the decline. A handler who ticks the box cannot soften the gate. This was the review's main finding.
+  - Its wording follows the 2012 Act's tests: reasonable care, the term would have been added, and the claim falls within it.
+  - Scope: only an absent clause.
+  - It is hidden from the Teamwork Graph document, as VULNERABILITY is, because it is an allegation against the customer.
+- **`EXCLUSION_UNPROVEN`** (weight 25, not decisive). It fires when the cited clause reads as an exclusion, the decision asserts facts, and no evidence is on file.
+  - A renewal notice does not count as evidence here.
+  - It never double counts with `EVIDENCE_GAP`.
+  - The template says "reads as an exclusion" because the test is on wording.
+  - The argKey uses the sorted facts, with a hash suffix for facts the key would change (F-012).
+- **A renewal notice answers `RENEWAL_CHANGE`.** The evidence kind `renewal-notice` is matched after normalising, so "Renewal notice" also counts. The panel's evidence hint names it.
+- The complaints pack wording now uses "term", "version" and "the response" throughout, including `RENEWAL_CHANGE`.

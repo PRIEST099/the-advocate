@@ -27,6 +27,8 @@ export const TEMPLATE_PLACEHOLDERS: Readonly<Record<ArgType, readonly string[]>>
   EVIDENCE_GAP: [...BASE_PLACEHOLDERS, 'fact', 'kind'],
   FAVOURABLE_LATER: [...BASE_PLACEHOLDERS, 'words'],
   RENEWAL_CHANGE: [...BASE_PLACEHOLDERS, 'previousEditionId', 'agreedOn', 'change'],
+  MISREP_REMEDY: [...BASE_PLACEHOLDERS],
+  EXCLUSION_UNPROVEN: [...BASE_PLACEHOLDERS, 'facts'],
 };
 
 // Templates are filled with the report package's renderTemplate (the one template grammar in the core);

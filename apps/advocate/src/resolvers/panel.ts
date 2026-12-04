@@ -104,6 +104,7 @@ export function factsFromPayload(p: unknown): FactsInput | null {
     assertedFacts: list(o.assertedFacts, 20),
     evidenceKinds: list(o.evidenceKinds, 20),
     vulnerable: o.vulnerable === true,
+    ...(o.misrepresentationRemedy === true ? { misrepresentationRemedy: true } : {}),
     amountMinor: Number.isSafeInteger(amount) && amount >= 0 ? amount : 0,
   };
   const optional: [keyof CaseFacts, string | undefined][] = [

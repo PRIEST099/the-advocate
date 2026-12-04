@@ -21,6 +21,7 @@ const FINGERPRINT_FIELDS: Record<Exclude<keyof CaseFacts, 'issueKey'>, true> = {
   assertedFacts: true,
   evidenceKinds: true,
   vulnerable: true,
+  misrepresentationRemedy: true,
   amountMinor: true,
   currency: true,
 };

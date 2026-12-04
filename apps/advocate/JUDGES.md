@@ -18,7 +18,7 @@
 - **What an error costs.** In the app, a false alarm costs the handler one written answer. A miss can cost the customer their claim.
 - **Who did the work.** The finders, encoders, labeller and verifiers were AI agents briefed outcome-blind. Their briefs are published (`evaluation/fos*/agent-briefs.js`), and so is every disclosure.
 - **How to read the numbers.** The labels come from outside decisions, not a test set we wrote. The rounds are small, so treat every rate as rough.
-- **Reproduce:** `npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts`.
+- **Reproduce** at the round's seal, because the engine has moved on since: `git checkout fos2-seal`, then in `apps/advocate`: `npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts`. Use `fos1-seal` and `evaluation/fos` for round 1.
 
 ## Install
 
@@ -53,8 +53,8 @@ A number from 0 to 99 that combines the hand-set weights of the arguments not ye
 
 - **Forge only:** UI Kit issue panel, admin page and project page, Forge SQL and KVS, async jobs, a **Jira workflow validator** on "Declined", an issue-updated trigger, issue properties with **JQL aliases** (`advocateRisk`, `advocateUnanswered`, `advocateState`), a read-only **Overturn risk** custom field (shown as N/100), Confluence page history as the source of truth for terms, Rovo agent, actions and MCP, a **Teamwork Graph connector** (writes only once connected), and a graph read of the Atlassian teams of the people on a case.
 - **The Teamwork Graph read changes a decision:** the independence (four-eyes) check flags a rebuttal made by the proposer, or by someone who shares an Atlassian team with the proposer, records it in the audit trail and, in a project set to **Blocking**, makes Jira refuse "Declined" until someone independent answers. A graph error never blocks: the panel says "Independence not checked (Teamwork Graph unavailable)".
-- **A deterministic engine:** nine argument rules (clause absent, clause changed, silent edit, ambiguous term, precedent, vulnerability, evidence gap, a kinder later wording, and a clause that came in or changed at the last renewal), each with a written reason and a weight. The edition that binds is the one in force when the customer took out or last renewed cover. No LLM decides an outcome.
-- **Tests:** 1,115 automated tests (unit, property-based, a 20-trap suite that also runs inside Forge as the admin self-test, the golden CLM-1 review, the backtest headline, the demo replay and the independence check with a fake graph).
+- **A deterministic engine:** ten argument rules (clause absent, clause changed, silent edit, ambiguous term, precedent, vulnerability, evidence gap, a kinder later wording, a clause that came in or changed at the last renewal, and an exclusion relied on with nothing on file), each with a written reason and a weight. A term applied because of a misrepresentation is argued as a remedy to justify, not as decisive (engine 1.2). The edition that binds is the one in force when the customer took out or last renewed cover. No LLM decides an outcome.
+- **Tests:** 1,125 automated tests (unit, property-based, a 20-trap suite that also runs inside Forge as the admin self-test, the golden CLM-1 review, the backtest headline, the demo replay and the independence check with a fake graph).
 
 ## Why each permission
 

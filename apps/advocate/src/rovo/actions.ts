@@ -30,6 +30,8 @@ const TYPE_LABEL: Record<string, string> = {
   EVIDENCE_GAP: 'Evidence the decline needs is missing',
   FAVOURABLE_LATER: 'A kinder later wording applies to everyone',
   RENEWAL_CHANGE: 'Cover changed at renewal: was the change made clear?',
+  MISREP_REMEDY: 'Term applied after a misrepresentation: careless, and would it have been added?',
+  EXCLUSION_UNPROVEN: 'Exclusion relied on, nothing on file shows it applies',
 };
 
 async function resolveIssue(payload: ActionPayload, read: UserRead): Promise<IssueRef | string> {

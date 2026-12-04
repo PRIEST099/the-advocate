@@ -23,6 +23,6 @@ An Atlassian Forge app for insurance claims: before a claim is declined, it buil
 - **What an error costs.** In the app, a false alarm costs the handler one written answer. A miss can cost the customer their claim.
 - **Who did the work.** The finders, encoders, labeller and verifiers were AI agents briefed outcome-blind. Their briefs are published (`apps/advocate/evaluation/fos*/agent-briefs.js`), and so is every disclosure.
 - **How to read the numbers.** The labels come from outside decisions, not a test set we wrote. The rounds are small, so treat every rate as rough.
-- **Reproduce:** in `apps/advocate`: `npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts`.
+- **Reproduce** at the round's seal, because the engine has moved on since: `git checkout fos2-seal`, then in `apps/advocate`: `npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts`. Use `fos1-seal` and `evaluation/fos` for round 1.
 
 Privacy: [PRIVACY.md](PRIVACY.md).

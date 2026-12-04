@@ -22,7 +22,7 @@
 - **What an error costs.** In the app, a false alarm costs the handler one written answer. A miss can cost the customer their claim.
 - **Who did the work.** The finders, encoders, labeller and verifiers were AI agents briefed outcome-blind. Their briefs are published (`evaluation/fos*/agent-briefs.js`), and so is every disclosure.
 - **How to read the numbers.** The labels come from outside decisions, not a test set we wrote. The rounds are small, so treat every rate as rough.
-- **Reproduce:** `npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts`.
+- **Reproduce** at the round's seal, because the engine has moved on since: `git checkout fos2-seal`, then in `apps/advocate`: `npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts`. Use `fos1-seal` and `evaluation/fos` for round 1.
 
 ## Inspiration
 Policy wording changes over time, and each version is an edition. What binds a customer is the edition they agreed to when they took out or renewed cover, not the one on the website today. When a decline quotes the wrong edition, it is often overturned months later by a complaint or an ombudsman. The customer waits, and the firm pays the claim plus the cost of being wrong. The wording already lives in Confluence, with every edit kept in page history, and the cases live in Jira.
@@ -36,7 +36,7 @@ Sources and verification notes: `13-external-evidence.md`.
 
 ## What it does
 - **Reads the terms from Confluence history** into editions (E1 to E4 in the demo), each with the date it took effect, and spots silent edits made without a new edition.
-- **Builds the customer's case** the moment a handler proposes a decline: nine plain rules (clause absent from the agreed wording, clause changed, silent edit, ambiguous term, similar cases that went the other way, vulnerable customer, missing evidence, a kinder later wording, and a clause that came in or changed at the customer's last renewal). Each argument has a hand-set weight, and together they give an **overturn risk score** out of 100. It is a score, not a probability: it combines the weights of the arguments not yet rebutted.
+- **Builds the customer's case** the moment a handler proposes a decline: ten plain rules (clause absent from the agreed wording, clause changed, silent edit, ambiguous term, similar cases that went the other way, vulnerable customer, missing evidence, a kinder later wording, a clause that came in or changed at the customer's last renewal, and an exclusion relied on with nothing on file to show it applies). When the decline applies a term because of a misrepresentation, a missing clause is argued as a misrepresentation remedy the decision must justify, not as decisive. Each argument has a hand-set weight, and together they give an **overturn risk score** out of 100. It is a score, not a probability: it combines the weights of the arguments not yet rebutted.
 - **Shows the proof:** a side-by-side diff of the agreed wording and the quoted wording.
 - **Gates the decline in Jira itself:** a workflow validator refuses "Declined" while any argument is unanswered, and while a decisive argument is conceded. Settling is never blocked, and the app drafts the letter to the customer in plain words.
 - **Is not a "never decline" button:** when every argument is rebutted with a reason, the decline goes out. The gate asks for answers, not an outcome.
@@ -55,7 +55,7 @@ Sources and verification notes: `13-external-evidence.md`.
 - **From generic validator-gated decision apps** (a regulated decision held by a Jira validator until a checklist or set of reasons is filled in): the gate here is not the novelty. The novelty is the **edition-aware wording from Confluence history**: the app turns a page's version history into dated editions, works out which one binds this customer (inception or last renewal, not the loss date or today), and argues from the difference between that wording and the wording the decline quotes. The validator only makes sure those arguments are answered.
 
 ## How we built it
-Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL and KVS; async jobs; a function workflow validator and an issue-updated trigger; issue properties with JQL aliases (`advocateRisk`, `advocateUnanswered`, `advocateState`); a read-only "Overturn risk" custom field (shown as N/100); Confluence page history as the source of truth; Rovo agent, actions and MCP; a Teamwork Graph connector and a curated graph read. The engine is deterministic TypeScript, tested by 1,115 automated tests, including a 20-trap suite that also runs inside Forge as the admin self-test.
+Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL and KVS; async jobs; a function workflow validator and an issue-updated trigger; issue properties with JQL aliases (`advocateRisk`, `advocateUnanswered`, `advocateState`); a read-only "Overturn risk" custom field (shown as N/100); Confluence page history as the source of truth; Rovo agent, actions and MCP; a Teamwork Graph connector and a curated graph read. The engine is deterministic TypeScript, tested by 1,125 automated tests, including a 20-trap suite that also runs inside Forge as the admin self-test.
 
 ## Sealed outside test (real Financial Ombudsman decisions)
 
@@ -108,6 +108,7 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
 | Reading a decline letter: cited clause and which edition the quoted words come from | `src/core/letter/readLetter.ts`, `src/resolvers/panel.ts` (`readLetter`), `src/rovo/actions.ts` (`checkLetterAction`) | `test/core/letter/readLetter.test.ts`, `test/resolvers/panel.test.ts`, `test/rovo/actions.test.ts` |
 | The agent's write action answers an argument as the signed-in user, under the panel's rules, and the gate still decides | `src/rovo/actions.ts` (`answerArgumentAction`), `manifest/base.yml` (`answer-argument`, UPDATE) | `test/rovo/actions.test.ts` |
 | A clause that came in or changed at the last renewal is raised (engine 1.1) | `src/core/rules/renewalChange.ts` | `test/core/rules/renewalChange.test.ts` |
+| Engine 1.2, from round 2's named gaps: misrepresentation remedy, exclusion not shown to apply, renewal notice answers the renewal argument | `src/core/rules/clauseAbsent.ts`, `src/core/rules/exclusionUnproven.ts`, `src/core/rules/renewalChange.ts` | `test/core/rules/engine12.test.ts`; judged only on round 3, sealed after the change |
 | Blind tests on real ombudsman decisions, sealed before the engine ran (two rounds, 48 decisions) | `evaluation/fos*/predict.ts`, `score.ts`, `engine-fingerprint.ts` | `evaluation/fos/` and `evaluation/fos2/`: `PROTOCOL.md`, `SEAL.json`, `RESULTS.md` (git history shows seal, then predictions, then score, for each) |
 | The risk is called a score, never a chance or a percentage | `src/frontend/*.jsx`, `src/core/report/boardPack.ts`, `src/rovo/actions.ts`, `prompts/agent-prompt.txt` | `test/core/report/boardPack.test.ts`, `test/rovo/actions.test.ts`, `test/graph/graph.test.ts` |
 
@@ -116,7 +117,7 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
 | Criterion | Evidence |
 |---|---|
 | Quality of the idea | Edition-aware arguments from Confluence history (see "How it differs"); the gate asks for answers, not a particular outcome |
-| Implementation | Forge-only, deterministic engine; 1,115 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
+| Implementation | Forge-only, deterministic engine; 1,125 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
 | Design | One panel on the work item, Jira's own status buttons and Jira's own refusal text; plain-English arguments; a ready-to-send customer letter; a 6-step solo judge path with Replay |
 | Potential impact | Two sealed blind tests on 48 real ombudsman decisions: on wording disputes, 3 of 4 overturns flagged (3 false alarms in 12); all 16 controls quiet; the renewal rule built from round 1's miss caught both renewal overturns in a fresh round, with 3 false alarms where the renewal pack had highlighted the change; overall 5 of 13 overturns flagged and 5 false alarms in 35, every one explained. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
 | Use of Atlassian platform | Jira workflow validator, trigger, entity properties with JQL, custom field, Confluence page history, Rovo agent and MCP, Teamwork Graph connector and read (the read drives the independence check) |
@@ -143,7 +144,7 @@ Fairness is easier to enforce than to promise: putting the gate in the workflow 
 - **Remove demo is not built**; Replay resets the three open claims.
 
 ## What's next
-A "misrepresentation remedy" fact so a lawful retrospective term is not argued as missing, a burden-of-proof argument for exclusions the insurer has not evidenced, a renewal-notice field so a highlighted change is answered at once, a complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, packs for travel, motor and pet cover, a third sealed test, and dropping the scopes no code path uses.
+Round 3 of the sealed test (engine 1.2, sealed in public hours before it runs), a complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, packs for travel, motor and pet cover, and dropping the scopes no code path uses.
 
 ## Built with
 Atlassian Forge, Jira, Jira Service Management, Confluence, Forge SQL, Rovo, Teamwork Graph, TypeScript, React (UI Kit), Vitest, fast-check. No external services: eligible for Runs on Atlassian. Decision support, not legal advice.

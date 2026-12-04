@@ -87,3 +87,20 @@ Seven steps, all Done (`job seed: done` at 15:11:44Z). The three M2 terms steps 
 - **Push reviews now:** "3 of 3 case review(s) accepted by the Teamwork Graph." SPK-2, CLM-1 and CLM-2 "Pushed", then "Not indexed yet" while indexing.
 - **Rovo Search** ("Case review CLM-1"): "Case review: CLM-1 · Document · Updated 1 minute ago … The Advocate case review for Jira work item CLM-1. · Wording: the customer agreed to edition E3; the decline cites edition E4, clause 4.7. … By type: clause not in the agreed wording (1 conceded); …".
 - **Icon (M6-8):** Rovo Search showed the connector icon as a broken image (it uses `resource:advocate-assets;graph-light.svg` as-is); the manifest now carries the SVG inline as a data URI.
+
+# Dec 4 2026 (evening): letter reader, the Rovo write, live refresh (dev 4.7.0; production 3.4.0 is the same build)
+
+The demo site runs the **development** install, so the panel shows a "DEV" badge. Forge allows one environment per site. Production 3.4.0 was deployed from the same source tree and engine (1.1.0), and has no site install yet. An outside install of the production link is listed in `YOUR-STEPS.md`.
+
+- **Letter reader on CLM-1** (recording `videos/public/rec/adv-letter.mp4`):
+  - **Pasted letter:** the decline letter quoting clause 4.7 → **Read the letter** → "What the letter says: Cites clause 4.7. The quoted words "We do not cover loss or damage caused by gradual leakage: water that has esca..." are in edition E4 but not in E3, the edition the customer agreed to."
+  - **Use these facts:** filled edition E4 and clause 4.7.
+- **Rovo Chat, action `check-letter`** (recording `adv-rovo.mp4`): asked to check the same letter, The Advocate agent answered "The customer is bound by edition E3. Clause 4.7 was first added in edition E4 and does not exist in E3", with the case status (score 78, "Decline allowed: No").
+  - **Note on that run:** CLM-1 was in Settled at the time. "Decline allowed" describes the gate (arguments still unanswered), not the claim's status.
+- **Rovo Chat, action `answer-argument`, the one write** (recording `adv-rovo-write.mp4`, after Replay, CLM-1 in Decline proposed at 78/100). The handler asked: "Rebut argument 3 because the plumber's report is now on file: it says a pipe joint failed suddenly on 2 March, so the leak was not gradual. Evidence: report PR-2231."
+  - **Confirm step:** Rovo showed its confirm card "Please review → Answer argument" before running the action. After **Confirm**: "Invoking tool: Answer argument".
+  - **Panel result:** argument 3 "Evidence the decline needs is missing" **Rebutted**, with "Answer: The plumber's report is now on file: it says a pipe joint failed suddenly on 2 March, so the leak was not gradual."
+  - **The gate:** "A decline would be refused: 2 arguments unanswered (1, 2)".
+  - **Four-eyes:** "Not an independent review", because the proposer answered their own case.
+- **Live refresh:** after Jira's status button moved CLM-1 to Decline proposed, the panel showed the 78/100 review without a page reload. It listens for the `JIRA_ISSUE_CHANGED` event and reloads quietly.
+- **Offline:** 1,115 tests.

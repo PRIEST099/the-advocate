@@ -3,6 +3,10 @@ import type { ArgumentDraft, Edition, RuleContext } from '../types';
 import { citation, citedRef, makeDraft } from './common';
 
 export const RENEWAL_CHANGE_WEIGHT = 50;
+/** The evidence kind that records the renewal notice which highlighted the change (engine 1.2). */
+export const RENEWAL_NOTICE = 'renewal-notice';
+/** An evidence kind as typed ("Renewal notice", " renewal-notice ") in the form the rules compare. */
+export const normaliseKind = (k: string): string => k.normalize('NFKC').trim().toLowerCase().replace(/[\s_]+/gu, '-');
 
 /** One year before an ISO date (29 February becomes 28 February). */
 function yearBefore(iso: string): string {
@@ -33,6 +37,9 @@ function inForceOn(editions: Edition[], day: string): Edition | undefined {
  */
 export function renewalChange(ctx: RuleContext): ArgumentDraft[] {
   const { coverSince, agreedOn } = ctx.facts;
+  // Engine 1.2: a renewal notice on file is the answer this argument asks for (the change was brought to the
+  // customer's attention), so the rule stays silent. Found by sealed test 2's three renewal false alarms.
+  if (ctx.facts.evidenceKinds.some((k) => normaliseKind(k) === RENEWAL_NOTICE)) return [];
   if (!coverSince || !agreedOn || !isISODate(coverSince) || !isISODate(agreedOn) || coverSince >= agreedOn) return [];
   const current = ctx.applicable.edition;
   // The customer's previous agreement: the renewal a year before this one, or when cover started if that is later

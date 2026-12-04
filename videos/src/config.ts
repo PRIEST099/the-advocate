@@ -15,7 +15,7 @@ export const SR_LIVES: Record<string, LiveShot> = {
   close: { src: 'rec/sr.mp4', parts: [[109.5, 126.3, 3.2], [126.3, 153.4, 3.2]], label: 'Line 30 upheld, short-pay, release, invoice closed' },
   rovo: { src: 'rec/sr-search.mp4', parts: [[0, 10, 1.3]], label: 'Rovo Search finds the receipt the connector wrote to the Teamwork Graph' },
 };
-export const ADV_EXTRA = { outro: 30 };
+export const ADV_EXTRA = { outro: 0 };
 // Each key scene ends on a clip of the live screen recording of that same step (public/rec/adv.mp4, recorded on
 // one-atlas-varf on Dec 4 after Replay by videos/recorder/record-adv.mjs; times in seconds, from public/rec/adv.json).
 export const ADV_LIVES: Record<string, LiveShot> = {
@@ -25,7 +25,7 @@ export const ADV_LIVES: Record<string, LiveShot> = {
   gate: { src: 'rec/adv.mp4', parts: [[32.9, 44.1, 1.5]], label: 'Jira refuses the decline, word for word' },
   settle: { src: 'rec/adv.mp4', parts: [[46, 68.9, 5], [70, 85.6, 3]], label: 'Concede, refused again, settled with the letter to the customer' },
   fair: { src: 'rec/adv.mp4', parts: [[99, 106, 2.5], [164.6, 174.3, 2]], label: 'CLM-2: every argument answered, so Jira lets the decline go out' },
-  outcomes: { src: 'rec/adv-outcomes.mp4', parts: [[0.5, 21, 2.6]], focus: '40% 40%', label: 'Fair Outcomes, live: outcomes, clauses, the backtest and the board pack' },
-  rovo: { src: 'rec/adv-rovo.mp4', parts: [[1, 16.8, 4], [17.5, 31, 1.6]], focus: '85% 40%', label: 'The Advocate in Rovo Chat checks the decline letter on CLM-1' },
-  tech: { src: 'rec/adv-search.mp4', parts: [[0, 11.4, 1.4]], label: 'Rovo Search finds the case review the connector wrote to the Teamwork Graph' },
+  outcomes: { src: 'rec/adv-outcomes.mp4', parts: [[0.5, 21, 2.6]], focus: '12% 18%', zoom: 1.35, label: 'Fair Outcomes, live: outcomes, clauses, the backtest and the board pack' },
+  proof: { src: 'rec/adv-proof.mp4', parts: [[0.5, 6.4, 2.4], [13, 21.5, 3.6]], focus: '50% 25%', tag: 'LIVE ON GITHUB · THE PUBLIC REPO', label: 'Seal, then predictions, then score; every case in RESULTS.md' },
+  rovo: { src: 'rec/adv-rovo-write.mp4', parts: [[14, 27.5, 3.2], [27.5, 34.4, 3], [39.5, 45.4, 1.5]], focus: '80% 45%', label: "Rovo Chat: the handler's rebuttal, confirmed, then recorded on CLM-1" },
 };

@@ -176,13 +176,13 @@ export const Problem: React.FC<SceneProps> = ({ cue }) => {
   const cWeb = cue(1, 'website today');
   const cHappens = cue(2, 'It really happens');
   const cFos = cue(2, 'Financial Ombudsman');
-  const cRuled = cue(2, 'has ruled');
-  const cDecl = cue(2, 'a claim declined');
-  const cExcl = cue(2, 'with an exclusion');
-  const cNotIn = cue(2, "wasn't in");
-  const cInsurer = cue(2, 'The insurer admitted');
+  const cRuled = cue(2, 'decision');
+  const cDecl = cue(2, 'In one');
+  const cExcl = cue(2, 'decision');
+  const cNotIn = cue(2, 'the insurer');
+  const cInsurer = cue(2, 'the insurer admitted');
   const cWrong = cue(2, 'quoted the wrong');
-  const cYear = cue(3, 'In twenty');
+  const cYear = cue(3, 'Last year');
   const cUpheld = cue(3, 'upheld');
   const c41 = cue(3, 'forty-one');
   const cBuild = cue(3, 'buildings insurance');
@@ -190,7 +190,7 @@ export const Problem: React.FC<SceneProps> = ({ cue }) => {
   const cUpTo = cue(3, 'up to');
   const c680 = cue(3, 'six hundred');
   const cFees = cue(3, 'in fees');
-  const cRedress = cue(3, 'before any redress');
+  const cRedress = cue(3, 'in fees') + 24;
 
   const headOut = useT(cHappens, 14);
   const tl = useSpring(cHappens - 2, { damping: 18, stiffness: 90 });
@@ -986,9 +986,10 @@ export const Outcomes: React.FC<SceneProps> = ({ cue }) => {
   const cBT = cue(1, 'A backtest');
   const cRe = cue(1, 're-runs');
   const cTime = cue(1, 'at the time');
-  const cDemo = cue(1, 'In the demo data');
-  const c8 = cue(1, 'eight of the nine');
-  const cOver = cue(1, 'later overturned');
+  // The screen says the labels are seeded; the line itself is short now, so these beats follow it.
+  const cDemo = cue(1, 'at the time') + 12;
+  const c8 = cue(1, 'at the time') + 22;
+  const cOver = cue(1, 'at the time') + 34;
   const cClick = cue(2, 'one click');
   const cPub = cue(2, 'publishes');
   const cConf = cue(2, 'to Confluence');
@@ -1067,6 +1068,84 @@ export const Outcomes: React.FC<SceneProps> = ({ cue }) => {
             </Pop>
           </div>
         </Pop>
+      </div>
+    </CamStage>
+  );
+};
+
+/* ---------- 11b. proof: the sealed outside tests ---------- */
+export const Proof: React.FC<SceneProps> = ({ cue }) => {
+  const frame = useCurrentFrame();
+  const cBlind = cue(0, 'tested it blind');
+  const c48 = cue(0, 'forty-eight');
+  const cReal = cue(0, 'real ombudsman');
+  const cSealed = cue(0, 'sealed in public');
+  const cBefore = cue(0, 'before the engine ran');
+  const cWording = cue(1, 'On wording disputes');
+  const c3of4 = cue(1, 'three of the four');
+  const cEvery = cue(1, 'Every case');
+  const cMisses = cue(1, 'misses and false alarms');
+  const steps = [
+    { icon: 'lock' as const, label: 'Sealed', sub: 'cases, labels, hashes', at: cSealed, c: C.blue },
+    { icon: 'gauge' as const, label: 'Predicted', sub: 'engine run, committed', at: cBefore, c: P },
+    { icon: 'check' as const, label: 'Scored', sub: 'against the sealed labels', at: cBefore + 18, c: C.green },
+  ];
+  const dots = ['hit', 'hit', 'hit', 'miss'];
+  return (
+    <CamStage keys={[{ at: -1, s: 1.05, y: 40, dur: 1 }, { at: 2, s: 1, y: 0, dur: 50 }, { at: cWording - 6, y: -40, s: 1.03, dur: 34 }, { at: cEvery - 4, y: -20, s: 1.02, dur: 40 }]}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <Head at={cBlind - 4} size={44}>
+          <Icon name="scale" size={40} color={P} /> Tested blind, on real decisions
+        </Head>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 60, marginTop: 34 }}>
+          <Pop at={c48 - 4}>
+            <Card style={{ width: 430, padding: 30, textAlign: 'center' }} glow={alpha(P, 0.18)}>
+              <div style={{ fontSize: 120, fontWeight: 900, lineHeight: 1 }}>
+                <Counter from={0} to={48} at={c48 - 2} dur={22} fmt={(n) => String(Math.round(n))} />
+              </div>
+              <div style={{ fontSize: 28, color: C.sub, marginTop: 10, opacity: useT(cReal - 2, 10) }}>published Financial Ombudsman decisions</div>
+            </Card>
+          </Pop>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+            {steps.map((st, i) => (
+              <React.Fragment key={st.label}>
+                {i > 0 ? <div style={{ width: 50, height: 4, borderRadius: 2, background: alpha(C.text, 0.25 * useT(st.at - 6, 10)) }} /> : null}
+                <Pop at={st.at - 4}>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, width: 220, textAlign: 'center' }}>
+                    <Badge icon={st.icon} color={st.c} size={84} />
+                    <div style={{ fontSize: 32, fontWeight: 800 }}>{st.label}</div>
+                    <div style={{ fontSize: 22, color: C.sub }}>{st.sub}</div>
+                  </div>
+                </Pop>
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+        <Pop at={cWording - 4}>
+          <Card style={{ marginTop: 40, width: 1200, padding: 30, display: 'flex', alignItems: 'center', gap: 34 }}>
+            <div style={{ fontSize: 32, fontWeight: 800, width: 360 }}>Wording disputes the ombudsman overturned</div>
+            <div style={{ display: 'flex', gap: 18 }}>
+              {dots.map((k, i) => {
+                const on = interpolate(frame, [c3of4 - 6 + i * 6, c3of4 + 2 + i * 6], [0, 1], clamp);
+                const col = k === 'hit' ? C.green : C.red;
+                return (
+                  <div key={i} style={{ width: 70, height: 70, borderRadius: 18, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `linear-gradient(${alpha(col, on)}, ${alpha(col, on)}), rgba(255,255,255,0.06)` }}>
+                    {on > 0.5 ? <Icon name={k === 'hit' ? 'check' : 'x'} size={40} color="#0B1020" stroke={3} /> : null}
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ fontSize: 40, fontWeight: 900, opacity: useT(c3of4 + 20, 10) }}>3 of 4 flagged</div>
+          </Card>
+        </Pop>
+        <div style={{ display: 'flex', gap: 22, marginTop: 34 }}>
+          <Pop at={cEvery - 4}>
+            <Pill color={C.blue} style={{ fontSize: 28 }}><Icon name="doc" size={28} color={C.blue} /> every case published</Pill>
+          </Pop>
+          <Pop at={cMisses - 4}>
+            <Pill color={C.amber} style={{ fontSize: 28 }}>misses and false alarms included</Pill>
+          </Pop>
+        </div>
       </div>
     </CamStage>
   );
@@ -1231,7 +1310,7 @@ export const Tech: React.FC<SceneProps> = ({ cue }) => {
   const cMcp = cue(0, 'M C P server');
   const cForge = cue(0, 'Atlassian Forge');
   const cAI = cue(1, 'No A I');
-  const cRules = cue(1, 'Nine plain rules');
+  const cRules = cue(1, 'Plain, published rules');
   const cTests = cue(1, 'eleven hundred');
   const cSource = cue(1, 'every argument shows');
   return (
@@ -1268,7 +1347,7 @@ export const Tech: React.FC<SceneProps> = ({ cue }) => {
           <Pill color={C.green} style={{ fontSize: 28 }}>No AI decides a claim</Pill>
         </Pop>
         <Pop at={cRules - 4}>
-          <Pill color={P} style={{ fontSize: 28 }}>9 plain argument rules</Pill>
+          <Pill color={P} style={{ fontSize: 28 }}>Plain, published argument rules</Pill>
         </Pop>
         <Pop at={cSource - 4}>
           <Pill color={C.blue} style={{ fontSize: 28 }}>Every argument shows its source</Pill>
@@ -1323,6 +1402,7 @@ export const ADV_SCENES: Record<string, React.FC<SceneProps>> = Object.fromEntri
     settle: Settle,
     fair: Fair,
     outcomes: Outcomes,
+    proof: Proof,
     rovo: Rovo,
     live: Live,
     tech: Tech,

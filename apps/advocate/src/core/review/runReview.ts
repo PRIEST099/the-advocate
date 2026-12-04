@@ -49,6 +49,8 @@ export function normalizeFacts(facts: CaseFacts): CaseFacts {
     amountMinor: facts.amountMinor,
     currency: facts.currency,
   };
+  // Engine 1.2. Only true is kept, so a case without it reads (and fingerprints) exactly as before.
+  if (facts.misrepresentationRemedy === true) out.misrepresentationRemedy = true;
   for (const k of OPTIONAL_STRING_FACTS) {
     const v = facts[k];
     if (present(v)) out[k] = v.trim();

@@ -116,6 +116,12 @@ export interface CaseFacts {
   assertedFacts: string[];
   evidenceKinds: string[];
   vulnerable: boolean;
+  /**
+   * Engine 1.2: the insurer applies the cited term because it found a misrepresentation, saying it would have added
+   * the term had it known (a remedy under the Consumer Insurance (Disclosure and Representations) Act 2012).
+   * Absent and false read the same.
+   */
+  misrepresentationRemedy?: boolean;
   /** Integer pence. */
   amountMinor: number;
   currency: 'GBP';
@@ -169,7 +175,9 @@ export type ArgType =
   | 'VULNERABILITY'
   | 'EVIDENCE_GAP'
   | 'FAVOURABLE_LATER'
-  | 'RENEWAL_CHANGE';
+  | 'RENEWAL_CHANGE'
+  | 'MISREP_REMEDY'
+  | 'EXCLUSION_UNPROVEN';
 
 export const ARG_TYPES: readonly ArgType[] = [
   'CLAUSE_ABSENT',
@@ -182,6 +190,8 @@ export const ARG_TYPES: readonly ArgType[] = [
   'EVIDENCE_GAP',
   'FAVOURABLE_LATER',
   'RENEWAL_CHANGE',
+  'MISREP_REMEDY',
+  'EXCLUSION_UNPROVEN',
 ] as const;
 
 export interface Citation {

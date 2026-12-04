@@ -31,6 +31,8 @@ export interface LiveShot {
   focus?: string;
   /** Base zoom over the recording (default 1), for pages whose text is small at full width. */
   zoom?: number;
+  /** Overrides the 'LIVE ON JIRA CLOUD' tag, for footage that is not Jira (for example the public repo). */
+  tag?: string;
 }
 /** One trimmed part of a recording: [from s, to s, rate], optionally from another recording than the shot's `src`. */
 export type Part = [number, number, number] | [number, number, number, string];
@@ -65,18 +67,19 @@ const LiveCut: React.FC<{ shot: LiveShot; from: number; accent: string }> = ({ s
       return el;
     });
     return (
-      <AbsoluteFill style={{ opacity: o, background: 'rgba(7,13,28,0.96)', alignItems: 'center', justifyContent: 'center', paddingBottom: 96 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16, fontFamily, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: C.text }}>
+      <AbsoluteFill style={{ opacity: o, background: 'rgba(7,13,28,0.96)', alignItems: 'center', justifyContent: 'center', paddingBottom: 110 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 10, fontFamily, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: C.text }}>
           <div style={{ width: 14, height: 14, borderRadius: '50%', background: C.red, opacity: 0.6 + 0.4 * Math.sin(frame / 9) }} />
-          LIVE ON JIRA CLOUD · REAL SCREEN RECORDING{rate > 1.05 ? ' · SPED UP' : ''}
+          {shot.tag ?? 'LIVE ON JIRA CLOUD · REAL SCREEN RECORDING'}{rate > 1.05 ? ' · SPED UP' : ''}
         </div>
+        {/* The label sits above the recording, so the narration captions never cover it. */}
+        <div style={{ marginBottom: 14, fontFamily, fontSize: 28, fontWeight: 700, color: C.sub }}>{shot.label}</div>
         <div style={{ transform: `translateY(${(1 - s) * 30}px)`, borderRadius: 14, overflow: 'hidden', boxShadow: `0 40px 100px rgba(0,0,0,0.6), 0 0 0 3px ${accent}66`, background: '#fff', width: 1440, height: 810 }}>
           {/* A slow camera move over the recording, so the picture keeps moving while the real page waits on Jira. */}
           <div style={{ width: 1440, height: 810, transformOrigin: shot.focus ?? '38% 40%', transform: `scale(${(shot.zoom ?? 1) * interpolate(frame, [from, from + dur], [1, 1.16], { ...clamp, easing: Easing.inOut(Easing.sin) })}) translateY(${interpolate(frame, [from, from + dur], [0, -10], clamp)}px)` }}>
             {seqs}
           </div>
         </div>
-        <div style={{ marginTop: 16, fontFamily, fontSize: 30, fontWeight: 700, color: C.sub }}>{shot.label}</div>
       </AbsoluteFill>
     );
   }

@@ -9,6 +9,7 @@ import { vulnerability } from './vulnerability';
 import { evidenceGap } from './evidenceGap';
 import { favourableLater } from './favourableLater';
 import { renewalChange } from './renewalChange';
+import { exclusionUnproven } from './exclusionUnproven';
 
 export const ALL_RULES: readonly Rule[] = [
   clauseAbsent,
@@ -20,7 +21,8 @@ export const ALL_RULES: readonly Rule[] = [
   evidenceGap,
   favourableLater,
   renewalChange,
+  exclusionUnproven,
 ];
 
-export { clauseAbsent, clauseChanged, silentEdit, ambiguousTerm, precedent, vulnerability, evidenceGap, favourableLater, renewalChange };
+export { clauseAbsent, clauseChanged, silentEdit, ambiguousTerm, precedent, vulnerability, evidenceGap, favourableLater, renewalChange, exclusionUnproven };
 export { argKey, templatePlaceholders, TEMPLATE_PLACEHOLDERS } from './common';

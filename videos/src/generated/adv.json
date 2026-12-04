@@ -36,15 +36,15 @@
         },
         {
           "file": "voice/adv/problem-3.wav",
-          "seconds": 11.75,
-          "cap": "It really happens: the Financial Ombudsman has ruled on a claim declined with an exclusion that wasn't in the customer's edition. The insurer admitted it \"quoted the wrong policy\".",
-          "say": "It really happens. The Financial Ombudsman has ruled on a claim declined with an exclusion that wasn't in the customer's edition. The insurer admitted it quoted the wrong policy."
+          "seconds": 7.725,
+          "cap": "It really happens. In one Financial Ombudsman decision, the insurer admitted it had \"quoted the wrong policy\".",
+          "say": "It really happens. In one Financial Ombudsman decision, the insurer admitted it had quoted the wrong policy."
         },
         {
           "file": "voice/adv/problem-4.wav",
-          "seconds": 13.675,
-          "cap": "In 2024/25 the ombudsman upheld 41% of buildings-insurance complaints, and each case can cost the insurer up to £680 in fees, before any redress.",
-          "say": "In twenty twenty-four to twenty-five, the ombudsman upheld forty-one percent of buildings insurance complaints. And each case can cost the insurer up to six hundred and eighty pounds in fees, before any redress."
+          "seconds": 9.875,
+          "cap": "Last year (2024/25) the ombudsman upheld 41% of buildings-insurance complaints, and each case can cost up to £680 in fees.",
+          "say": "Last year, the ombudsman upheld forty-one percent of buildings insurance complaints, and each case can cost up to six hundred and eighty pounds in fees."
         }
       ]
     },
@@ -219,15 +219,32 @@
         },
         {
           "file": "voice/adv/outcomes-2.wav",
-          "seconds": 10.275,
-          "cap": "A backtest re-runs past decisions against the wording in force at the time. In the demo data, it flags 8 of the 9 declines that were later overturned.",
-          "say": "A backtest re-runs past decisions against the wording in force at the time. In the demo data, it flags eight of the nine declines that were later overturned."
+          "seconds": 4.85,
+          "cap": "A backtest re-runs past decisions against the wording in force at the time.",
+          "say": "A backtest re-runs past decisions against the wording in force at the time."
         },
         {
           "file": "voice/adv/outcomes-3.wav",
           "seconds": 3.5,
           "cap": "And one click publishes a board pack to Confluence.",
           "say": "And one click publishes a board pack to Confluence."
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "lines": [
+        {
+          "file": "voice/adv/proof-1.wav",
+          "seconds": 7.95,
+          "cap": "We also tested it blind on 48 real ombudsman decisions, sealed in public before the engine ran.",
+          "say": "We also tested it blind, on forty-eight real ombudsman decisions, sealed in public before the engine ran."
+        },
+        {
+          "file": "voice/adv/proof-2.wav",
+          "seconds": 8.95,
+          "cap": "On wording disputes it flagged 3 of the 4 overturned declines. Every case is published, misses and false alarms included.",
+          "say": "On wording disputes, it flagged three of the four overturned declines. Every case is published, misses and false alarms included."
         }
       ]
     },
@@ -253,15 +270,15 @@
       "lines": [
         {
           "file": "voice/adv/tech-1.wav",
-          "seconds": 12.675,
-          "cap": "Under the hood: a Jira workflow gate, Confluence page history, JQL fields, a Teamwork Graph connector, a Rovo agent and an MCP server, all on Atlassian Forge.",
-          "say": "Under the hood: a Jira workflow gate, Confluence page history, J Q L fields, a Teamwork Graph connector, a Rovo agent, and an M C P server, all on Atlassian Forge."
+          "seconds": 12.7,
+          "cap": "Under the hood: a Jira workflow gate, Confluence page history, JQL fields, a Teamwork Graph connector, and a Rovo agent with an MCP server, on Atlassian Forge.",
+          "say": "Under the hood: a Jira workflow gate, Confluence page history, J Q L fields, a Teamwork Graph connector, and a Rovo agent with an M C P server, on Atlassian Forge."
         },
         {
           "file": "voice/adv/tech-2.wav",
-          "seconds": 8.475,
-          "cap": "No AI decides a claim. Nine plain rules, over 1,100 automated tests, and every argument shows its source.",
-          "say": "No A I decides a claim. Nine plain rules, over eleven hundred automated tests, and every argument shows its source."
+          "seconds": 8.875,
+          "cap": "No AI decides a claim. Plain, published rules, over 1,100 automated tests, and every argument shows its source.",
+          "say": "No A I decides a claim. Plain, published rules, over eleven hundred automated tests, and every argument shows its source."
         }
       ]
     },

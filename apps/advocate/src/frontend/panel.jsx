@@ -41,6 +41,8 @@ const TYPE_LABEL = {
   EVIDENCE_GAP: 'Evidence the decline needs is missing',
   FAVOURABLE_LATER: 'A kinder later wording applies to everyone',
   RENEWAL_CHANGE: 'Cover changed at renewal',
+  MISREP_REMEDY: 'Term applied after a misrepresentation',
+  EXCLUSION_UNPROVEN: 'Exclusion not shown to apply',
 };
 const STATUS_LOZENGE = { OPEN: 'moved', REBUTTED: 'success', CONCEDED: 'removed' };
 /** What the overturn risk score is (DECISIONS.md M6-2): never shown as a chance or a percentage. */
@@ -114,6 +116,7 @@ function emptyForm(view) {
     assertedFacts: (f.assertedFacts || []).join(', '),
     evidenceKinds: (f.evidenceKinds || []).join(', '),
     vulnerable: !!f.vulnerable,
+    misrepresentationRemedy: !!f.misrepresentationRemedy,
     amount: f.amountMinor ? (f.amountMinor / 100).toFixed(2) : '',
   };
 }
@@ -151,6 +154,7 @@ function FactsForm({ view, busy, onSave, onCancel }) {
         assertedFacts: form.assertedFacts,
         evidenceKinds: form.evidenceKinds,
         vulnerable: form.vulnerable,
+        misrepresentationRemedy: form.misrepresentationRemedy,
         amountMinor,
       },
       andPropose,
@@ -267,7 +271,7 @@ function FactsForm({ view, busy, onSave, onCancel }) {
         </Box>
         <Box>
           <Label labelFor="evidence">Evidence on file (comma separated)</Label>
-          <Textfield id="evidence" value={form.evidenceKinds} onChange={ev('evidenceKinds')} placeholder="photo" />
+          <Textfield id="evidence" value={form.evidenceKinds} onChange={ev('evidenceKinds')} placeholder="photo, plumber-report, renewal-notice" />
         </Box>
         <Box>
           <Label labelFor="amount">Amount claimed (£)</Label>
@@ -275,6 +279,7 @@ function FactsForm({ view, busy, onSave, onCancel }) {
         </Box>
       </Inline>
       <Checkbox label="The customer may be vulnerable" isChecked={form.vulnerable} onChange={(e) => set('vulnerable')(!!(e && e.target ? e.target.checked : e))} />
+      <Checkbox label="The decline applies this term because of a misrepresentation" isChecked={form.misrepresentationRemedy} onChange={(e) => set('misrepresentationRemedy')(!!(e && e.target ? e.target.checked : e))} />
       {error ? <SectionMessage appearance="warning"><Text>{error}</Text></SectionMessage> : null}
       <ButtonGroup>
         <Button appearance="primary" isDisabled={busy} onClick={() => save(true)}>Save and propose decline</Button>

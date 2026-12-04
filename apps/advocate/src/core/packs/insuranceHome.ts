@@ -3,6 +3,7 @@
 //   every type: {clauseRef} {applicableEditionId} {citedEditionId}
 //   CLAUSE_CHANGED_RELIED, FAVOURABLE_LATER: {words}   SILENT_EDIT: {versionNo}   AMBIGUOUS_TERM: {term}
 //   PRECEDENT: {count}   EVIDENCE_GAP: {fact} {kind}
+//   RENEWAL_CHANGE: {previousEditionId} {agreedOn} {change}   EXCLUSION_UNPROVEN: {facts}   MISREP_REMEDY: base only
 import type { Pack } from '../types';
 
 export const INSURANCE_HOME_PACK: Pack = {
@@ -39,5 +40,9 @@ export const INSURANCE_HOME_PACK: Pack = {
       'The current edition no longer contains the wording of clause {clauseRef} that the decision relies on, and these terms apply improvements to all customers.',
     RENEWAL_CHANGE:
       'Clause {clauseRef} {change} at the customer\'s renewal on {agreedOn}, when edition {previousEditionId} was replaced by {applicableEditionId}. A change that reduces cover must be clearly brought to the customer\'s attention at renewal; the decision needs to show that it was.',
+    MISREP_REMEDY:
+      'Clause {clauseRef} is not in edition {applicableEditionId}, the wording the customer agreed to. The decision applies it because of a misrepresentation, so it needs to show that the customer did not take reasonable care, that the insurer would have added this term had it known, and that the claim falls within it.',
+    EXCLUSION_UNPROVEN:
+      'Clause {clauseRef} reads as an exclusion, so it is for the insurer to show that it applies. The decision asserts {facts}, but no evidence of that is on file.',
   },
 };

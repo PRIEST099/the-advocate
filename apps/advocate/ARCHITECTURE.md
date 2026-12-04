@@ -72,12 +72,16 @@ interface Edition { termsKey: string; editionId: string; effectiveFrom: ISODate;
   issuedVersion: number; latestVersion: number; clauses: Clause[] }   // clauses as first issued
 interface TermsIndex { termsKey: string; editions: Edition[]; versions: EditionVersion[]; issues: IndexIssue[] }
 
-interface CaseFacts { issueKey: string; termsKey: string; agreedOn?: ISODate; periodEnd?: ISODate;
-  scheduleEditionId?: string; eventOn?: ISODate; citedEditionId?: string; citedClauseRef?: string;
+interface CaseFacts { issueKey: string; termsKey: string; agreedOn?: ISODate;
+  coverSince?: ISODate;                                               // engine 1.1: first took out cover
+  periodEnd?: ISODate; scheduleEditionId?: string; eventOn?: ISODate; citedEditionId?: string; citedClauseRef?: string;
   declineReason: string; category?: string; assertedFacts: string[]; evidenceKinds: string[];
-  vulnerable: boolean; amountMinor: number; currency: 'GBP' }        // integer pence
+  vulnerable: boolean; misrepresentationRemedy?: boolean;             // engine 1.2
+  amountMinor: number; currency: 'GBP' }                              // integer pence
 type ArgType = 'CLAUSE_ABSENT'|'CLAUSE_CHANGED_RELIED'|'CLAUSE_CHANGED_OTHER'|'SILENT_EDIT'
-  |'AMBIGUOUS_TERM'|'PRECEDENT'|'VULNERABILITY'|'EVIDENCE_GAP'|'FAVOURABLE_LATER';
+  |'AMBIGUOUS_TERM'|'PRECEDENT'|'VULNERABILITY'|'EVIDENCE_GAP'|'FAVOURABLE_LATER'
+  |'RENEWAL_CHANGE'                                                   // engine 1.1
+  |'MISREP_REMEDY'|'EXCLUSION_UNPROVEN';                              // engine 1.2
 interface ArgumentDraft { argKey: string; type: ArgType; decisive: boolean; weight: number; // 1..90
   citation: Citation; templateText: string }
 type ArgStatus = 'OPEN'|'REBUTTED'|'CONCEDED';

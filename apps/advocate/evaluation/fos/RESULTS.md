@@ -62,6 +62,15 @@ This section was added after scoring. The protocol is unchanged since the seal.
 
 A control has one edition, and that edition contains the term. So the four rules that compare editions cannot fire on a control: clause absent, clause changed, silent edit and (from engine 1.1) renewal change. The other rules can still fire: unclear term, missing evidence and vulnerability. They did, on several controls, but each stayed under the threshold. So "8 of 8 quiet" mainly shows that those rules are not over-weighted. It is not a test of the edition rules.
 
+## Reproducing after later engine changes
+
+The engine has changed since this test (engine 1.2 added two arguments). To reproduce these predictions exactly, check out the tag at this test's seal; the fingerprint then matches `SEAL.json`:
+
+```bash
+git checkout fos1-seal
+cd apps/advocate && npx tsx evaluation/fos/engine-fingerprint.ts && npx tsx evaluation/fos/predict.ts && npx tsx evaluation/fos/score.ts
+```
+
 ## Every case
 
 | Decision | Group | Product | Ombudsman | Score | Arguments raised | Result |

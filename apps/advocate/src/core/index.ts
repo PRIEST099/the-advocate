@@ -27,6 +27,7 @@ export {
   evidenceGap,
   favourableLater,
   renewalChange,
+  exclusionUnproven,
 } from './rules/index';
 
 export { riskScore, currentRisk } from './review/risk';

@@ -48,7 +48,7 @@ export function viewerPrincipals(viewers: readonly string[]): { type: 'USER'; at
   return [...new Set(viewers.filter(isViewer))].slice(0, MAX_VIEWERS).map((id) => ({ type: 'USER' as const, atlassianAccountId: id }));
 }
 
-/** Plain-English argument types, as the panel names them. VULNERABILITY is deliberately absent. */
+/** Plain-English argument types, as the panel names them. VULNERABILITY and MISREP_REMEDY (an allegation against the customer) are deliberately absent. */
 const TYPE_WORD: Partial<Record<ArgType, string>> = {
   CLAUSE_ABSENT: 'clause not in the agreed wording',
   CLAUSE_CHANGED_RELIED: 'clause changed where the decline relies on it',
@@ -59,6 +59,7 @@ const TYPE_WORD: Partial<Record<ArgType, string>> = {
   EVIDENCE_GAP: 'evidence the decline needs is missing',
   FAVOURABLE_LATER: 'a kinder later wording applies to everyone',
   RENEWAL_CHANGE: 'cover changed at renewal',
+  EXCLUSION_UNPROVEN: 'exclusion not shown to apply',
 };
 
 const STATUS_WORD: Record<'CLOSED_DECLINED' | 'CLOSED_SETTLED' | 'SUPERSEDED', string> = {
@@ -80,7 +81,7 @@ export const isIssueKey = (v: unknown): v is string => typeof v === 'string' && 
 
 /** The arguments the Document may mention: known, non-special-category types only. */
 function shareable<T extends Pick<Argument, 'type'>>(args: readonly T[]): T[] {
-  return args.filter((a) => a.type !== 'VULNERABILITY' && TYPE_WORD[a.type] !== undefined);
+  return args.filter((a) => a.type !== 'VULNERABILITY' && a.type !== 'MISREP_REMEDY' && TYPE_WORD[a.type] !== undefined);
 }
 
 /**
