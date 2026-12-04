@@ -11,19 +11,19 @@
 
 ## Proof from outside, in one box
 
-**48 published UK Financial Ombudsman decisions, tested in two sealed rounds.** Encoders recorded only the facts on file when the claim was declined, never the outcome (they could read the whole decision, and two verifiers checked every file for leaks). A separate agent labelled the outcome from the published decision, and the cases, labels and hashes were committed before the engine ran. Every case is published with the engine's answer. A third round (engine 1.2) is sealed with private labels and runs at least three hours after its seal: [round 1](evaluation/fos/RESULTS.md), [round 2](evaluation/fos2/RESULTS.md).
+**72 published UK Financial Ombudsman decisions, tested in three sealed rounds.** A separate agent labelled each outcome from the published decision, and the cases and their hashes were committed before the engine ran. In rounds 1 and 2, encoders recorded only the facts on file when the claim was declined (they could read the whole decision, and two verifiers checked every file for leaks). Round 3 was stricter: encoders read only the text before the ombudsman's findings (in five cases that text still carried some reasoning, all disclosed), and the labels stayed private, sealed by hash, until the predictions were public. The predictions were pushed 3 hours 7 minutes after the seal. Every case is published with the engine's answer: [round 1](evaluation/fos/RESULTS.md), [round 2](evaluation/fos2/RESULTS.md), [round 3](evaluation/fos3/RESULTS.md).
 
 | | |
 |---|---|
-| Wording disputes, the cases the product is built for | **3 of 4 overturns flagged**; 3 false alarms in 12 upheld declines. Two of the three hits score exactly the threshold (renewal weight 50 = threshold 50), in a round-2 group aimed at renewal changes |
-| The renewal rule, added after round 1's one renewal miss | **2 of 2** renewal-change overturns flagged in a fresh round |
-| Controls (the term was in the customer's wording) | **16 of 16 quiet**. This is partly by design: a control has one edition, so the edition rules cannot fire |
-| All 48 | 5 of 13 overturns flagged, 5 false alarms in 35. It misses overturns that turn on fairness, medical evidence or the burden of proof, which it does not judge |
+| Wording disputes, the cases the product is built for | **5 of 7 overturns flagged**; 3 false alarms in 17 upheld declines. Three of the five hits score exactly the threshold (renewal weight 50 = threshold 50) |
+| Round 3, the strictest (engine 1.2, labels private until the predictions were public) | **0 false alarms in 13 upheld declines**. 2 of 11 overturns flagged, both wording disputes (2 of 3), both with caveats: one scores exactly the threshold and its background leaked the ombudsman's reasoning (found after scoring); the other was flagged partly for a different reason. Without the five cases whose background carried reasoning: 1 of 10 overturns flagged, 0 false alarms in 9. The 8 overturns for other reasons were all missed: 5 on fairness, 2 on whether a non-disclosure was a qualifying misrepresentation, 1 on evidence |
+| Controls (the term was in the customer's wording) | **24 of 24 quiet**. This is partly by design: a control has one edition, so the edition rules cannot fire |
+| All 72 | 7 of 24 overturns flagged, 5 false alarms in 48. It misses overturns that turn on fairness, medical evidence, the burden of proof, whether a misrepresentation qualifies or whether an unusual term was highlighted at sale, which it does not judge |
 
 - **What an error costs.** In the app, a false alarm costs the handler one written answer. A miss can cost the customer their claim.
 - **Who did the work.** The finders, encoders, labeller and verifiers were AI agents briefed outcome-blind. Their briefs are published (`evaluation/fos*/agent-briefs.js`), and so is every disclosure.
 - **How to read the numbers.** The labels come from outside decisions, not a test set we wrote. The rounds are small, so treat every rate as rough.
-- **Reproduce** at the round's seal, because the engine has moved on since: `git checkout fos2-seal`, then in `apps/advocate`: `npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts`. Use `fos1-seal` and `evaluation/fos` for round 1.
+- **Reproduce** at the round's seal, because the engine has moved on since: `git checkout fos3-seal`, then in `apps/advocate`: `npx tsx evaluation/fos3/engine-fingerprint.ts && npx tsx evaluation/fos3/predict.ts`, and after checking out the latest commit (which adds the labels), `npx tsx evaluation/fos3/score.ts`. Use `fos2-seal` with `evaluation/fos2` and `fos1-seal` with `evaluation/fos` for the earlier rounds.
 
 ## Inspiration
 Policy wording changes over time, and each version is an edition. What binds a customer is the edition they agreed to when they took out or renewed cover, not the one on the website today. When a decline quotes the wrong edition, it is often overturned months later by a complaint or an ombudsman. The customer waits, and the firm pays the claim plus the cost of being wrong. The wording already lives in Confluence, with every edit kept in page history, and the cases live in Jira.
@@ -60,7 +60,7 @@ Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL
 
 ## Sealed outside test (real Financial Ombudsman decisions)
 
-The demo data is seeded, so a seeded backtest proves only the mechanism. We also ran the **unchanged engine blind on 24 published Financial Ombudsman decisions**:
+The demo data is seeded, so a seeded backtest proves only the mechanism. We ran three sealed tests on 72 published Financial Ombudsman decisions, 24 per test. Test 1 ran the **unchanged engine blind on 24 published Financial Ombudsman decisions**:
 - 8 disputes about which wording applied;
 - 8 controls, where the ombudsman upheld the decline;
 - 8 overturned for other reasons.
@@ -73,7 +73,7 @@ The demo data is seeded, so a seeded backtest proves only the mechanism. We also
 
 Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, every case listed: [`evaluation/fos/RESULTS.md`](evaluation/fos/RESULTS.md).
 
-**Results:**
+**Test 1 results (engine 1.0):**
 - **0 false alarms in 19 declines the ombudsman upheld**, and 1 flag, which was correct: the insurer had applied an endorsement retrospectively.
 - **It caught 1 of 5 overturns.**
 - **The misses are explained:**
@@ -91,7 +91,14 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
   - a term applied retrospectively after a misrepresentation;
   - overturns where the insurer could not prove the exclusion applied.
 
-  Neither is re-scored. Both are next.
+  Neither is re-scored. Both went into engine 1.2.
+
+**Test 3 results (engine 1.2, the strictest round):** we sealed a **third, fresh set of 24 decisions** (none screened for tests 1 or 2). This time the encoders read only the text before the ombudsman's findings, the labels stayed private (only their hash was committed), and the predictions were pushed 3 hours 7 minutes after the seal, before the labels: [`evaluation/fos3/RESULTS.md`](evaluation/fos3/RESULTS.md). An addendum, pushed before the run, disclosed three cases where some reasoning got through the cut, and committed us to reporting both all 24 and the other 21. After scoring, a review found two more such cases (one of them a hit) and that a verifier had read the investigator's view while dating a renewal; all of it is reported in the results.
+- **0 false alarms in 13 upheld declines.** Controls quiet again, 8 of 8: across three tests that is 24 of 24.
+- **Wording disputes: 2 of 3 overturns flagged**, both by the renewal rule and both with caveats: DRN-4919732 scores exactly the threshold (50) and its background leaked the ombudsman's reasoning; DRN-4899607 was flagged partly for a different reason (the engine argued a renewal endorsement was not highlighted; the ombudsman found the leak began before the renewal). The miss, DRN-4334761, turned on an unusual term not highlighted at the point of sale, which no rule checks.
+- **Engine 1.2's renewal-notice change removed the one false alarm** that engine 1.1 raises on these 24 (we ran 1.1 at its own seal to check).
+- **The 8 overturns for other reasons were all missed**: 5 turned on fairness, 2 on whether a non-disclosure was a qualifying misrepresentation, 1 on evidence. The new misrepresentation argument did not fire, because in both cases the term was in the customer's wording; it only covers a term that is not. Overall: **2 of 11 overturns flagged.**
+- **The pre-registered 21 give the same hits, misses and false alarms**: the three cut-artefact cases named before the run were all controls that stayed quiet. **Without all five leaked cases** (not pre-registered): 1 of 10 overturns flagged, 0 false alarms in 9. The round's evidence for staying quiet is strong; its evidence for catching overturns is weak.
 
 ## Claims → code → test
 
@@ -110,7 +117,7 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
 | The agent's write action answers an argument as the signed-in user, under the panel's rules, and the gate still decides | `src/rovo/actions.ts` (`answerArgumentAction`), `manifest/base.yml` (`answer-argument`, UPDATE) | `test/rovo/actions.test.ts` |
 | A clause that came in or changed at the last renewal is raised (engine 1.1) | `src/core/rules/renewalChange.ts` | `test/core/rules/renewalChange.test.ts` |
 | Engine 1.2, from round 2's named gaps: misrepresentation remedy, exclusion not shown to apply, renewal notice answers the renewal argument | `src/core/rules/clauseAbsent.ts`, `src/core/rules/exclusionUnproven.ts`, `src/core/rules/renewalChange.ts` | `test/core/rules/engine12.test.ts`; judged only on round 3, sealed after the change |
-| Blind tests on real ombudsman decisions, sealed before the engine ran (two rounds, 48 decisions) | `evaluation/fos*/predict.ts`, `score.ts`, `engine-fingerprint.ts` | `evaluation/fos/` and `evaluation/fos2/`: `PROTOCOL.md`, `SEAL.json`, `RESULTS.md` (git history shows seal, then predictions, then score, for each) |
+| Blind tests on real ombudsman decisions, sealed before the engine ran (three rounds, 72 decisions) | `evaluation/fos*/predict.ts`, `score.ts`, `engine-fingerprint.ts` | `evaluation/fos/`, `evaluation/fos2/` and `evaluation/fos3/`: `PROTOCOL.md`, `SEAL.json`, `RESULTS.md` (git history shows seal, then predictions, then score, for each; in round 3 the labels follow the predictions) |
 | The risk is called a score, never a chance or a percentage | `src/frontend/*.jsx`, `src/core/report/boardPack.ts`, `src/rovo/actions.ts`, `prompts/agent-prompt.txt` | `test/core/report/boardPack.test.ts`, `test/rovo/actions.test.ts`, `test/graph/graph.test.ts` |
 
 ## Criterion → evidence
@@ -120,7 +127,7 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
 | Quality of the idea | Edition-aware arguments from Confluence history (see "How it differs"); the gate asks for answers, not a particular outcome |
 | Implementation | Forge-only, deterministic engine; 1,127 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
 | Design | One panel on the work item, Jira's own status buttons and Jira's own refusal text; plain-English arguments; a ready-to-send customer letter; a 6-step solo judge path with Replay |
-| Potential impact | Two sealed blind tests on 48 real ombudsman decisions: on wording disputes, 3 of 4 overturns flagged (3 false alarms in 12); all 16 controls quiet; the renewal rule built from round 1's miss caught both renewal overturns in a fresh round, with 3 false alarms where the renewal pack had highlighted the change; overall 5 of 13 overturns flagged and 5 false alarms in 35, every one explained. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
+| Potential impact | Three sealed blind tests on 72 real ombudsman decisions: on wording disputes, 5 of 7 overturns flagged (3 false alarms in 17); all 24 controls quiet; in the strictest round (labels private until the predictions were public), 0 false alarms in 13; overall 7 of 24 overturns flagged and 5 false alarms in 48, every one explained, misses included. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
 | Use of Atlassian platform | Jira workflow validator, trigger, entity properties with JQL, custom field, Confluence page history, Rovo agent and MCP, Teamwork Graph connector and read (the read drives the independence check) |
 
 ## Challenges
@@ -136,7 +143,7 @@ Live on a real Jira Cloud and Confluence site: CLM-1 reviewed at an overturn ris
 Fairness is easier to enforce than to promise: putting the gate in the workflow means nobody has to remember to be fair.
 
 ## Honest limits
-- **The demo data is seeded:** the 30 claims, 6 precedents and the in-app backtest's labels are seeded, so "8 of 9 flagged" shows the mechanism. The outside evidence is two sealed tests on real ombudsman decisions: small (48 decisions, 13 overturned), honest about misses and false alarms, and each states its own limits.
+- **The demo data is seeded:** the 30 claims, 6 precedents and the in-app backtest's labels are seeded, so "8 of 9 flagged" shows the mechanism. The outside evidence is three sealed tests on real ombudsman decisions: small (72 decisions, 24 overturned), honest about misses and false alarms, and each states its own limits.
 - **Facts are mostly entered by hand:** the agreed date and amounts are typed or seeded. The cited edition and clause can now come from the pasted decline letter, which the handler confirms. Nothing reads a policy system yet.
 - **The overturn risk score is not a probability**, and its weights are set by hand.
 - **Not legal advice:** decision support; the handler decides.
@@ -145,7 +152,7 @@ Fairness is easier to enforce than to promise: putting the gate in the workflow 
 - **Remove demo is not built**; Replay resets the three open claims.
 
 ## What's next
-Round 3 of the sealed test (engine 1.2, sealed in public hours before it runs), a complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, packs for travel, motor and pet cover, and dropping the scopes no code path uses.
+Arguments for the three gaps round 3 named (whether the customer could reasonably have known about a gradual leak, whether a non-disclosure was a qualifying misrepresentation, and whether an unusual term was highlighted at the point of sale), judged only on a fourth sealed round with a stricter cut; a complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, packs for travel, motor and pet cover, and dropping the scopes no code path uses.
 
 ## Built with
 Atlassian Forge, Jira, Jira Service Management, Confluence, Forge SQL, Rovo, Teamwork Graph, TypeScript, React (UI Kit), Vitest, fast-check. No external services: eligible for Runs on Atlassian. Decision support, not legal advice.
