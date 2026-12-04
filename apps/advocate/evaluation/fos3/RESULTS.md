@@ -41,7 +41,7 @@ Why it happened: `cut.mjs` drops text after the findings heading and paragraphs 
 
 | Group | Cases | Hits | Misses | False alarms | Correctly quiet |
 |---|---|---|---|---|---|
-| A, wording disputes (any kind; not targeted this time) | 8 | 2 | 1 | 0 | 5 |
+| A, wording disputes (brief: any kind; 12 of finder A's 24 searches still named renewal changes, see `screening.json`) | 8 | 2 | 1 | 0 | 5 |
 | B, controls | 8 (5 clean) | 0 | 0 | 0 | 8 (5 clean) |
 | C, other reasons | 8 | 0 | 8 | 0 | 0 |
 
@@ -148,4 +148,5 @@ The ombudsman's reason is our summary of the published decision. Each explanatio
   - **Gradual damage and awareness:** whether the customer could reasonably have known about a leak. It is the reason for 4 of the 5 fairness misses.
   - **Misrepresentation:** whether a non-disclosure qualifies, and the retro-screen.
   - **Onerous terms:** whether an unusual term was highlighted at the point of sale.
+- **The pre-seal check is a screen, not an audit.** Encoding and both verifications ran as parallel agents in about 10 minutes (18:19:37 to 18:29:44), and they missed two leaks. Round 4 adds a second agent's outcome check on every background before sealing.
 - **No tuning on these cases.** The engine, its weights and the threshold are exactly as sealed. Any change these gaps prompt becomes engine 1.3, judged only on a new sealed test, never on these 24.

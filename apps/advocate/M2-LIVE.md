@@ -61,7 +61,7 @@ Seven steps, all Done (`job seed: done` at 15:11:44Z). The three M2 terms steps 
 
 - **Agent:** "The Advocate" appears in Rovo Chat's agent search on one-atlas-varf, with its description and two conversation starters.
 - **On CLM-1, starter "What changed in the clause the decline cites?":** the agent called the app's actions and answered from the case data: "Clause 4.7, which the decline cites, does not exist in the edition the customer agreed to (E3). It was first introduced in edition E4." It quoted the E4 gradual-leakage wording exactly and said E3 had no such clause. Rovo then suggested the follow-ups "Which edition added this clause?" and "Can you compare E3 and E4?".
-- **Rovo MCP server `advocate-mcp`:** deployed with the same three tools (`explain-decision`, `resolve-wording`, `diff-clause`). Each reads the work item as the caller first, so a person who cannot see a claim gets "cannot see".
+- **Rovo MCP server `advocate-mcp`:** deployed with the same three tools (`explain-decision`, `resolve-wording`, `diff-clause`). (`check-letter` was added later; the manifest now lists four tools.) Each reads the work item as the caller first, so a person who cannot see a claim gets "cannot see".
 
 # Teamwork Graph (Dec 3 2026)
 

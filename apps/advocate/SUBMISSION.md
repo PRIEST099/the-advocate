@@ -15,14 +15,14 @@
 
 | | |
 |---|---|
-| Wording disputes, the cases the product is built for | **5 of 7 overturns flagged**; 3 false alarms in 17 upheld declines. Three of the five hits score exactly the threshold (renewal weight 50 = threshold 50) |
-| Round 3, the strictest (engine 1.2, labels private until the predictions were public) | **0 false alarms in 13 upheld declines**. 2 of 11 overturns flagged, both wording disputes (2 of 3), both with caveats: one scores exactly the threshold and its background leaked the ombudsman's reasoning (found after scoring); the other was flagged partly for a different reason. Without the five cases whose background carried reasoning: 1 of 10 overturns flagged, 0 false alarms in 9. The 8 overturns for other reasons were all missed: 5 on fairness, 2 on whether a non-disclosure was a qualifying misrepresentation, 1 on evidence |
+| Wording disputes, the cases the product is built for | **5 of 7 overturns flagged**; 3 false alarms in 17 upheld declines. Across three engines: 1 of 2, then 2 of 2 in a sample aimed at renewal changes, then 2 of 3. Three of the five hits score exactly the threshold (renewal weight 50 = threshold 50). In round 3 one hit's background leaked and the other was flagged partly for a different reason |
+| Round 3 (engine 1.2, labels private until the predictions were public; reasoning leaked into 5 of 24 backgrounds, all disclosed) | **0 false alarms in 13 upheld declines**. 2 of 11 overturns flagged, both wording disputes (2 of 3), both with caveats: one scores exactly the threshold and its background leaked the ombudsman's reasoning (found after scoring); the other was flagged partly for a different reason. Without the five cases whose background carried reasoning: 1 of 10 overturns flagged, 0 false alarms in 9; that one hit's renewal date rests on placeholders from a verifier who had read the investigator's view, so no round 3 hit is fully clean. The 8 overturns for other reasons were all missed: 5 on fairness, 2 on whether a non-disclosure was a qualifying misrepresentation, 1 on evidence |
 | Controls (the term was in the customer's wording) | **24 of 24 quiet**. This is partly by design: a control has one edition, so the edition rules cannot fire |
 | All 72 | 7 of 24 overturns flagged, 5 false alarms in 48. It misses overturns that turn on fairness, medical evidence, the burden of proof, whether a misrepresentation qualifies or whether an unusual term was highlighted at sale, which it does not judge |
 
 - **What an error costs.** In the app, a false alarm costs the handler one written answer. A miss can cost the customer their claim.
-- **Who did the work.** The finders, encoders, labeller and verifiers were AI agents briefed outcome-blind. Their briefs are published (`evaluation/fos*/agent-briefs.js`), and so is every disclosure.
-- **How to read the numbers.** The labels come from outside decisions, not a test set we wrote. The rounds are small, so treat every rate as rough.
+- **Who did the work.** The finders, encoders, labeller and verifiers were AI agents. The finders were briefed by group (the control and other-reason groups are defined by the outcome); the encoders and verifiers were briefed outcome-blind; a separate labeller read the outcome. All briefs are published (`evaluation/fos*/agent-briefs.js`), and so is every disclosure.
+- **How to read the numbers.** The labels come from outside decisions, not a test set we wrote, and in round 3 they stayed private until our answers were public. Scores on test sets a team writes itself are usually higher; ours are harder to earn and harder to fake. The rounds are small, so treat every rate as rough.
 - **Reproduce** at the round's seal, because the engine has moved on since: `git checkout fos3-seal`, then in `apps/advocate`: `npx tsx evaluation/fos3/engine-fingerprint.ts && npx tsx evaluation/fos3/predict.ts`, and after checking out the latest commit (which adds the labels), `npx tsx evaluation/fos3/score.ts`. Use `fos2-seal` with `evaluation/fos2` and `fos1-seal` with `evaluation/fos` for the earlier rounds.
 
 ## Inspiration
@@ -32,6 +32,7 @@ Policy wording changes over time, and each version is an edition. What binds a c
 - Declines do quote the wrong edition. In [FOS decision DRN7270146](https://www.financial-ombudsman.org.uk/decision/DRN7270146.pdf) (2018) an insurer refused a claim under the legal-expenses section of a household policy using a tenancy exclusion that was not in the customer's version for that policy year, and admitted it "quoted the wrong policy". On the right wording the claim still was not covered, and the ombudsman awarded £150 for the error and delay. That is the point of The Advocate: catch the wrong edition before the letter goes out, then decide on the right one.
 - In 2024/25 consumers took 7,321 buildings-insurance complaints to the Ombudsman and 41% were upheld ([FOS annual complaints data 2024/25](https://www.financial-ombudsman.org.uk/data-insight/our-insight/annual-complaints-data-insight-2024-25)); claim declines are the most common reason buildings customers complain ([FOS, Aug 2024](https://financial-ombudsman.org.uk/news/buildings-insurance-complaints-hit-10-year-high)).
 - The FCA says some policy wordings may be "unclear, inaccurate, or out-of-date" ([FCA response to the Which? super-complaint, Dec 2025](https://www.fca.org.uk/publication/corporate/fca-response-which-super-complaint.pdf)).
+- In our 72 sealed decisions, 7 of the 24 overturns were wording disputes: the edition rules target those, and the rebut-or-concede gate records answers for the rest.
 - Each case that reaches the Ombudsman can cost the firm up to £680 in fees, before any redress ([FOS case fees](https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/case-fees)).
 Sources and verification notes: `13-external-evidence.md`.
 
@@ -61,9 +62,9 @@ Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL
 ## Sealed outside test (real Financial Ombudsman decisions)
 
 The demo data is seeded, so a seeded backtest proves only the mechanism. We ran three sealed tests on 72 published Financial Ombudsman decisions, 24 per test. Test 1 ran the **unchanged engine blind on 24 published Financial Ombudsman decisions**:
-- 8 disputes about which wording applied;
+- 8 in a wording-dispute group (2 overturned);
 - 8 controls, where the ombudsman upheld the decline;
-- 8 overturned for other reasons.
+- 8 in a group meant to hold overturns for other reasons (3 overturned; in the other 5 the decline stood).
 
 **How the test was kept honest:**
 - The decisions were chosen by a fixed rule from 142 screened rows (139 distinct decisions).
@@ -127,7 +128,7 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
 | Quality of the idea | Edition-aware arguments from Confluence history (see "How it differs"); the gate asks for answers, not a particular outcome |
 | Implementation | Forge-only, deterministic engine; 1,127 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
 | Design | One panel on the work item, Jira's own status buttons and Jira's own refusal text; plain-English arguments; a ready-to-send customer letter; a 6-step solo judge path with Replay |
-| Potential impact | Three sealed blind tests on 72 real ombudsman decisions: on wording disputes, 5 of 7 overturns flagged (3 false alarms in 17); all 24 controls quiet; in the strictest round (labels private until the predictions were public), 0 false alarms in 13; overall 7 of 24 overturns flagged and 5 false alarms in 48, every one explained, misses included. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
+| Potential impact | Three sealed blind tests on 72 real ombudsman decisions: on wording disputes, 5 of 7 overturns flagged across three engines, 3 of the 5 hits at the threshold (3 false alarms in 17); all 24 controls quiet; in the strictest round (labels private until the predictions were public), 0 false alarms in 13; overall 7 of 24 overturns flagged and 5 false alarms in 48, every one explained, misses included. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
 | Use of Atlassian platform | Jira workflow validator, trigger, entity properties with JQL, custom field, Confluence page history, Rovo agent and MCP, Teamwork Graph connector and read (the read drives the independence check) |
 
 ## Challenges
@@ -152,7 +153,7 @@ Fairness is easier to enforce than to promise: putting the gate in the workflow 
 - **Remove demo is not built**; Replay resets the three open claims.
 
 ## What's next
-Arguments for the three gaps round 3 named (whether the customer could reasonably have known about a gradual leak, whether a non-disclosure was a qualifying misrepresentation, and whether an unusual term was highlighted at the point of sale), judged only on a fourth sealed round with a stricter cut; a complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, packs for travel, motor and pet cover, and dropping the scopes no code path uses.
+Arguments for the three gaps round 3 named (whether the customer could reasonably have known about a gradual leak, whether a non-disclosure was a qualifying misrepresentation, and whether an unusual term was highlighted at the point of sale), judged only on a fourth sealed round with a stricter cut; a complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, packs for travel, motor and pet cover, and a customer build without the three demo-seeding scopes (`manage:jira-project`, `write:space:confluence`, `write:confluence-space`).
 
 ## Built with
 Atlassian Forge, Jira, Jira Service Management, Confluence, Forge SQL, Rovo, Teamwork Graph, TypeScript, React (UI Kit), Vitest, fast-check. No external services: eligible for Runs on Atlassian. Decision support, not legal advice.
