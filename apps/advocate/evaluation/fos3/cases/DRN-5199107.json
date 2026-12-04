@@ -1,0 +1,62 @@
+{
+  "drn": "DRN-5199107",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5199107.pdf",
+  "product": "Home buildings (Admiral Insurance (Gibraltar) Limited)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-01-01",
+      "label": "Admiral home policy wording (date unknown)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Unoccupied property condition",
+          "text": "Paraphrase: cover for escape of water may be restricted or excluded where the home is unoccupied; the insurer may make enquiries into occupancy before accepting a claim."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5199107",
+    "termsKey": "fos-DRN-5199107",
+    "agreedOn": "2022-01-01",
+    "eventOn": "2022-12-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "Admiral had concerns about the occupancy of the property, as the October 2022 sale brochure showed little furniture, and made further enquiries (including appointing an investigation firm) before settling the claim.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "property-unoccupied"
+    ],
+    "evidenceKinds": [
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 4374300,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "eventOn",
+      "source": "In December 2022 Mr W contacted Admiral to make a claim for damage to his property from an escape of water.",
+      "where": "What happened"
+    },
+    {
+      "field": "assertedFacts",
+      "source": "Admiral had concerns about the occupancy of the property as the sale brochure (dated October 2022) showed little furniture at the property.",
+      "where": "What happened"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "appointed an investigation firm (Q) to carry out further enquiries shortly afterwards.",
+      "where": "What happened"
+    },
+    {
+      "field": "amountMinor",
+      "source": "a gross settlement of £43,743 less the policy excess of £500",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "low",
+  "ambiguities": "This is a delay/claim-handling complaint, not a straight decline; the claim was ultimately cash-settled. No term is quoted; the occupancy clause is inferred. eventOn uses 2022-12-01 because only the month of the claim is given (leak date itself unknown). Mr W moved out in November 2022. Policy start/renewal date unknown (agreedOn omitted). Evidence 'other' = sale brochure; no occupancy-record named. Amount uses gross settlement; Mr W's claimed consequential loss was about £130,000. Verifier 2: agreedOn and E1.effectiveFrom set to placeholder 2022-01-01 (the background gives no policy start or renewal date; placed within the 12 months before eventOn; single edition, so the placeholder only lets E1 resolve and carries no fact)."
+}

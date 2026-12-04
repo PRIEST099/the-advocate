@@ -1,0 +1,64 @@
+{
+  "drn": "DRN-4116200",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4116200.pdf",
+  "product": "Home buildings insurance (AA Underwriting Insurance Company Limited)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2021-04-01",
+      "label": "AA home policy wording (date unknown)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Exclusion - gradually operating causes",
+          "text": "Paraphrase: the policy does not cover damage resulting from gradually operating causes (damage occurring over a period of time)."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4116200",
+    "termsKey": "fos-DRN-4116200",
+    "agreedOn": "2021-04-01",
+    "eventOn": "2022-03-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The surveyor's photos showed mould and quite extensive damage, indicating the leak had been going on for a period of time; the damage resulted from gradually operating causes, which the policy does not cover.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "leak-gradual",
+      "mould-present"
+    ],
+    "evidenceKinds": [
+      "surveyor-report",
+      "photo"
+    ],
+    "vulnerable": false,
+    "amountMinor": 250000,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "declineReason",
+      "source": "It concluded the damage resulted from “gradually operating causes”, told Mr M this meant the damage wasn’t covered by his policy",
+      "where": "What happened"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "It said its surveyor’s photos showed “mould… and quite extensive damage",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "In March 2022, he noticed a leak in his bathroom.",
+      "where": "What happened"
+    },
+    {
+      "field": "amountMinor",
+      "source": "he paid just under £2,500 (including VAT) for repairs",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Exclusion wording not quoted beyond the phrase 'gradually operating causes'; clause text is a paraphrase. Policy start/renewal date unknown. eventOn = month leak noticed (2022-03-01); AA notified 23 June 2022 after a separate home emergency insurer's engineer attempted repairs. Amount 'just under £2,500' rounded to 250000. Verifier 2: agreedOn and E1.effectiveFrom set to placeholder 2021-04-01 (the background gives no policy start or renewal date; placed within the 12 months before eventOn; single edition, so the placeholder only lets E1 resolve and carries no fact)."
+}

@@ -1,0 +1,60 @@
+{
+  "drn": "DRN-5785276",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5785276.pdf",
+  "product": "Travel insurance, annual (Zurich)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2025-02-20",
+      "label": "Annual travel policy taken out 20 February 2025",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Travel delay",
+          "text": "Paraphrase: travel delay benefit applies only where the insured person is delayed for a minimum of 12 hours."
+        },
+        {
+          "ref": "1.2",
+          "title": "Cancellation",
+          "text": "Paraphrase: cancellation section covering costs where the trip is cancelled for an insured reason (wording not quoted in the background)."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5785276",
+    "termsKey": "fos-DRN-5785276",
+    "agreedOn": "2025-02-20",
+    "coverSince": "2025-02-20",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "There was no cover for travel delay as Miss S hadn't been delayed for the minimum of 12 hours for the travel delay benefit to apply; the cancellation section of the policy didn't apply to the claim.",
+    "category": "travel-cancellation",
+    "assertedFacts": [
+      "delay-under-minimum-period"
+    ],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "facts.agreedOn",
+      "source": "Miss S took out an annual travel insurance policy on 20 February 2025.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "It said there was no cover for travel delay as Miss S hadn't been delayed for the minimum of 12 hours for the travel delay benefit to apply.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.assertedFacts",
+      "source": "She'd booked a return ferry from the UK mainland to the island where she lives for 8am which was cancelled due to bad weather. So she booked a flight back home leaving at 19:15pm the same day.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Date of the cancelled ferry/event not given (eventOn omitted). Clause texts are paraphrases; cancellation wording unknown. Category is really travel delay / disruption; nearest enum used. Background is truncated after 'In summary she said:'. Claim amount (flight cost) not stated. No evidence documents mentioned."
+}

@@ -1,0 +1,87 @@
+{
+  "drn": "DRN-4552676",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4552676.pdf",
+  "product": "Pet insurance (Allianz)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2021-11-16",
+      "label": "Policy wording before Allianz endorsement (previous underwriter)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Cruciate ligament cover (no endorsement)",
+          "text": "Paraphrase: no endorsement excluding hind-leg cruciate ligament claims applied before the November 2022 renewal."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2022-11-16",
+      "label": "Allianz renewal wording with endorsements effective 16 November 2022",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Endorsement - cruciate ligament exclusion (both hind legs)",
+          "text": "Paraphrase: excludes any claims relating to cruciate ligament damage in both hind legs."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4552676",
+    "termsKey": "fos-DRN-4552676",
+    "agreedOn": "2022-11-16",
+    "coverSince": "2021-11-16",
+    "eventOn": "2023-05-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "1.1",
+    "declineReason": "The dog had treatment for cruciate damage to the left hind leg between November 2021 and January 2022, so in line with its underwriting criteria Allianz applied an endorsement at renewal excluding any further hind leg cruciate damage claims, and the claim fell within it.",
+    "category": "pet",
+    "assertedFacts": [
+      "pre-existing-condition",
+      "prior-cruciate-treatment"
+    ],
+    "evidenceKinds": [
+      "renewal-notice",
+      "vet-records"
+    ],
+    "vulnerable": true,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "facts.eventOn",
+      "source": "Ms M's dog was diagnosed with cruciate ligament disease in the right hind leg in May 2023.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E2",
+      "source": "It wrote to her providing her policy documents for its renewal in September. This included confirmation of the policy endorsements that came into effect from 16 November 2022.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.assertedFacts",
+      "source": "Allianz says Ms M's dog had received treatment for cruciate damage for the left hind leg between November 2021 and January 2022.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.vulnerable",
+      "source": "Ms M also explains that her husband had experienced a period of poor health, which had occupied a lot of her time.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "She says the endorsement was buried in the terms and condition.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.coverSince",
+      "source": "It declined the claim because of an endorsement it had applied when the policy renewed.",
+      "where": "What happened; agreedOn (16 November 2022) was a renewal, and the dog was treated between November 2021 and January 2022; placeholder equal to the start of the prior policy year (E1 effectiveFrom), 2021-11-16"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "coverSince is a placeholder (2021-11-16, the start of the prior policy year): the policy existed before Allianz took over in October 2022, but its start date is not given. E1 effectiveFrom is a placeholder one year before the renewal. Clause texts are paraphrases. Event day unknown (May 2023, set to the 1st). Customer says the document link did not work. Vulnerability flag based on caring for an unwell husband - judgement call. Claim amount not stated."
+}

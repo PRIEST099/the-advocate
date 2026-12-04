@@ -1,0 +1,53 @@
+{
+  "drn": "DRN-6115771",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6115771.pdf",
+  "product": "Home buildings insurance (Zurich)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2025-01-01",
+      "label": "Zurich buildings policy wording and schedule held by Mr C at the time of the November 2025 flood (start date not stated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Buildings cover - storm",
+          "text": "Paraphrase: the policy covers damage to the buildings caused by storm."
+        },
+        {
+          "ref": "1.2",
+          "title": "Buildings cover - flood",
+          "text": "Paraphrase: the standard wording/IPID lists flood as an insured event, subject to any endorsement in the schedule."
+        },
+        {
+          "ref": "2.1",
+          "title": "Schedule endorsement - flood exclusion",
+          "text": "Paraphrase: an endorsement on the policy schedule specifically excludes damage caused by flood."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-6115771",
+    "termsKey": "fos-DRN-6115771",
+    "agreedOn": "2025-01-01",
+    "eventOn": "2025-11-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "2.1",
+    "declineReason": "Mr C's policy schedule contained an endorsement specifically excluding flood.",
+    "category": "flood",
+    "assertedFacts": ["flood-excluded-by-endorsement"],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "facts.eventOn", "source": "In November 2025, Mr C's home was damaged when a nearby river burst its bank during a storm.", "where": "What happened; day not stated, encoded 2025-11-01" },
+    { "field": "facts.declineReason", "source": "It said Mr C's policy schedule contained an endorsement specifically excluding flood.", "where": "What happened" },
+    { "field": "editions[0].clauses[0..1]", "source": "documents like his insurance product information document (\"IPID\") indicated he had cover for storm and flood", "where": "What happened (Mr C's complaint points); no wording quoted, clauses are paraphrases" },
+    { "field": "editions[0].clauses[0]", "source": "the policy covers storm which caused the flooding", "where": "What happened (Mr C's complaint points)" },
+    { "field": "facts.agreedOn", "source": "Mr C held a buildings insurance policy with Zurich.", "where": "What happened; no start or renewal date given, agreedOn is a placeholder (2025-01-01) inside the policy year before the event" }
+  ],
+  "encodingConfidence": "low",
+  "ambiguities": "Background gives no inception or renewal date, so agreedOn and edition effectiveFrom are placeholders; coverSince unknown and omitted. No policy wording quoted; all clauses paraphrased. Background does not say whether the endorsement was added at a renewal or present from the start, or whether any renewal letter highlighted it, so a single edition is encoded. Category could arguably be storm (Mr C says the storm caused the flooding) but the insurer relied on the flood endorsement. Claim amount unknown."
+}

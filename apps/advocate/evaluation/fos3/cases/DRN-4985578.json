@@ -1,0 +1,68 @@
+{
+  "drn": "DRN-4985578",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4985578.pdf",
+  "product": "Travel insurance (Zurich Insurance Company Ltd)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-05-01",
+      "label": "Zurich travel insurance wording bought May 2023",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Cancellation cover",
+          "text": "Paraphrase (wording not quoted in the record): the policy covers irrecoverable trip costs if the insured has to cancel because they become ill."
+        },
+        {
+          "ref": "1.2",
+          "title": "Health declaration / duty to disclose pre-existing medical conditions",
+          "text": "Paraphrase (wording not quoted in the record): when buying the policy the insured must declare pre-existing medical conditions; if they are not disclosed the insurer may decline claims arising from them."
+        },
+        {
+          "ref": "1.3",
+          "title": "Undeclared pre-existing conditions exclusion",
+          "text": "Paraphrase (wording not quoted in the record): no cover for claims arising from a pre-existing medical condition that was not declared and accepted."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4985578",
+    "termsKey": "fos-DRN-4985578",
+    "agreedOn": "2023-05-01",
+    "coverSince": "2023-05-01",
+    "eventOn": "2023-10-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "Mr S hadn't disclosed a pre-existing medical condition when purchasing the policy in May 2023.",
+    "category": "travel-cancellation",
+    "assertedFacts": [
+      "pre-existing-condition",
+      "condition-not-disclosed"
+    ],
+    "evidenceKinds": [],
+    "misrepresentationRemedy": true,
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "agreedOn",
+      "source": "Mr S hadn’t disclosed a pre-existing medical condition when purchasing the policy in May 2023.",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "shortly beforehand, Mr S was admitted to hospital as an emergency",
+      "where": "What happened"
+    },
+    {
+      "field": "misrepresentationRemedy",
+      "source": "Zurich declined the claim on the basis that Mr S hadn’t disclosed a pre-existing medical condition",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Purchase day in May 2023 unknown (01 used). Hospital admission date is only 'shortly before' the 12 October 2023 departure; eventOn is an estimate. Wording not quoted; clauses paraphrased. misrepresentationRemedy set true because the decline rests on non-disclosure at purchase, but the background does not say what Zurich would have done had it known (e.g. excluded the condition or refused cover). Which condition and medical evidence on file not stated. Amount not stated."
+}

@@ -1,0 +1,57 @@
+{
+  "drn": "DRN-3981108",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3981108.pdf",
+  "product": "Home buildings and contents insurance (AA Underwriting Insurance Company Limited)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2021-02-01",
+      "label": "AA home policy wording (date unknown)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Exclusion - damage caused over a period of time / gradually",
+          "text": "Paraphrase: the policy specifically excludes damage caused over a period of time (gradual damage)."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-3981108",
+    "termsKey": "fos-DRN-3981108",
+    "agreedOn": "2021-02-01",
+    "eventOn": "2022-01-31",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The damage wasn't caused by a one-off event but had been going on for a period of time, happening gradually; the policy specifically excludes damage caused over a period of time.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "leak-gradual"
+    ],
+    "evidenceKinds": [
+      "surveyor-report"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "eventOn",
+      "source": "on 31 January 2022, a water storage tank in the loft of her property failed",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "AA said the policy specifically excluded damage caused over a period of time.",
+      "where": "What happened"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "a surveyor it appointed had attended Mrs D’s property and noted that the bedroom ceiling had bowed and stained",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Exclusion wording not quoted; paraphrased. Policy start/renewal date and claim value unknown (amountMinor 0 = unknown). AA accepted the tank was faulty but asserted the damage was gradual. Verifier 2: agreedOn and E1.effectiveFrom set to placeholder 2021-02-01 (the background gives no policy start or renewal date; placed within the 12 months before eventOn; single edition, so the placeholder only lets E1 resolve and carries no fact)."
+}

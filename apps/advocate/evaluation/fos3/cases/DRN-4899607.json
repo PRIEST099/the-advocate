@@ -1,0 +1,87 @@
+{
+  "drn": "DRN-4899607",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4899607.pdf",
+  "product": "Home buildings insurance (AXA)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-06-30",
+      "label": "Original policy wording before unoccupancy endorsements (prior policy year; start date is a placeholder)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water cover (standard policy, no unoccupancy endorsement)",
+          "text": "Paraphrase: the standard buildings policy covered damage caused by an escape of water; no endorsement limiting cover for an unoccupied property applied."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2023-06-30",
+      "label": "Renewed policy with unoccupancy endorsements applied at the renewal (end of June 2023; day is a placeholder)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Unoccupancy endorsement - escape of water exclusion",
+          "text": "Paraphrase: endorsements applied because the property is unoccupied exclude cover for claims relating to escape of water."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4899607",
+    "termsKey": "fos-DRN-4899607",
+    "agreedOn": "2023-06-30",
+    "coverSince": "2022-06-30",
+    "eventOn": "2023-07-05",
+    "citedEditionId": "E2",
+    "citedClauseRef": "1.1",
+    "declineReason": "The property had been unoccupied since April 2023 but AXA was only told in June 2023; had it known in April the limitation endorsement would have been applied then, and the unoccupancy endorsement excludes escape of water claims.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "property-unoccupied",
+      "unoccupancy-not-disclosed"
+    ],
+    "evidenceKinds": [
+      "other"
+    ],
+    "misrepresentationRemedy": true,
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "facts.misrepresentationRemedy",
+      "source": "If we had known in April that the property had been unoccupied since this date the limitation to clause endorsement would have been applied at this time",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.eventOn",
+      "source": "In early July 2023, Mr S made a claim when he discovered significant damage in the property following an escape of water.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions",
+      "source": "He thinks the claim should be considered under the original policy before any endorsements were applied for the new policy (i.e., in the renewal).",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E2.clauses.1.1",
+      "source": "AXA applied endorsements to the policy for it been unoccupied, which excluded cover for claims relating to escape of water.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.agreedOn",
+      "source": "He thinks the claim should be considered under the original policy before any endorsements were applied for the new policy (i.e., in the renewal).",
+      "where": "What happened; the renewal fell at the end of June 2023 (date checked in the full text before the findings heading); day is a placeholder, 2023-06-30. The early June 2023 notification date (In early June 2023, Mr S informed AXA that Mrs G’s property was unoccupied) is not the agreement date."
+    },
+    {
+      "field": "facts.coverSince",
+      "source": "the original policy before any endorsements were applied for the new policy (i.e., in the renewal)",
+      "where": "What happened; cover existed before the renewal; placeholder equal to the start of the prior policy year (E1 effectiveFrom), 2022-06-30"
+    }
+  ],
+  "encodingConfidence": "low",
+  "ambiguities": "Exact days unknown: the renewal that brought in the endorsements was at the end of June 2023 (agreedOn and E2 effectiveFrom placeholder 2023-06-30); coverSince and E1 effectiveFrom are placeholders for the start of the prior policy year (2022-06-30); eventOn approximated to early July 2023 (discovery/claim). The insurer was told of the unoccupancy in early June 2023 and says it would have applied the endorsement from April 2023 had it known then. Clause texts are paraphrases. Evidence of unoccupancy is the representative’s own notification (encoded as other). Claim/loss amount not stated."
+}

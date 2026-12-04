@@ -1,0 +1,54 @@
+{
+  "drn": "DRN-5615087",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5615087.pdf",
+  "product": "Home buildings (esure Insurance Limited t/a Sheilas' Wheels)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-06-01",
+      "label": "esure (Sheilas' Wheels) home insurance wording in force at January 2024 (start date not stated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Storm",
+          "text": "Paraphrase: the policy covers damage to the buildings caused by storm."
+        },
+        {
+          "ref": "1.2",
+          "title": "Escape of water",
+          "text": "Paraphrase: the policy provides cover for sudden and unforeseen events that cause escape of water."
+        },
+        {
+          "ref": "2.1",
+          "title": "Exclusion - wear and tear and gradual damage",
+          "text": "Paraphrase: damage caused gradually over time or by general wear and tear is not covered."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5615087",
+    "termsKey": "fos-DRN-5615087",
+    "agreedOn": "2023-06-01",
+    "eventOn": "2024-01-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "2.1",
+    "declineReason": "The policy provides cover for sudden and unforeseen events that cause escape of water and the evidence is that the damage has been caused gradually over time, as a result of general wear and tear of the roof; there was no evidence of storm damage to the roof, which was in poor condition, and leak detection found no leak within the property.",
+    "category": "escape-of-water",
+    "assertedFacts": ["leak-gradual", "wear-and-tear", "no-storm-damage", "roof-poor-condition", "no-leak-found"],
+    "evidenceKinds": ["surveyor-report", "other"],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "facts.eventOn", "source": "In January 2024, Mr M returned home after being away to find water coming through a ceiling beneath an area of flat roof.", "where": "What happened; also described as the first claim 'made in early January 2024'; day not stated, encoded 2024-01-01" },
+    { "field": "editions[0].clauses[1]", "source": "esure says the policy provides cover for sudden and unforeseen events that cause escape of water", "where": "What happened; insurer's description, not quoted policy wording" },
+    { "field": "facts.citedClauseRef", "source": "the evidence is that the damage has been caused gradually over time, as a result of general wear and tear of the roof.", "where": "What happened; exclusion wording not quoted, clause text is a paraphrase" },
+    { "field": "facts.assertedFacts (no-storm-damage)", "source": "The surveyor said there was no evidence of storm damage to the roof, which was in poor condition", "where": "What happened" },
+    { "field": "facts.evidenceKinds (other)", "source": "It said the contractors did not find a leak within the property and that the damage was likely due to wear and tear of the roof", "where": "What happened; leak detection report, plus Mr M's own contractor's finding that he sent to esure" },
+    { "field": "facts.agreedOn", "source": "Mr M's complaint is about the rejection of a claim made under his home insurance policy", "where": "The complaint; no inception or renewal date given, agreedOn is a placeholder" }
+  ],
+  "encodingConfidence": "low",
+  "ambiguities": "No inception or renewal date given, so agreedOn and effectiveFrom are placeholders; exact event day not stated (early January 2024). No policy wording is quoted; the escape of water insuring clause is the insurer's description and the wear and tear / gradual exclusion is paraphrased. The insurer may be relying on the scope of the escape of water cover (sudden and unforeseen) rather than a separate exclusion. Category could be storm (surveyor first assessed under storm) but the disputed decline concerns escape of water. Mr M's contractor found a leaking air conditioning condensate pipe (repaired for £50) and he sent this to esure before it maintained its position. Mr M asked for wear-and-tear photos that esure has not supplied, so photos not counted as evidence. A separate storm claim of 22 January 2024 is out of scope. Claim amount unknown."
+}

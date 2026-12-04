@@ -1,0 +1,56 @@
+{
+  "drn": "DRN-4334761",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4334761.pdf",
+  "product": "Residential property insurance, unoccupied home (RSA)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-01-01",
+      "label": "Unoccupied property policy taken out via broker, January 2022",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Endorsement - escape of water exclusion",
+          "text": "Paraphrase: the policy endorsement excludes damage caused by an escape of water from an interior fixed heating or domestic water installation."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4334761",
+    "termsKey": "fos-DRN-4334761",
+    "agreedOn": "2022-01-01",
+    "coverSince": "2022-01-01",
+    "eventOn": "2022-12-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "An endorsement in the policy excluded damage caused by an escape of water from an interior fixed heating or domestic water installation, which applied to the leak from the internal water pipe in the loft.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "escape-from-internal-installation"
+    ],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "facts.agreedOn",
+      "source": "In January 2022 he took out insurance for the property through a broker, that was underwritten by RSA.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.eventOn",
+      "source": "In December 2022 he made a claim after he discovered a leak from an internal water pipe in the loft.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E1.clauses.1.1",
+      "source": "It said there was an endorsement in the policy that excluded damage caused by an escape of water from an interior fixed heating or domestic water installation.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "high",
+  "ambiguities": "Day of month unknown for policy start and leak (set to the 1st). Clause text is a paraphrase of the endorsement as described. No evidence documents mentioned. Claim amount not stated; periodEnd not stated."
+}

@@ -1,0 +1,74 @@
+{
+  "drn": "DRN-5229861",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5229861.pdf",
+  "product": "Pet (ELI)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-07-01",
+      "label": "ELI pet policy taken out July 2023",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Definition - Bilateral Conditions",
+          "text": "any Condition affecting body parts of which Your Pet has two, one each side of the body such as (but not limited to) ears, eyes, cruciate ligaments, hips and patellae. Note: when applying a benefit or exclusion Bilateral Conditions are considered as one Condition."
+        },
+        {
+          "ref": "1.2",
+          "title": "Definition - Condition",
+          "text": "all Clinical Signs of Injury or Illness resulting in the same diagnosis regardless of the number of incidents or the areas of the body affected."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5229861",
+    "termsKey": "fos-DRN-5229861",
+    "agreedOn": "2023-07-01",
+    "coverSince": "2023-07-01",
+    "eventOn": "2023-09-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The condition affecting the pet's limbs was bilateral, so the claims were treated as one claim and one policy limit of £4,500 applied.",
+    "category": "pet",
+    "assertedFacts": [
+      "bilateral-condition",
+      "same-diagnosis"
+    ],
+    "evidenceKinds": [
+      "vet-records"
+    ],
+    "vulnerable": false,
+    "amountMinor": 650000,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "agreedOn",
+      "source": "Mr N took out pet insurance underwritten by ELI in July 2023.",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "In September 2023 his pet had surgery on both of his legs for humeral condylar fissures",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "treated them as one claim on the basis that the condition affecting the pet’s limbs were bilateral",
+      "where": "What happened"
+    },
+    {
+      "field": "amountMinor",
+      "source": "ELI considered the claims which totalled around £6,500",
+      "where": "What happened"
+    },
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "any Condition affecting body parts of which Your Pet has two, one each side of the body",
+      "where": "Provisional decision quoted"
+    }
+  ],
+  "encodingConfidence": "high",
+  "ambiguities": "Day of month unknown for policy start and surgery; first-of-month used. This is a benefit-limit application rather than a full decline. Vet evidence on causation was supplied by Mr N at complaint stage; vet treatment records presumed on file for the claim."
+}

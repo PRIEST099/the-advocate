@@ -1,0 +1,69 @@
+{
+  "drn": "DRN-5610260",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5610260.pdf",
+  "product": "Travel, worldwide (Vitality Health Limited)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-03-01",
+      "label": "Vitality worldwide travel policy (linked to private health policy)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Exclusion - foreseeable circumstances / pre-existing condition",
+          "text": "claims arising from circumstances which could reasonably be foreseen before you arranged or started your holiday... This includes claims for treatment abroad for a physical or mental condition that you had before the start of your holiday…where it would have been reasonable for you to first seek medical advice about whether or not you should travel and it is likely that, had you done so, you would have been advised not to travel"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5610260",
+    "termsKey": "fos-DRN-5610260",
+    "agreedOn": "2023-03-01",
+    "eventOn": "2024-02-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "No evidence Mrs F had discussed a long-haul trip with her GP or consultant; given the circumstances it would have been reasonable for her to first seek medical advice about whether or not she should travel.",
+    "category": "other",
+    "assertedFacts": [
+      "pre-existing-condition",
+      "no-medical-advice-sought",
+      "foreseeable-circumstances"
+    ],
+    "evidenceKinds": [
+      "medical-records"
+    ],
+    "vulnerable": false,
+    "amountMinor": 900000,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "won’t pay for “claims arising from circumstances which could reasonably be foreseen before you arranged or started your holiday...",
+      "where": "Provisional findings"
+    },
+    {
+      "field": "declineReason",
+      "source": "Vitality says it had no evidence to confirm that Mrs F had discussed a long-haul trip with her GP or consultant.",
+      "where": "Provisional findings"
+    },
+    {
+      "field": "eventOn",
+      "source": "when she went on her trip in February 2024",
+      "where": "Provisional findings"
+    },
+    {
+      "field": "amountMinor",
+      "source": "declining her claim for medical costs incurred whilst abroad (in excess of £9,000)",
+      "where": "Provisional findings"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "the consultant’s letter dated October 2023 says her pain intensity could reach ten out of ten",
+      "where": "Provisional findings"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Claim is for emergency medical costs abroad, not cancellation; category set to 'other' (travel-cancellation is the nearest enum). Policy start date unknown (agreedOn omitted). eventOn uses 2024-02-01 (only month of travel given). Amount is 'in excess of £9,000', encoded as 900000. GP letter and consultant email (June 2024) post-date the May 2024 final response; earlier consultant records presumed on file. Vitality also relied on a non-emergency-treatment ground. Verifier 2: agreedOn and E1.effectiveFrom set to placeholder 2023-03-01 (the background gives no policy start or renewal date; placed within the 12 months before eventOn; single edition, so the placeholder only lets E1 resolve and carries no fact)."
+}

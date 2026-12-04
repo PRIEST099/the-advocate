@@ -1,0 +1,100 @@
+{
+  "drn": "DRN-4704763",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4704763.pdf",
+  "product": "Property owners / block buildings (Covea Insurance plc)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-01-01",
+      "label": "Covea property owners block policy taken out by the residents association (period dates not stated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water",
+          "text": "Paraphrase: the policy covers damage by escape of water from any tank apparatus or pipe."
+        },
+        {
+          "ref": "1.2",
+          "title": "Trace and access",
+          "text": "In the event of Damage at the Premises resulting from the escape of water or oil from any fixed installation, We will pay for costs necessarily and reasonably incurred in: (a) locating the source of Damage in order to effect repairs (b) making good. Our liability will not exceed £25,000 in any one Period of Insurance."
+        },
+        {
+          "ref": "2.1",
+          "title": "General exclusion - gradually operating causes",
+          "text": "Paraphrase: the policy excludes damage caused by or arising from or consisting of gradually operating causes, including wet or dry rot."
+        },
+        {
+          "ref": "3.1",
+          "title": "Definition - Damage",
+          "text": "Accidental loss destruction or damage unless otherwise excluded."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4704763",
+    "termsKey": "fos-DRN-4704763",
+    "agreedOn": "2022-01-01",
+    "eventOn": "2022-06-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "2.1",
+    "declineReason": "The damage happened gradually (severe dry rot to the subfloor following water ingress and a leaking pipe), so the gradually operating causes exclusion applied, and trace and access cover did not respond because the resulting damage was excluded.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "leak-gradual",
+      "dry-rot",
+      "damage-concealed-by-decoration",
+      "air-bricks-blocked"
+    ],
+    "evidenceKinds": [
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[0]",
+      "source": "The policy covers damage by escape of water from any tank apparatus or pipe.",
+      "where": "Provisional findings quoted in background; paraphrase of policy, not a direct quote"
+    },
+    {
+      "field": "editions[0].clauses[2]",
+      "source": "the policy excludes damage caused by or arising from or consisting of gradually operating causes, including wet or dry rot.",
+      "where": "Provisional findings quoted in background; reported wording, not a direct quote"
+    },
+    {
+      "field": "editions[0].clauses[1]",
+      "source": "We will pay for costs necessarily and reasonably incurred in: (a) locating the source of Damage in order to effect repairs",
+      "where": "Provisional findings; trace and access clause quoted verbatim"
+    },
+    {
+      "field": "editions[0].clauses[3]",
+      "source": "Accidental loss destruction or damage unless otherwise excluded.",
+      "where": "Provisional findings; definition quoted verbatim"
+    },
+    {
+      "field": "facts.assertedFacts",
+      "source": "several other areas where timber had been affected by dry rot, but these areas weren't easy to see as they had been filled and decorated over",
+      "where": "Provisional findings (contractor's report)"
+    },
+    {
+      "field": "facts.assertedFacts (air-bricks-blocked)",
+      "source": "the air bricks at the rear of the property had been covered over which had stopped the airflow within the subfloor",
+      "where": "Provisional findings (contractor's report)"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "Mr K's contractor has provided a report.",
+      "where": "Provisional findings; contractor's report encoded as other, timing relative to the decline not stated"
+    },
+    {
+      "field": "facts.agreedOn / facts.eventOn",
+      "source": "The flat is covered by a block insurance policy taken out by a residents association, and underwritten by Covea.",
+      "where": "What happened; no dates given anywhere, both dates are placeholders"
+    }
+  ],
+  "encodingConfidence": "low",
+  "ambiguities": "No dates at all in the background (policy period, event, claim, decline), so agreedOn, eventOn and effectiveFrom are placeholders. Policy is a block policy taken out by a residents association, not by Mr K directly. Cover and exclusion wording are reported paraphrases; only the trace and access clause and the Damage definition are quoted verbatim. The insurer's own words for the decline are not given; declineReason is built from the provisional findings' description. Two water sources (chimney ingress and nail-damaged pipe) plus covered air bricks; unclear whether the contractor's report was on file at decline. Mr K disputes the decorated areas being where the damage was. Claim amount unknown."
+}

@@ -1,0 +1,74 @@
+{
+  "drn": "DRN-3933125",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3933125.pdf",
+  "product": "Buildings insurance (QIC Europe Ltd)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2021-07-01",
+      "label": "QIC home insurance wording in force at the claim (single wording; dates estimated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water (insured event)",
+          "text": "Paraphrase (wording not quoted in the record): the policy covers loss or damage to the buildings caused by water escaping from a fixed water or heating installation."
+        },
+        {
+          "ref": "1.2",
+          "title": "Gradual damage exclusion",
+          "text": "Paraphrase (wording not quoted in the record): the policy does not cover loss or damage that happens gradually over a period of time."
+        },
+        {
+          "ref": "1.3",
+          "title": "Excess",
+          "text": "Paraphrase (wording not quoted in the record): the policyholder pays the policy excess for each claim/incident."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-3933125",
+    "termsKey": "fos-DRN-3933125",
+    "agreedOn": "2021-07-01",
+    "eventOn": "2022-06-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "After initially accepting the claim and making a settlement offer, QIC withdrew the offer and declined the claim because the damage had happened gradually; it said the evidence showed visible damage and that, because the kitchen units were removed before it inspected, it could not assess the extent of damage.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "leak-gradual",
+      "damage-visible",
+      "items-removed-before-inspection"
+    ],
+    "evidenceKinds": [
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "eventOn",
+      "source": "Whilst having a new kitchen installed, Mr and Mrs M discovered water damage caused by a leaking pipe.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "QIC then withdrew its offer and declined the claim because it said the damage had happened gradually.",
+      "where": "What happened"
+    },
+    {
+      "field": "assertedFacts",
+      "source": "it thought the evidence did show visible damage",
+      "where": "What happened"
+    },
+    {
+      "field": "assertedFacts",
+      "source": "because the kitchen units were removed prior to QIC inspecting the damage, it had been unable to assess the extent of damage",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "low",
+  "ambiguities": "The background gives no dates at all: agreedOn, E1.effectiveFrom and eventOn are placeholders. No wording quoted; clauses paraphrased. The nature of QIC's 'evidence' of visible damage is not stated (encoded 'other'). Customers also disputed two excesses being charged (clause 1.3 paraphrased). The decline came after a settlement offer was withdrawn. Amount (quotes vs offer) not stated."
+}

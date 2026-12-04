@@ -1,0 +1,73 @@
+{
+  "drn": "DRN-3838581",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3838581.pdf",
+  "product": "Buildings insurance (QIC Europe Ltd)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2021-07-01",
+      "label": "QIC home insurance wording in force at the claim (single wording; dates estimated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water (insured event)",
+          "text": "Paraphrase (wording not quoted in the record): the policy covers loss or damage to the buildings caused by water escaping from a fixed water or heating installation."
+        },
+        {
+          "ref": "1.2",
+          "title": "Gradual damage exclusion",
+          "text": "Paraphrase (wording not quoted in the record): the policy does not cover loss or damage that happens gradually over a period of time."
+        },
+        {
+          "ref": "1.3",
+          "title": "Claims condition: allow inspection before removing damaged items",
+          "text": "Paraphrase (wording not quoted in the record): the policyholder must not dispose of or remove damaged property before the insurer has had the chance to inspect it."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-3838581",
+    "termsKey": "fos-DRN-3838581",
+    "agreedOn": "2021-07-01",
+    "eventOn": "2022-06-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "The claim was declined because it was a gradual leak; QIC also said Ms B breached the policy terms because it was unable to assess the severity of the damage before items were removed.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "leak-gradual",
+      "items-removed-before-inspection"
+    ],
+    "evidenceKinds": [
+      "surveyor-report"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "eventOn",
+      "source": "When the plumber was finishing stripping the bathroom, he found a water leak.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "It then declined the claim because it said it was a gradual leak.",
+      "where": "What happened"
+    },
+    {
+      "field": "assertedFacts",
+      "source": "Ms B had breached the terms of the policy because it was unable to assess the severity of the damage prior to items being removed.",
+      "where": "What happened"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "QIC sent a surveyor to inspect the damage.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "low",
+  "ambiguities": "No dates in the background: agreedOn, E1.effectiveFrom and eventOn are placeholders. No wording quoted; clauses paraphrased. Second ground (breach of claims condition, 1.3) also relied on; primary cited is the gradual exclusion. Leak found by Ms B's own plumber during a bathroom refit; no plumber report is said to be on file. Amount not stated."
+}

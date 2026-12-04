@@ -1,0 +1,49 @@
+{
+  "drn": "DRN-5646463",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5646463.pdf",
+  "product": "Home buildings (Advantage Insurance Company Limited)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2024-04-01",
+      "label": "Advantage home insurance wording held from policy inception (date not stated, within 12 months before the October 2024 claim)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Buildings cover - escape of water",
+          "text": "Paraphrase: the policy covers damage to the home caused by an escape of water."
+        },
+        {
+          "ref": "2.1",
+          "title": "Exclusion - gradual causes",
+          "text": "Paraphrase: damage resulting from gradual causes is not covered."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5646463",
+    "termsKey": "fos-DRN-5646463",
+    "agreedOn": "2024-04-01",
+    "eventOn": "2024-10-20",
+    "citedEditionId": "E1",
+    "citedClauseRef": "2.1",
+    "declineReason": "The loss was caused by naturally occurring breakdown which likely started before the policy began; reports showed heavy mould consistent with a long-term escape of water and rising damp, indicating a long-term issue predating policy inception, and trace and access concluded the damage to the drainage system had been present for over 12 months, so the gradual causes exclusion applied.",
+    "category": "escape-of-water",
+    "assertedFacts": ["leak-gradual", "wear-and-tear", "damage-predates-policy", "long-term-mould", "rising-damp"],
+    "evidenceKinds": ["loss-adjuster-report", "plumber-report"],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "facts.eventOn", "source": "On 20 October 2024, Mr C contacted Advantage to make a claim on his home insurance policy for the damage caused by the escape of water.", "where": "What happened; leak and ceiling collapse occurred in October 2024 on or shortly before this date" },
+    { "field": "facts.citedClauseRef", "source": "it applied a policy exclusion to the claim which said damage resulting from gradual causes wasn't covered.", "where": "What happened; exclusion wording not quoted, clause text is a paraphrase" },
+    { "field": "facts.declineReason", "source": "it considered the loss to have been caused by naturally occurring breakdown which likely started before the policy began.", "where": "What happened" },
+    { "field": "facts.assertedFacts", "source": "heavy mould consistent with a long-term escape of water and rising damp, indicating a long-term issue predating the policy inception", "where": "What happened (final response of 16 January 2025)" },
+    { "field": "facts.evidenceKinds", "source": "The loss adjuster carried out their inspection on 23 October 2024, and the drainage specialist carried out a survey on 24 October 2024.", "where": "What happened; drainage specialist / trace and access survey encoded as plumber-report" },
+    { "field": "facts.agreedOn", "source": "the trace and access concluded the damage to the drainage system had been present for over 12 months", "where": "What happened; inception date not stated, insurer implies the policy began less than 12 months before the claim; agreedOn is a placeholder (2024-04-01)" }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Policy inception date not stated; the insurer's argument implies it was within 12 months of October 2024 (first policy year), so agreedOn is a placeholder and coverSince is omitted. Exact day of the leak/ceiling collapse not stated (claim notified 20 October 2024). Exclusion wording not quoted. The insurer's reasoning also relies on the damage predating inception, which may correspond to a separate 'before the policy began' term not shown in the background. A £500 excess was charged and not refunded (insurer said it was for the drainage specialist inspection); claim amount otherwise unknown, so amountMinor left 0."
+}

@@ -1,0 +1,96 @@
+{
+  "drn": "DRN-5725720",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5725720.pdf",
+  "product": "Home contents insurance (U K Insurance)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2015-01-01",
+      "label": "Old policy booklet held by Mrs B (contents temporarily removed)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Section 2B Additional cover - Moving home / contents temporarily removed (old wording)",
+          "text": "Paraphrase: the old booklet stated there was contents cover when contents had been temporarily removed, without the 72-hour temporary storage limit."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2016-01-01",
+      "label": "Current wording (changed from at least 2016) applying to the claim policy year",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Section 2B Additional cover - Moving home",
+          "text": "We will pay for loss of or damage to your contents by a cause listed under Sections 2A (and 2C, if shown in your schedule) while the contents are being moved from your home to another private property that you are going to live in permanently within the British Isles. This includes cover while the contents are temporarily stored for up to 72 hours. We won't pay for loss or damage to money; to china, glass, earthernware or other fragile items; to bicycles; caused by any paying guest or tenant"
+        },
+        {
+          "ref": "1.2",
+          "title": "Section 2B Additional cover - Contents temporarily away from home",
+          "text": "We will pay up to £5,000 for loss or damage to contents from any cause insured under Section 2A while the items are temporarily away from home in the British Isles. We won't pay for: bicycles; camping equipment; loss of money; loss by deception; loss of or damage to guests' belongings; loss by theft, vandalism or malicious acts unless these happen in an occupied private home or building where you work, or force and violence is used to enter the building; personal possessions"
+        },
+        {
+          "ref": "1.3",
+          "title": "Other policy conditions - claims (Section 2 Contents)",
+          "text": "If you make a buildings, contents, personal possessions or home emergency claim (but not a liability claim) For any claim you must: give us any relevant information and evidence that we ask for, including proof of ownership or value of the lost or damaged item and written estimates for repair. You will have to do this at your own expense"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5725720",
+    "termsKey": "fos-DRN-5725720",
+    "agreedOn": "2022-07-20",
+    "eventOn": "2023-07-19",
+    "citedEditionId": "E2",
+    "citedClauseRef": "1.1",
+    "declineReason": "No cover: the contents were left in a storage unit for more than the 72 hours of temporary storage covered while moving home, and the temporarily-away-from-home cover does not extend to this theft or to personal possessions.",
+    "category": "theft",
+    "assertedFacts": [
+      "stored-over-72-hours",
+      "stored-in-storage-unit"
+    ],
+    "evidenceKinds": [
+      "photo",
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "facts.eventOn",
+      "source": "They explained that their contents had been stolen from a storage unit on 19 July 2023.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.assertedFacts",
+      "source": "The contents were left in a storage unit on 5 July 2023, and the theft happened on 18 or 19 July 2023.",
+      "where": "Has the claim been fairly declined?"
+    },
+    {
+      "field": "editions",
+      "source": "UKI said this policy term was changed from at least 2016 to state as follows: 'This includes cover while the contents are temporarily stored for up to 72 hours.'",
+      "where": "Has the claim been fairly declined?"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "Mr and Mrs B provided evidence of ownership such as photos and receipts.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "In May 2025, UKI reconsidered Mr and Mrs B's claim but maintained to decline it for the same reasons as above.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.agreedOn",
+      "source": "Mr and Mrs B have contents cover as part of their home insurance policy.",
+      "where": "What happened; no start or renewal date given; placeholder 2022-07-20, the earliest start of an annual policy year covering the 19 July 2023 theft (the relevant wording, E2, applied from at least 2016)"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Insurer's own decline wording not quoted; declineReason reconstructed from the terms discussed. agreedOn (last renewal before July 2023) unknown, so a placeholder (2022-07-20) is used; coverSince unknown (customers had cover 'years back', possibly not continuous). E1 text is a paraphrase of the old booklet; E1/E2 effective dates approximate ('from at least 2016'). It is unclear whether the customer ever held E1 for the current policy or just had an old booklet from a previous period of cover. Claim amount not stated (£3,200 was an earlier offer)."
+}

@@ -1,0 +1,101 @@
+{
+  "drn": "DRN-4919732",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4919732.pdf",
+  "product": "Pet insurance, lifetime (Cover-More Blue Insurance Services)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2019-04-01",
+      "label": "Original lifetime policy wording (April 2019)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Exclusion - prosthetic limbs",
+          "text": "Paraphrase: the policy excluded the cost of prosthetic limbs."
+        },
+        {
+          "ref": "2.1",
+          "title": "Changes at renewal",
+          "text": "At the renewal of your policy we may change the amount of your premium, fixed excess or percentage excess; and/or make changes to the policy wording or cover offered."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2021-04-01",
+      "label": "Wording from April 2021 renewal with new underwriter",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Exclusion - prosthetics",
+          "text": "Paraphrase: the policy excludes the cost of prosthetics (including prosthetic implants such as those used in hip replacements)."
+        },
+        {
+          "ref": "2.1",
+          "title": "Changes at renewal",
+          "text": "At the renewal of your policy we may change the amount of your premium, fixed excess or percentage excess; and/or make changes to the policy wording or cover offered."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4919732",
+    "termsKey": "fos-DRN-4919732",
+    "agreedOn": "2021-04-01",
+    "coverSince": "2019-04-01",
+    "eventOn": "2022-01-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "1.1",
+    "declineReason": "The policy exclusions had changed and there was no longer cover for the cost of prosthetics, so £3,093.72 for the prosthesis used in the hip replacement was deducted.",
+    "category": "pet",
+    "assertedFacts": [
+      "prosthetic-used",
+      "hip-replacement"
+    ],
+    "evidenceKinds": [
+      "vet-records"
+    ],
+    "vulnerable": false,
+    "amountMinor": 309372,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "facts.coverSince",
+      "source": "Miss V took out pet insurance for her pet dog in April 2019.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.agreedOn",
+      "source": "When Miss V renewed the policy in April 2021, Blue Insurance told her the policy would be underwritten by a different insurer as from the renewal.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.amountMinor",
+      "source": "£3,093.72 was deducted for the cost of a prosthesis used in the surgery",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E1.clauses.1.1",
+      "source": "The policy originally had an exclusion for prosthetic limbs",
+      "where": "Findings"
+    },
+    {
+      "field": "editions.E2.clauses.1.1",
+      "source": "But the exclusion that was added by the new insurer was for prosthetics.",
+      "where": "Findings"
+    },
+    {
+      "field": "editions.*.clauses.2.1",
+      "source": "At the renewal of your policy we may change the amount of your premium, fixed excess or percentage excess; and/or make changes to the policy wording or cover offered.",
+      "where": "Findings"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "The total invoice for the treatment was £7,917.63.",
+      "where": "What happened; treatment invoice encoded as vet-records"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Respondent is the seller/broker, not the insurer; the deduction was the new insurer's. Day-of-month unknown for April dates and the January 2022 claim/surgery (set to the 1st). Exclusion texts are paraphrases. Treatment invoice encoded as vet-records. No renewal notice pointing out the exclusion change is recorded; the record only says she was told the policy would be underwritten by a different insurer from the April 2021 renewal. Partial deduction rather than full decline; amountMinor is the deducted prosthesis cost."
+}

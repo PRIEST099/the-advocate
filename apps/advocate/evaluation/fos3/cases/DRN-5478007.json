@@ -1,0 +1,61 @@
+{
+  "drn": "DRN-5478007",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5478007.pdf",
+  "product": "Travel insurance (Inter Partner Assistance SA)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-07-06",
+      "label": "IPA travel insurance wording from policy start 6 July 2023",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Cancellation cover",
+          "text": "Paraphrase (wording not quoted in the record): the policy covers irrecoverable trip costs if the insured has to cancel because they become ill."
+        },
+        {
+          "ref": "1.2",
+          "title": "Pre-existing medical conditions exclusion",
+          "text": "Paraphrase (wording not quoted in the record): no cover for claims arising from a pre-existing medical condition."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5478007",
+    "termsKey": "fos-DRN-5478007",
+    "agreedOn": "2023-07-06",
+    "coverSince": "2023-07-06",
+    "eventOn": "2024-03-27",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "The reason for cancelling was due to a pre-existing medical condition.",
+    "category": "travel-cancellation",
+    "assertedFacts": [
+      "pre-existing-condition"
+    ],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "agreedOn",
+      "source": "The start date of the policy was 6 July 2023.",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "On the day of the trip, Mrs F became unwell and so they were unable to travel.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "IPA declined it on the basis that the reason for cancelling was due to a pre-existing medical condition.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Exclusion wording not quoted; paraphrased. Trip (27 March 2024) was booked in January 2024, after the policy start. Policy term not stated (periodEnd omitted; likely annual). Which condition and what medical evidence was on file are not stated, so evidenceKinds left empty. Decline framed as an exclusion, not a non-disclosure finding. Amount not stated."
+}

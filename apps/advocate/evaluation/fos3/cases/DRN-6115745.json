@@ -1,0 +1,64 @@
+{
+  "drn": "DRN-6115745",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6115745.pdf",
+  "product": "Home buildings insurance (broker Kingfisher)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2016-03-01",
+      "label": "Buildings wording as first arranged by Kingfisher in 2016, before the flood endorsement (flood cover included)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Buildings cover - storm and flood",
+          "text": "Paraphrase: the buildings policy covers damage to the home caused by storm or flood."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2017-03-01",
+      "label": "Buildings wording from the 2017 renewal onwards, renewed without flood cover (flood exclusion endorsement), unchanged at every later renewal",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Buildings cover - storm and flood",
+          "text": "Paraphrase: the buildings policy covers damage to the home caused by storm or flood, subject to the endorsements shown in the schedule."
+        },
+        {
+          "ref": "2.1",
+          "title": "Endorsement - flood exclusion",
+          "text": "Paraphrase: an endorsement on the policy excludes damage caused by flood."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-6115745",
+    "termsKey": "fos-DRN-6115745",
+    "agreedOn": "2025-03-01",
+    "coverSince": "2016-03-01",
+    "eventOn": "2025-11-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "2.1",
+    "declineReason": "The claim for flood damage after a nearby river burst its banks was declined because the policy had an endorsement excluding flood damage; the customer chose in 2017 to renew without flood cover and this continued in all later policy years.",
+    "category": "flood",
+    "assertedFacts": ["flood-excluded-by-endorsement", "customer-chose-no-flood-cover"],
+    "evidenceKinds": ["renewal-notice", "other"],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "facts.eventOn", "source": "In November 2025 Mr C's home was flooded when a nearby river burst it banks.", "where": "What happened; day not stated, encoded 2025-11-01" },
+    { "field": "facts.citedClauseRef", "source": "But this was declined as his policy had an endorsement excluding flood damage.", "where": "What happened; endorsement wording not quoted, clause text is a paraphrase" },
+    { "field": "facts.coverSince", "source": "It confirmed it had arranged cover for Mr C since 2016.", "where": "What happened; month not stated, aligned to the inferred renewal month" },
+    { "field": "editions[1].effectiveFrom", "source": "It said Mr C chose to renew his policy in 2017 without flood cover. This remained the case for all subsequent policy years.", "where": "What happened; month not stated, encoded 2017-03-01" },
+    { "field": "facts.agreedOn", "source": "the flood exclusion was confirmed on a call in February 2020 prior to renewal for that year", "where": "What happened; renewal appears to fall around February/March each year, so the last renewal before the November 2025 flood is encoded as 2025-03-01 (approximate)" },
+    { "field": "facts.evidenceKinds (renewal-notice)", "source": "Kingfisher said the flood exclusion was made clear each year in the renewal documentation it sent to Mr C.", "where": "What happened" },
+    { "field": "facts.evidenceKinds (other)", "source": "It said Mr C agreed to continue without flood cover on this call.", "where": "What happened; record of the February 2020 call" },
+    { "field": "editions[0].clauses[0]", "source": "He said the Insurance Product Information Document (\"IPID\") he was sent indicated flood cover was provided.", "where": "What happened; no policy wording quoted, clause texts are paraphrases" }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Complaint is against the broker (Kingfisher) for mis-selling; the claim decline was by the unnamed insurer. No policy wording is quoted, so both clauses are paraphrases. Exact renewal month unknown: February 2020 pre-renewal call suggests a Feb/March anniversary, so coverSince, E2.effectiveFrom and agreedOn use 1 March approximations. Background does not say whether flood cover was in the 2016 wording explicitly; E1 is inferred from Mr C being offered a choice and renewing 'without flood cover' in 2017. The IPID reportedly indicated flood cover, which may conflict with the endorsement. Claim amount unknown."
+}

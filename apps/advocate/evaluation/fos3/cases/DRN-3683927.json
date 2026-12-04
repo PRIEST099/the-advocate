@@ -1,0 +1,74 @@
+{
+  "drn": "DRN-3683927",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3683927.pdf",
+  "product": "Buildings insurance (Ageas Insurance Limited)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2020-11-01",
+      "label": "Ageas home insurance wording in force at the October 2021 claim (single wording; dates estimated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water (insured event)",
+          "text": "Paraphrase (wording not quoted in the record): the policy covers loss or damage to the buildings caused by water escaping from a fixed water or heating installation."
+        },
+        {
+          "ref": "1.2",
+          "title": "Gradual damage exclusion",
+          "text": "Paraphrase (wording not quoted in the record): the policy does not cover loss or damage that happens gradually over a period of time."
+        },
+        {
+          "ref": "1.3",
+          "title": "Reasonable care / preventing further damage (condition)",
+          "text": "Paraphrase (wording not quoted in the record): the policyholder must take reasonable steps to prevent loss or damage and to stop damage getting worse."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-3683927",
+    "termsKey": "fos-DRN-3683927",
+    "agreedOn": "2020-11-01",
+    "eventOn": "2021-10-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "The leak had been ongoing for a significant period of time and would have been noticeable, so the damage happened gradually, which is excluded under the policy; on review it added that the damage would have been visible for a significant period but Mrs E had not taken sufficient action to mitigate it.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "leak-gradual",
+      "damage-visible-long-period",
+      "failure-to-mitigate"
+    ],
+    "evidenceKinds": [
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "eventOn",
+      "source": "Mrs E made a claim for a potential leak in her kitchen in October 2021.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "Ageas declined the claim on the basis that the damage happened gradually – which is excluded under the policy.",
+      "where": "What happened"
+    },
+    {
+      "field": "assertedFacts",
+      "source": "Mrs E hadn’t taken sufficient action to mitigate the damage",
+      "where": "What happened"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "Ageas inspected the leak and determined it had been ongoing for a significant period of time",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "No policy wording quoted; all clauses paraphrased. Inception/renewal date unknown: agreedOn and E1.effectiveFrom are placeholders within the 12 months before the claim. eventOn uses the claim month (October 2021, day unknown); the leak itself started earlier. Who inspected for Ageas (adjuster or surveyor) is not stated, so evidence encoded as 'other'. Mitigation point was added on review; primary ground is the gradual-damage exclusion. Amount not stated."
+}
