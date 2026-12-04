@@ -1039,10 +1039,11 @@ export const Outcomes: React.FC<SceneProps> = ({ cue }) => {
               {cells.map((c, i) => {
                 const on = interpolate(frame, [cellAts[i]!, cellAts[i]! + 8], [0, 1], clamp);
                 const sc = 0.6 + 0.4 * on;
-                const k = c === 'TP' ? tp : 1;
+                // The 'caught' cells glow on "eight of the nine" (a scale pulse here made Chrome drop tiles in full-HD renders).
+                const glow = c === 'TP' ? (tp - 1) / 0.18 : 0;
                 const miss = c === 'FN' ? missOn : 0;
                 return (
-                  <div key={i} style={{ width: 40, height: 40, borderRadius: 10, background: `linear-gradient(${alpha(color[c]!, on)}, ${alpha(color[c]!, on)}), rgba(255,255,255,0.05)`, transform: `scale(${sc * k})`, boxShadow: `0 0 0 ${4 * miss}px ${alpha('#FFFFFF', 0.85 * miss)}, 0 0 ${24 * miss}px ${alpha(C.red, miss)}` }} />
+                  <div key={i} style={{ width: 40, height: 40, borderRadius: 10, background: `linear-gradient(${alpha(color[c]!, on)}, ${alpha(color[c]!, on)}), rgba(255,255,255,0.05)`, transform: sc === 1 ? 'none' : `scale(${sc})`, boxShadow: `0 0 0 ${4 * miss}px ${alpha('#FFFFFF', 0.85 * miss)}, 0 0 ${24 * miss}px ${alpha(C.red, miss)}, 0 0 ${glow * 22}px ${alpha(C.green, glow)}` }} />
                 );
               })}
             </div>

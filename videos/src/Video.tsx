@@ -26,13 +26,17 @@ export interface LiveShot {
   h?: number;
   clip?: { from: number; to: number; rate?: number };
   /** Several trimmed parts of the recording played back to back: [from s, to s, rate]. Overrides `clip`. */
-  parts?: [number, number, number][];
+  parts?: Part[];
   /** Where the slow zoom over a clip heads (CSS transform-origin), for example '30% 40%'. */
   focus?: string;
+  /** Base zoom over the recording (default 1), for pages whose text is small at full width. */
+  zoom?: number;
 }
-const partsOf = (shot: LiveShot): [number, number, number][] =>
+/** One trimmed part of a recording: [from s, to s, rate], optionally from another recording than the shot's `src`. */
+export type Part = [number, number, number] | [number, number, number, string];
+const partsOf = (shot: LiveShot): Part[] =>
   shot.parts ?? (shot.clip ? [[shot.clip.from, shot.clip.to, shot.clip.rate ?? 1]] : []);
-const partFrames = ([a, b, r]: [number, number, number]): number => Math.round(((b - a) / r) * 30);
+const partFrames = ([a, b, r]: Part): number => Math.round(((b - a) / r) * 30);
 export const LIVE_FRAMES = 96;
 /** Frames a live moment lasts: a still holds LIVE_FRAMES, a clip lasts as long as it plays. */
 export const liveFrames = (shot: LiveShot): number =>
@@ -54,7 +58,7 @@ const LiveCut: React.FC<{ shot: LiveShot; from: number; accent: string }> = ({ s
       const n = partFrames(p);
       const el = (
         <Sequence key={i} from={at} durationInFrames={n + (i === parts.length - 1 ? 2 : 0)} layout="none">
-          <OffthreadVideo src={staticFile(shot.src)} startFrom={Math.round(p[0] * 30)} endAt={Math.round(p[1] * 30) + 2} playbackRate={p[2]} muted style={{ width: 1440, height: 810, display: 'block' }} />
+          <OffthreadVideo src={staticFile(p[3] ?? shot.src)} startFrom={Math.round(p[0] * 30)} endAt={Math.round(p[1] * 30) + 2} playbackRate={p[2]} muted style={{ width: 1440, height: 810, display: 'block' }} />
         </Sequence>
       );
       at += n;
@@ -68,7 +72,7 @@ const LiveCut: React.FC<{ shot: LiveShot; from: number; accent: string }> = ({ s
         </div>
         <div style={{ transform: `translateY(${(1 - s) * 30}px)`, borderRadius: 14, overflow: 'hidden', boxShadow: `0 40px 100px rgba(0,0,0,0.6), 0 0 0 3px ${accent}66`, background: '#fff', width: 1440, height: 810 }}>
           {/* A slow camera move over the recording, so the picture keeps moving while the real page waits on Jira. */}
-          <div style={{ width: 1440, height: 810, transformOrigin: shot.focus ?? '38% 40%', transform: `scale(${interpolate(frame, [from, from + dur], [1, 1.16], { ...clamp, easing: Easing.inOut(Easing.sin) })}) translateY(${interpolate(frame, [from, from + dur], [0, -10], clamp)}px)` }}>
+          <div style={{ width: 1440, height: 810, transformOrigin: shot.focus ?? '38% 40%', transform: `scale(${(shot.zoom ?? 1) * interpolate(frame, [from, from + dur], [1, 1.16], { ...clamp, easing: Easing.inOut(Easing.sin) })}) translateY(${interpolate(frame, [from, from + dur], [0, -10], clamp)}px)` }}>
             {seqs}
           </div>
         </div>
@@ -122,7 +126,8 @@ export const NarratedVideo: React.FC<{ narration: Narration; scenes: Record<stri
           const items = [
             <TransitionSeries.Sequence key={s.id} durationInFrames={s.frames}>
               {Scene ? <Scene b={s.beats} frames={s.frames} cue={(i, p, n) => cueFrame(s, i, p, n)} lines={s.lines} /> : <AbsoluteFill />}
-              {lives[s.id] ? <LiveCut shot={lives[s.id]!} from={s.frames - liveFrames(lives[s.id]!) - TRANSITION} accent={accent} /> : null}
+              {/* The clip ends with the scene, so it is still playing under the fade (an empty inset would flash white). */}
+              {lives[s.id] ? <LiveCut shot={lives[s.id]!} from={s.frames - liveFrames(lives[s.id]!)} accent={accent} /> : null}
             </TransitionSeries.Sequence>,
           ];
           if (i < timed.length - 1) items.push(<TransitionSeries.Transition key={`${s.id}-t`} presentation={fade()} timing={linearTiming({ durationInFrames: TRANSITION })} />);

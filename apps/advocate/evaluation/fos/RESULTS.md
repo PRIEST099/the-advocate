@@ -43,6 +43,25 @@ The engine fingerprint at scoring time matched the one at sealing: `38a4ffff…5
 | B, controls | 8 | 0 | 0 | 0 | 8 |
 | C, other reasons | 8 | 0 | 3 | 0 | 5 |
 
+## Provenance: when each step happened
+
+This section was added after scoring. The protocol is unchanged since the seal.
+
+| Time (UTC, 2026-12-04) | Step |
+|---|---|
+| 17:00:32 | `SEAL.json` written. |
+| 17:01:20 | The app code (`21709ec`) and the seal (`1d948c7`) are committed. |
+| 17:01:41 | Predictions committed (`36532a3`). |
+| 17:02:46 | Scoring committed (`f129aa4`). |
+
+**What this shows.** The seal (case files, labels and their hashes) and the engine fingerprint were fixed before the engine ran. The scoring script then compared the predictions with labels that had already been committed.
+
+**What it does not show.** The seal was not public long before the predictions; both were pushed within two minutes. The orchestrator saw only aggregate label counts before sealing (protocol, disclosure 2).
+
+## Why the controls stay quiet, partly by design
+
+A control has one edition, and that edition contains the term. So the four rules that compare editions cannot fire on a control: clause absent, clause changed, silent edit and (from engine 1.1) renewal change. The other rules can still fire: unclear term, missing evidence and vulnerability. They did, on several controls, but each stayed under the threshold. So "8 of 8 quiet" mainly shows that those rules are not over-weighted. It is not a test of the edition rules.
+
 ## Every case
 
 | Decision | Group | Product | Ombudsman | Score | Arguments raised | Result |

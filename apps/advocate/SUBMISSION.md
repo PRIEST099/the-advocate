@@ -8,6 +8,22 @@
 **Code:** https://github.com/PRIEST099/the-advocate
 **Judge guide:** [JUDGES.md](JUDGES.md)
 
+## Proof from outside, in one box
+
+**48 published UK Financial Ombudsman decisions, tested in two sealed rounds.** Encoders recorded only the facts on file when the claim was declined, never the outcome (they could read the whole decision, and two verifiers checked every file for leaks). A separate agent labelled the outcome from the published decision, and the cases, labels and hashes were committed before the engine ran. Every case is published with the engine's answer: [round 1](evaluation/fos/RESULTS.md), [round 2](evaluation/fos2/RESULTS.md).
+
+| | |
+|---|---|
+| Wording disputes, the cases the product is built for | **3 of 4 overturns flagged**; 3 false alarms in 12 upheld declines |
+| The renewal rule, added after round 1's one renewal miss | **2 of 2** renewal-change overturns flagged in a fresh round |
+| Controls (the term was in the customer's wording) | **16 of 16 quiet**. This is partly by design: a control has one edition, so the edition rules cannot fire |
+| All 48 | 5 of 13 overturns flagged, 5 false alarms in 35. It misses overturns that turn on fairness, medical evidence or the burden of proof, which it does not judge |
+
+- **What an error costs.** In the app, a false alarm costs the handler one written answer. A miss can cost the customer their claim.
+- **Who did the work.** The finders, encoders, labeller and verifiers were AI agents briefed outcome-blind. Their briefs are published (`evaluation/fos*/agent-briefs.js`), and so is every disclosure.
+- **How to read the numbers.** The labels come from outside decisions, not a test set we wrote. The rounds are small, so treat every rate as rough.
+- **Reproduce:** `npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts`.
+
 ## Inspiration
 Policy wording changes over time, and each version is an edition. What binds a customer is the edition they agreed to when they took out or renewed cover, not the one on the website today. When a decline quotes the wrong edition, it is often overturned months later by a complaint or an ombudsman. The customer waits, and the firm pays the claim plus the cost of being wrong. The wording already lives in Confluence, with every edit kept in page history, and the cases live in Jira.
 
@@ -64,7 +80,7 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
   - 1 near miss scored 36.
   - **1 was a real gap**: cover reduced at renewal without the change being made clear.
 
-**What we did with the gap:** we fixed it in engine 1.1 (the RENEWAL_CHANGE rule) and did **not** re-score the 24. Instead we sealed a **second, fresh set of 24 decisions** (none screened before) and ran engine 1.1 on them under the same protocol: [`evaluation/fos2/RESULTS.md`](evaluation/fos2/RESULTS.md).
+**What we did with the gap:** we fixed it in engine 1.1 (the RENEWAL_CHANGE rule) and did **not** re-score the 24. Instead we sealed a **second, fresh set of 24 decisions** (none screened before) and ran engine 1.1 on them under the same protocol: [`evaluation/fos2/RESULTS.md`](evaluation/fos2/RESULTS.md). Disclosed in that protocol: finder A's searches targeted renewal changes on purpose, and the protocol was written after the orchestrator had seen the labeller's summary. No case file, label or engine line changed after that, and the hashes in `SEAL.json` let anyone check.
 
 **Test 2 results (engine 1.1):**
 - **Controls quiet again: 8 of 8.** Across both tests that is 16 of 16.
@@ -102,7 +118,7 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
 | Quality of the idea | Edition-aware arguments from Confluence history (see "How it differs"); the gate asks for answers, not a particular outcome |
 | Implementation | Forge-only, deterministic engine; 1,115 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
 | Design | One panel on the work item, Jira's own status buttons and Jira's own refusal text; plain-English arguments; a ready-to-send customer letter; a 6-step solo judge path with Replay |
-| Potential impact | Two sealed blind tests on 48 real ombudsman decisions: all 16 controls quiet, the renewal rule built from test 1's miss then caught both renewal overturns in a fresh holdout, and every miss and false alarm explained. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
+| Potential impact | Two sealed blind tests on 48 real ombudsman decisions: on wording disputes, 3 of 4 overturns flagged (3 false alarms in 12); all 16 controls quiet; the renewal rule built from round 1's miss caught both renewal overturns in a fresh round, with 3 false alarms where the renewal pack had highlighted the change; overall 5 of 13 overturns flagged and 5 false alarms in 35, every one explained. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
 | Use of Atlassian platform | Jira workflow validator, trigger, entity properties with JQL, custom field, Confluence page history, Rovo agent and MCP, Teamwork Graph connector and read (the read drives the independence check) |
 
 ## Challenges

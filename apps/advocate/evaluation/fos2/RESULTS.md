@@ -58,6 +58,41 @@ The engine fingerprint at prediction time matched the one at sealing: `9beb37e6â
 
 The two tests are not the same engine on the same kind of sample. Test 2's group A was aimed at renewal changes, and engine 1.1 has one more rule. Read them side by side, not as a single number.
 
+## Provenance: when each step happened
+
+This section and the next were added after scoring. The protocol itself is unchanged since the seal; `git log -p PROTOCOL.md` shows this.
+
+Times are UTC on 2026-12-04, from the git commits in the public repo and the files' local timestamps.
+
+| Time (UTC) | Step |
+|---|---|
+| 17:02:46 | Test 1 scored and pushed (`f129aa4`). The renewal miss is known from here on. |
+| 17:04 to 17:07 | `RENEWAL_CHANGE` written (`src/core/rules/renewalChange.ts`, last saved 17:06:52). |
+| 17:08:16 | Test 2 starts: finders, then encoders, labeller and verifiers. Finder A's brief targets renewal changes (protocol, point 2). |
+| 17:20:19 | The labeller writes `expected.json`. |
+| 17:24 | The verifiers finish their last case-file edits. |
+| 17:28:49 | `SEAL.json` written. |
+| 17:29:09 / 17:29:10 | Engine 1.1 (`cc57ab5`) and the seal (`a484d3c`) are committed, then pushed **together** in one push. |
+| 17:29:29 | Predictions committed (`e559e26`). GitHub records the push at 17:29:33. |
+| 17:30:40 | Scoring committed (`94249f3`). GitHub records the push at 17:30:44. |
+
+What this does and does not show:
+- **What it shows.** The seal (case files, labels and their hashes) is committed before the predictions. The engine fingerprint in the seal matches the engine that made the predictions.
+- **What it does not show.** The seal was not public long before the predictions, because both were pushed within a minute. The orchestrator also saw the label summary before sealing (protocol, point 5).
+- **What protects the result.** No case file, label or engine line changed after the summary was seen. Anyone can check this with the hashes. For a stronger test 3 we will publish the seal hours before running the engine.
+
+## Sensitivity, stated plainly
+
+The renewal rule's weight (50) equals the flag threshold (50). Both were set before this test. At a weight of 49 the rule alone would never flag, and test 2's hits would fall from 4 of 8 to 2 of 8. Read the renewal results with that in mind.
+
+## Why the controls stay quiet, partly by design
+
+A control has one edition, and that edition contains the term. So the four rules that compare editions cannot fire on a control: clause absent, clause changed, silent edit and renewal change. The other rules can, and two controls drew arguments: DRN-3185346 scored 25 and DRN-4156914 scored 24, both under the threshold. "16 of 16 quiet" across both tests shows that the other rules are not over-weighted. It is not a test of the edition rules.
+
+## A note on counts
+
+The protocol says "139 decisions screened for test 1". That is the number of distinct decisions. Test 1's `screening.json` has 142 rows because three decisions were listed by two finders.
+
 ## Every case
 
 | Decision | Group | Product | Ombudsman | Score | Arguments raised | Result |

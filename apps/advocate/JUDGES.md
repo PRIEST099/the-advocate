@@ -4,6 +4,22 @@
 
 **Why it matters:** many wrongful declines come from quoting the wrong version of the terms: the wording live today instead of the edition the customer actually agreed to. They get overturned months later by an ombudsman, at real cost to the customer and the firm. The terms already live in Confluence, with full page history, and the cases live in Jira. The Advocate reads both and puts a gate in the workflow.
 
+## Proof from outside
+
+**48 published UK Financial Ombudsman decisions, tested in two sealed rounds.** Encoders recorded only the facts on file when the claim was declined, never the outcome (they could read the whole decision, and two verifiers checked every file for leaks). A separate agent labelled the outcome from the published decision, and the cases, labels and hashes were committed before the engine ran. Every case is published with the engine's answer: [round 1](evaluation/fos/RESULTS.md), [round 2](evaluation/fos2/RESULTS.md).
+
+| | |
+|---|---|
+| Wording disputes, the cases the product is built for | **3 of 4 overturns flagged**; 3 false alarms in 12 upheld declines |
+| The renewal rule, added after round 1's one renewal miss | **2 of 2** renewal-change overturns flagged in a fresh round |
+| Controls (the term was in the customer's wording) | **16 of 16 quiet**. This is partly by design: a control has one edition, so the edition rules cannot fire |
+| All 48 | 5 of 13 overturns flagged, 5 false alarms in 35. It misses overturns that turn on fairness, medical evidence or the burden of proof, which it does not judge |
+
+- **What an error costs.** In the app, a false alarm costs the handler one written answer. A miss can cost the customer their claim.
+- **Who did the work.** The finders, encoders, labeller and verifiers were AI agents briefed outcome-blind. Their briefs are published (`evaluation/fos*/agent-briefs.js`), and so is every disclosure.
+- **How to read the numbers.** The labels come from outside decisions, not a test set we wrote. The rounds are small, so treat every rate as rough.
+- **Reproduce:** `npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts`.
+
 ## Install
 
 - **Install link:** [Install The Advocate](https://developer.atlassian.com/console/install/2f229906-37a4-43bd-8f60-4980aec7405c?signature=AYABeHNyC1e4q72G2EISTrr8sVkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2ZHhKWVSEFKCbinFpYxX4QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDH9pGZQJ5gbUWoRVGAIBEIA7qLx7abp4bXfl27xvPkpC183tP8GHBuS9qIEmyy0PCzKKoBjX1q9OKM0GICZM9a4HNosvxRuklEwifbYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG50v1O8DCv76jqLOGnC4%2BKAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFL5Qjk7zHyKp6%2FIOAgEQgDtET%2BCk5U2PYvgHsDGvxxZ7AatNyBfdNOSww2y6IRb15JZMSmCXI2zGRwSgWCSDUaSfx90j3GjgwX6LKAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASvcU5TqPHVNzojl17Kyk64AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyE%2BOFEOgouvIb3QG8CARCAO9kWBzbuWtx6KR5tATo6nVQmze7xLNuELs9AIohcZYkrkezZEcpABABu19W0ony%2FE9hviFgGG19qHqJSAgAAAAAMAAAQAAAAAAAAAAAAAAAAAG4nBL52sCgJJSCZlOuDNKb%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLQtYx3CCX6iXl5smylR84YPr2yOXMWHTgqNtQ8Pcc5WldfvRfaA0GVsD%2FpNUm8k5qcgAB1isg5B1zjehERNp6Kb%2Bs%3D&product=jira&product=confluence). Pick your site, approve the permissions, and connect Confluence when asked.
@@ -60,7 +76,7 @@ A number from 0 to 99 that combines the hand-set weights of the arguments not ye
 ## Honest limits
 
 - **Seeded demo data.** The 30 claims, the 6 precedents and the backtest's outcome labels ("overturned" or "stood") are seeded by the app. "8 of 9 flagged" shows the mechanism on labels the author wrote, not accuracy; the page says so.
-- **Facts are entered by hand.** The agreed date, the cited edition and the cited clause are typed into the panel (or seeded). Nothing extracts them from the decline letter or a policy system, so a handler who mistypes them misleads the engine.
+- **Facts are partly entered by hand.** The agreed date and amounts are typed into the panel (or seeded). The cited clause and edition can come from the pasted decline letter: **Read the letter** matches its quoted words against every edition, and **Use these facts** fills them for the handler to confirm. Nothing reads a policy system yet, so a mistyped agreement date still misleads the engine.
 - **The score is not a probability**, and the weights are set by hand per argument type.
 - **Not legal advice.** It is decision support: the handler decides; The Advocate makes sure the customer's side was heard first.
 - **Install needs an organization admin** because of the Teamwork Graph scopes.

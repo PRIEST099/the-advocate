@@ -6,7 +6,23 @@ An Atlassian Forge app for insurance claims: before a claim is declined, it buil
 - **The write-up:** [apps/advocate/SUBMISSION.md](apps/advocate/SUBMISSION.md).
 - **How it is built:** [ARCHITECTURE.md](apps/advocate/ARCHITECTURE.md), [DECISIONS.md](apps/advocate/DECISIONS.md), live run log [M2-LIVE.md](apps/advocate/M2-LIVE.md).
 - **Code and tests:** `apps/advocate` (TypeScript, UI Kit; `npm test`). Deploy with `../../forge deploy` (the `forge` wrapper runs the pinned Forge CLI).
-- **Demo video source:** `videos/` (Remotion and Kokoro narration; the project renders both this app's video and its sibling's, Service Receipt). `videos/recorder` records the live screen of the judge path.
+- **Demo video source:** `videos/` (Remotion and Kokoro narration). `videos/recorder` records the live screen of the judge path.
 - **Sources** for the figures in the write-up: [13-external-evidence.md](13-external-evidence.md).
+
+## Proof from outside, in one box
+
+**48 published UK Financial Ombudsman decisions, tested in two sealed rounds.** Encoders recorded only the facts on file when the claim was declined, never the outcome (they could read the whole decision, and two verifiers checked every file for leaks). A separate agent labelled the outcome from the published decision, and the cases, labels and hashes were committed before the engine ran. Every case is published with the engine's answer: [round 1](apps/advocate/evaluation/fos/RESULTS.md), [round 2](apps/advocate/evaluation/fos2/RESULTS.md).
+
+| | |
+|---|---|
+| Wording disputes, the cases the product is built for | **3 of 4 overturns flagged**; 3 false alarms in 12 upheld declines |
+| The renewal rule, added after round 1's one renewal miss | **2 of 2** renewal-change overturns flagged in a fresh round |
+| Controls (the term was in the customer's wording) | **16 of 16 quiet**. This is partly by design: a control has one edition, so the edition rules cannot fire |
+| All 48 | 5 of 13 overturns flagged, 5 false alarms in 35. It misses overturns that turn on fairness, medical evidence or the burden of proof, which it does not judge |
+
+- **What an error costs.** In the app, a false alarm costs the handler one written answer. A miss can cost the customer their claim.
+- **Who did the work.** The finders, encoders, labeller and verifiers were AI agents briefed outcome-blind. Their briefs are published (`apps/advocate/evaluation/fos*/agent-briefs.js`), and so is every disclosure.
+- **How to read the numbers.** The labels come from outside decisions, not a test set we wrote. The rounds are small, so treat every rate as rough.
+- **Reproduce:** in `apps/advocate`: `npx tsx evaluation/fos2/engine-fingerprint.ts && npx tsx evaluation/fos2/predict.ts && npx tsx evaluation/fos2/score.ts`.
 
 Privacy: [PRIVACY.md](PRIVACY.md).
