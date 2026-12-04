@@ -1,0 +1,390 @@
+{
+  "threshold": 50,
+  "engineVersion": "1.1.0",
+  "overall": {
+    "cases": 24,
+    "tp": 4,
+    "fp": 5,
+    "fn": 4,
+    "tn": 11,
+    "recall": 50,
+    "precision": 44.4,
+    "falseAlarmRate": 31.3,
+    "accuracy": 62.5
+  },
+  "byStratum": {
+    "A_wording_dispute": {
+      "cases": 8,
+      "tp": 2,
+      "fp": 3,
+      "fn": 0,
+      "tn": 3,
+      "recall": 100,
+      "precision": 40,
+      "falseAlarmRate": 50,
+      "accuracy": 62.5
+    },
+    "B_control_term_applied": {
+      "cases": 8,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8,
+      "recall": null,
+      "precision": null,
+      "falseAlarmRate": 0,
+      "accuracy": 100
+    },
+    "C_other_reason": {
+      "cases": 8,
+      "tp": 2,
+      "fp": 2,
+      "fn": 4,
+      "tn": 0,
+      "recall": 33.3,
+      "precision": 50,
+      "falseAlarmRate": 100,
+      "accuracy": 25
+    }
+  },
+  "byReason": {
+    "insufficient_evidence": {
+      "cases": 3,
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "tn": 0,
+      "recall": 0,
+      "precision": null,
+      "falseAlarmRate": null,
+      "accuracy": 0
+    },
+    "term_applies": {
+      "cases": 16,
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 11,
+      "recall": null,
+      "precision": 0,
+      "falseAlarmRate": 31.3,
+      "accuracy": 68.8
+    },
+    "unfair_reliance_or_treatment": {
+      "cases": 4,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "tn": 0,
+      "recall": 75,
+      "precision": 100,
+      "falseAlarmRate": null,
+      "accuracy": 75
+    },
+    "wording_not_agreed": {
+      "cases": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "recall": 100,
+      "precision": 100,
+      "falseAlarmRate": null,
+      "accuracy": 100
+    }
+  },
+  "rows": [
+    {
+      "drn": "DRN-2690918",
+      "stratum": "C_other_reason",
+      "truth": true,
+      "reason": "insufficient_evidence",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "FN",
+      "args": []
+    },
+    {
+      "drn": "DRN-2903472",
+      "stratum": "C_other_reason",
+      "truth": true,
+      "reason": "unfair_reliance_or_treatment",
+      "flagged": true,
+      "score": 60,
+      "status": "REVIEWED",
+      "outcome": "TP",
+      "args": [
+        "CLAUSE_ABSENT"
+      ]
+    },
+    {
+      "drn": "DRN-3102300",
+      "stratum": "C_other_reason",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": true,
+      "score": 60,
+      "status": "REVIEWED",
+      "outcome": "FP",
+      "args": [
+        "CLAUSE_ABSENT"
+      ]
+    },
+    {
+      "drn": "DRN-3179652",
+      "stratum": "A_wording_dispute",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": []
+    },
+    {
+      "drn": "DRN-3185346",
+      "stratum": "B_control_term_applied",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 25,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": [
+        "EVIDENCE_GAP"
+      ]
+    },
+    {
+      "drn": "DRN-3948169",
+      "stratum": "B_control_term_applied",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": []
+    },
+    {
+      "drn": "DRN-4156914",
+      "stratum": "B_control_term_applied",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 24,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": [
+        "AMBIGUOUS_TERM",
+        "VULNERABILITY"
+      ]
+    },
+    {
+      "drn": "DRN-4290275",
+      "stratum": "B_control_term_applied",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": []
+    },
+    {
+      "drn": "DRN-4298620",
+      "stratum": "A_wording_dispute",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": true,
+      "score": 63,
+      "status": "REVIEWED",
+      "outcome": "FP",
+      "args": [
+        "EVIDENCE_GAP",
+        "RENEWAL_CHANGE"
+      ]
+    },
+    {
+      "drn": "DRN-4324280",
+      "stratum": "A_wording_dispute",
+      "truth": true,
+      "reason": "wording_not_agreed",
+      "flagged": true,
+      "score": 50,
+      "status": "REVIEWED",
+      "outcome": "TP",
+      "args": [
+        "RENEWAL_CHANGE"
+      ]
+    },
+    {
+      "drn": "DRN-4383981",
+      "stratum": "C_other_reason",
+      "truth": true,
+      "reason": "insufficient_evidence",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "FN",
+      "args": []
+    },
+    {
+      "drn": "DRN-4585283",
+      "stratum": "B_control_term_applied",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": []
+    },
+    {
+      "drn": "DRN-4741680",
+      "stratum": "A_wording_dispute",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": []
+    },
+    {
+      "drn": "DRN-4887722",
+      "stratum": "C_other_reason",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": true,
+      "score": 60,
+      "status": "REVIEWED",
+      "outcome": "FP",
+      "args": [
+        "CLAUSE_ABSENT"
+      ]
+    },
+    {
+      "drn": "DRN-5011555",
+      "stratum": "A_wording_dispute",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": true,
+      "score": 50,
+      "status": "REVIEWED",
+      "outcome": "FP",
+      "args": [
+        "RENEWAL_CHANGE"
+      ]
+    },
+    {
+      "drn": "DRN-5036502",
+      "stratum": "C_other_reason",
+      "truth": true,
+      "reason": "unfair_reliance_or_treatment",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "FN",
+      "args": []
+    },
+    {
+      "drn": "DRN-5266576",
+      "stratum": "C_other_reason",
+      "truth": true,
+      "reason": "unfair_reliance_or_treatment",
+      "flagged": true,
+      "score": 70,
+      "status": "REVIEWED",
+      "outcome": "TP",
+      "args": [
+        "CLAUSE_ABSENT",
+        "EVIDENCE_GAP"
+      ]
+    },
+    {
+      "drn": "DRN-5449536",
+      "stratum": "A_wording_dispute",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": true,
+      "score": 50,
+      "status": "REVIEWED",
+      "outcome": "FP",
+      "args": [
+        "RENEWAL_CHANGE"
+      ]
+    },
+    {
+      "drn": "DRN-5754113",
+      "stratum": "A_wording_dispute",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": []
+    },
+    {
+      "drn": "DRN-5755399",
+      "stratum": "B_control_term_applied",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": []
+    },
+    {
+      "drn": "DRN-6205438",
+      "stratum": "A_wording_dispute",
+      "truth": true,
+      "reason": "unfair_reliance_or_treatment",
+      "flagged": true,
+      "score": 50,
+      "status": "REVIEWED",
+      "outcome": "TP",
+      "args": [
+        "RENEWAL_CHANGE"
+      ]
+    },
+    {
+      "drn": "DRN-6228885",
+      "stratum": "B_control_term_applied",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": []
+    },
+    {
+      "drn": "DRN-6384699",
+      "stratum": "B_control_term_applied",
+      "truth": false,
+      "reason": "term_applies",
+      "flagged": false,
+      "score": 0,
+      "status": "REVIEWED",
+      "outcome": "TN",
+      "args": []
+    },
+    {
+      "drn": "DRN1904494",
+      "stratum": "C_other_reason",
+      "truth": true,
+      "reason": "insufficient_evidence",
+      "flagged": false,
+      "score": 36,
+      "status": "REVIEWED",
+      "outcome": "FN",
+      "args": [
+        "AMBIGUOUS_TERM",
+        "EVIDENCE_GAP"
+      ]
+    }
+  ]
+}

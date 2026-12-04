@@ -27,7 +27,7 @@ The expected figures come from the golden fixtures and the live run on Dec 3 (`M
 
 **Rovo (optional):** on CLM-1, open Rovo Chat, switch the agent to **The Advocate**, and use a starter such as "What changed in the clause the decline cites?" or "Can we decline this claim yet?". Paste a decline letter and ask "Check this decline letter" (action `check-letter`). Ask "Rebut argument 2 because …" with your own reason: Rovo asks you to confirm, then the answer is recorded as you, under the panel's rules (action `answer-argument`, the only write). The four read-only actions are also the Rovo MCP server **The Advocate**.
 
-**Outside evidence:** a sealed blind test on 24 real Financial Ombudsman decisions, committed before the engine ran: [`evaluation/fos/RESULTS.md`](evaluation/fos/RESULTS.md).
+**Outside evidence:** two sealed blind tests on real Financial Ombudsman decisions, each committed before the engine ran: [`evaluation/fos/RESULTS.md`](evaluation/fos/RESULTS.md) (engine 1.0, 24 decisions) and [`evaluation/fos2/RESULTS.md`](evaluation/fos2/RESULTS.md) (engine 1.1 on 24 fresh decisions, after test 1's miss led to the renewal rule).
 
 ## What the overturn risk score is
 

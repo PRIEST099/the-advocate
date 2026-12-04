@@ -64,7 +64,17 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
   - 1 near miss scored 36.
   - **1 was a real gap**: cover reduced at renewal without the change being made clear.
 
-**What we did with the gap:** we fixed it in engine 1.1 (the RENEWAL_CHANGE rule) and did **not** re-score the 24. Engine 1.1 is being tested on a second, fresh set of decisions under the same protocol.
+**What we did with the gap:** we fixed it in engine 1.1 (the RENEWAL_CHANGE rule) and did **not** re-score the 24. Instead we sealed a **second, fresh set of 24 decisions** (none screened before) and ran engine 1.1 on them under the same protocol: [`evaluation/fos2/RESULTS.md`](evaluation/fos2/RESULTS.md).
+
+**Test 2 results (engine 1.1):**
+- **Controls quiet again: 8 of 8.** Across both tests that is 16 of 16.
+- **The renewal rule caught both renewal-change overturns** in the sample. It also raised 3 false alarms where the renewal pack had highlighted the change, which is the weakness the protocol named before the run. In the app such an argument is answered by attaching the renewal notice.
+- **Overall: 4 of 8 overturns flagged, 5 false alarms in 16 upheld declines.**
+- **Two new gaps, stated plainly:**
+  - a term applied retrospectively after a misrepresentation;
+  - overturns where the insurer could not prove the exclusion applied.
+
+  Neither is re-scored. Both are next.
 
 ## Claims → code → test
 
@@ -82,7 +92,7 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
 | Reading a decline letter: cited clause and which edition the quoted words come from | `src/core/letter/readLetter.ts`, `src/resolvers/panel.ts` (`readLetter`), `src/rovo/actions.ts` (`checkLetterAction`) | `test/core/letter/readLetter.test.ts`, `test/resolvers/panel.test.ts`, `test/rovo/actions.test.ts` |
 | The agent's write action answers an argument as the signed-in user, under the panel's rules, and the gate still decides | `src/rovo/actions.ts` (`answerArgumentAction`), `manifest/base.yml` (`answer-argument`, UPDATE) | `test/rovo/actions.test.ts` |
 | A clause that came in or changed at the last renewal is raised (engine 1.1) | `src/core/rules/renewalChange.ts` | `test/core/rules/renewalChange.test.ts` |
-| Blind test on real ombudsman decisions, sealed before the engine ran | `evaluation/fos/predict.ts`, `evaluation/fos/score.ts`, `evaluation/fos/engine-fingerprint.ts` | `evaluation/fos/PROTOCOL.md`, `SEAL.json`, `RESULTS.md` (git history shows seal, then predictions, then score) |
+| Blind tests on real ombudsman decisions, sealed before the engine ran (two rounds, 48 decisions) | `evaluation/fos*/predict.ts`, `score.ts`, `engine-fingerprint.ts` | `evaluation/fos/` and `evaluation/fos2/`: `PROTOCOL.md`, `SEAL.json`, `RESULTS.md` (git history shows seal, then predictions, then score, for each) |
 | The risk is called a score, never a chance or a percentage | `src/frontend/*.jsx`, `src/core/report/boardPack.ts`, `src/rovo/actions.ts`, `prompts/agent-prompt.txt` | `test/core/report/boardPack.test.ts`, `test/rovo/actions.test.ts`, `test/graph/graph.test.ts` |
 
 ## Criterion → evidence
@@ -92,7 +102,7 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
 | Quality of the idea | Edition-aware arguments from Confluence history (see "How it differs"); the gate asks for answers, not a particular outcome |
 | Implementation | Forge-only, deterministic engine; 1,115 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
 | Design | One panel on the work item, Jira's own status buttons and Jira's own refusal text; plain-English arguments; a ready-to-send customer letter; a 6-step solo judge path with Replay |
-| Potential impact | A sealed blind test on 24 real ombudsman decisions: no false alarms on 19 upheld declines, the retrospective-endorsement overturn caught, and every miss explained. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
+| Potential impact | Two sealed blind tests on 48 real ombudsman decisions: all 16 controls quiet, the renewal rule built from test 1's miss then caught both renewal overturns in a fresh holdout, and every miss and false alarm explained. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
 | Use of Atlassian platform | Jira workflow validator, trigger, entity properties with JQL, custom field, Confluence page history, Rovo agent and MCP, Teamwork Graph connector and read (the read drives the independence check) |
 
 ## Challenges
@@ -108,7 +118,7 @@ Live on a real Jira Cloud and Confluence site: CLM-1 reviewed at an overturn ris
 Fairness is easier to enforce than to promise: putting the gate in the workflow means nobody has to remember to be fair.
 
 ## Honest limits
-- **The demo data is seeded:** the 30 claims, 6 precedents and the in-app backtest's labels are seeded, so "8 of 9 flagged" shows the mechanism. The outside evidence is the sealed test on real ombudsman decisions: small (24, of which 5 overturned), honest about its misses, and see its own limits.
+- **The demo data is seeded:** the 30 claims, 6 precedents and the in-app backtest's labels are seeded, so "8 of 9 flagged" shows the mechanism. The outside evidence is two sealed tests on real ombudsman decisions: small (48 decisions, 13 overturned), honest about misses and false alarms, and each states its own limits.
 - **Facts are mostly entered by hand:** the agreed date and amounts are typed or seeded. The cited edition and clause can now come from the pasted decline letter, which the handler confirms. Nothing reads a policy system yet.
 - **The overturn risk score is not a probability**, and its weights are set by hand.
 - **Not legal advice:** decision support; the handler decides.
@@ -117,7 +127,7 @@ Fairness is easier to enforce than to promise: putting the gate in the workflow 
 - **Remove demo is not built**; Replay resets the three open claims.
 
 ## What's next
-A complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, packs for travel, motor and pet cover (where the sealed test missed), a larger sealed test, and dropping the scopes no code path uses.
+A "misrepresentation remedy" fact so a lawful retrospective term is not argued as missing, a burden-of-proof argument for exclusions the insurer has not evidenced, a renewal-notice field so a highlighted change is answered at once, a complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, packs for travel, motor and pet cover, a third sealed test, and dropping the scopes no code path uses.
 
 ## Built with
 Atlassian Forge, Jira, Jira Service Management, Confluence, Forge SQL, Rovo, Teamwork Graph, TypeScript, React (UI Kit), Vitest, fast-check. No external services: eligible for Runs on Atlassian. Decision support, not legal advice.
