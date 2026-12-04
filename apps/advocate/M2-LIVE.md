@@ -1,0 +1,89 @@
+# M2 live verification: The Advocate (Dec 3 2026)
+
+- **App:** Advocate Core, `ari:cloud:ecosystem::app/2f229906-37a4-43bd-8f60-4980aec7405c`, environment `development` (version 2.0.0), installed on one-atlas-varf.atlassian.net in Jira and Confluence.
+- **Install:** `[advocate] job migrate: ran 14 migration(s)` at 11:41:06Z; the second install event ran 0 (idempotent).
+- **Admin page → Preflight:** Storage OK "14 of 14 tables ready"; Confluence OK "Reachable as the app"; Engine self-test OK "20 of 20 trap cases pass" (the trap suite ran inside the Forge runtime).
+- **Admin page → Terms → Set up demo terms:** all three steps Done. "14 tables ready; 2 packs loaded (16 lexicon and evidence rows)"; "Space ADVTERMS, page 4620289, 5 versions"; **"5 versions read, 4 editions, hashes match (Confluence history)"**. Registered terms: `home-plus`, editions E1 from 2021-01-01, E2 from 2022-04-01, E3 from 2023-04-01, E4 from 2024-04-01, 5 of 5 versions indexed, lint issues: none.
+- **Idempotency:** "Run demo terms setup again" logged a second `job seed: done` (14:12:16Z) and still reports the same page 4620289 with 5 versions.
+- **M2 DONE criterion: met.**
+- **Created on the site:** Confluence space `ADVTERMS` (page 4620289), app SQL data. Removal: uninstall the app (`../../forge uninstall`) and delete space ADVTERMS.
+
+# M3 live verification: The Advocate (Dec 3 2026)
+
+- **Deployed:** development, version 2.1.0, adding `jira:issuePanel advocate-panel` ("Case for the customer"), `jira:entityProperty advocate-index` (JQL aliases advocateRisk, advocateUnanswered, advocateState) and `jira:customField overturn-risk` (read-only, app-written). No new scopes.
+- **Hand-made issue SPK-2** (throwaway spike project): the panel showed "Not enabled for this project"; **Enable for this project** (Jira admin only) enabled it with the registered home-plus terms.
+- **Facts entered through the form:** Agreed on 2023-09-14, period ends 2024-09-13, event 2024-06-02, cited edition E4, clause 4.7, decline reason "Damage caused by gradual leakage over a period of time is excluded under clause 4.7.", category escape-of-water, asserted leak-gradual, evidence photo, amount £12,845.00.
+- **Save and propose decline:** "The customer agreed to edition E3; the decline cites edition E4." Overturn risk 70%. Argument 1 "Clause not in the agreed wording" (decisive, weight 60): "Clause 4.7 was not part of edition E3, the terms in force when the customer agreed. It was first added in E4." Argument 2 "Evidence the decline needs is missing" (weight 25). Gate: "A decline would be refused: 2 arguments unanswered (1, 2)." (The golden CLM-1 has a third, precedent argument at 78%; it needs the demo precedents the M5 seeder loads. The offline test with those precedents gives 3 arguments and 78%.)
+- **View diff:** "Clause 4.7: cited E4 against agreed E3. Clause 4.7 is not in the wording this customer agreed to. It first appears in edition E4." Agreed wording (E3): "Not in this edition." Cited wording (E4) shown in full, from the indexed Confluence history.
+- **Concede 1** (with note): argument 1 shows Conceded with the note and a Reopen action; gate became "1 decisive argument conceded (1). Settle, or correct the cited clause and run the review again." (DECISIVE_CONCEDED).
+- **Audit trail:** "2026-12-03 14:31 UTC: argument 1 conceded: Agreed: the customer renewed on E3, which has no clause 4.7."
+- **Issue property `advocate` on SPK-2:** state OPEN, risk 70, unanswered 1, decisiveConceded true, appliedEdition E3, plus reviewId, fingerprint, proposer (account id), reviewedAt.
+- **JQL:** `advocateUnanswered > 0 ORDER BY advocateRisk DESC` returns SPK-2.
+- **Risk field:** "Overturn risk" is customfield_10840; its value on SPK-2 is 70.
+- **Logs:** no errors or warnings.
+- **Fix after the run:** the date pickers showed Atlaskit's default placeholder "2/18/1993", which looks like an entered value; they now use `YYYY-MM-DD` for both format and placeholder (redeployed).
+- **M3 DONE criterion (facts, run, diff, concede, audit trail): met.**
+- **Offline:** 1028 tests pass (13 new use-case tests, 7 new resolver tests, and the index test now checks that the admin and panel resolvers are separate).
+
+# M4 live verification: The Advocate (Dec 3 2026)
+
+## Set up demo (admin page, Terms tab)
+Seven steps, all Done (`job seed: done` at 15:11:44Z). The three M2 terms steps adopted their earlier objects. The new steps:
+- **Claims project:** "Project CLM, cases use "[System] Service request"."
+- **Statuses:** "Decline proposed, Declined, Settled are reachable from any status" (global transitions 951, 961, 971).
+- **Claims:** "30 claims; open: CLM-1, CLM-2, CLM-3; 6 precedents." The 27 decided claims were moved to Declined or Settled before the validator existed.
+- **Gate:** "Jira now refuses "Declined" on CLM while an argument is unanswered."
+
+## Judge path
+- **CLM-1, Decline proposed through Jira's own transition (204):** the trigger ran the review (`on-issue-updated CLM-1: proposed: REVIEWED`; the duplicate event reused it). Panel: "The customer agreed to edition E3; the decline cites edition E4." Overturn risk **78%**. Three arguments: 1 clause not in the agreed wording (decisive, 60), 2 "3 earlier case(s) on clause 4.7 in this category were overturned or conceded" (25), 3 evidence gap, no plumber report (25). These are the golden figures.
+- **CLM-1, Jira's Declined transition:** **HTTP 400** `{"errorMessages":["The Advocate: this decline cannot go out yet. 3 arguments unanswered (1, 2, 3). Rebut or concede each one."]}`; the status stays Decline proposed.
+- **CLM-1, concede argument 1 in the panel:** the gate becomes "1 decisive argument conceded (1)…". Jira's Declined → **400** with that message.
+- **CLM-1, "Settle in the customer's favour":** Jira status **Settled**, plus the customer paragraph "We have looked again at your claim CLM-1 against the policy wording that applied when you took out or last renewed your cover (edition E3). We have decided to settle your claim for £12,845.00…". The settlement became a precedent: CLM-2 then counted 4 earlier cases.
+- **CLM-2, proposed through Jira:** 75%, arguments 1 clause absent, 2 precedents (4 cases), 3 vulnerability. All three were rebutted in the panel with reasons, one with evidence reference RENEWAL-SCHEDULE-2024. The panel said "A decline would be allowed. Every argument has been answered."
+- **CLM-2, Jira's Declined transition:** **HTTP 204**, status **Declined**; trigger `CLM-2: declined: closed`, then `noop` on the repeat.
+- **M4 DONE criterion (REST transition returns 400 with the message, then 204): met.**
+
+## Open items found
+- The customer paragraph quotes argument wording written in the third person ("when the customer agreed"); it needs second-person wording for the letter.
+- While an issue sits in Decline proposed, every update (including the app's own property write) re-checks the review; it is reused each time, but this costs one engine run per event.
+
+# M5 (part) live verification: Fair Outcomes (Dec 3 2026)
+
+- **Project page:** "Fair Outcomes" appears in the CLM project sidebar.
+- **Outcomes tab:** Open 1 (£3,121), Declined 14 (£38,509), Settled 15 (£124,068), All claims 30 (£165,698). States come from Jira's own statuses through one JQL search. Claims are sorted by overturn risk: CLM-1 Settled 78%, CLM-2 Declined 0% (all rebutted).
+- **Backtest tab:** **"8 of 9 overturned flagged, 2 false alarms (seeded labels)"**, the golden figure. Each decided claim is re-run against the wording in force on its decision date (CLM-4 60% Caught, CLM-5 66%, CLM-6 68% …). The tab states that the labels are seeded and show the mechanism, not accuracy.
+- **Board pack tab:** "Generate board pack" published the Confluence page "Fair Outcomes board pack, CLM, 2026-12-03 15:22 UTC" (pageId 4751361) in the demo space. Jira admins only.
+- **Customer letter fix (deployed):** the settlement letter now cites only conceded arguments, worded to the customer ("the terms in force when you agreed"). It never quotes open or rebutted arguments.
+- **Offline:** 1038 tests; the backtest through the Fair Outcomes use case reproduces the golden headline.
+- **Not done in M5 yet:** Reset or Remove demo, solo-judge tour, the complaints pack, the Confluence byline.
+
+# M5 (part) live verification: Rovo agent "The Advocate" (Dec 3 2026)
+
+- **Agent:** "The Advocate" appears in Rovo Chat's agent search on one-atlas-varf, with its description and two conversation starters.
+- **On CLM-1, starter "What changed in the clause the decline cites?":** the agent called the app's actions and answered from the case data: "Clause 4.7, which the decline cites, does not exist in the edition the customer agreed to (E3). It was first introduced in edition E4." It quoted the E4 gradual-leakage wording exactly and said E3 had no such clause. Rovo then suggested the follow-ups "Which edition added this clause?" and "Can you compare E3 and E4?".
+- **Rovo MCP server `advocate-mcp`:** deployed with the same three tools (`explain-decision`, `resolve-wording`, `diff-clause`). Each reads the work item as the caller first, so a person who cannot see a claim gets "cannot see".
+
+# Teamwork Graph (Dec 3 2026)
+
+- **Deployed** as a major version (new scopes) with `graph:connector` `advocate-reviews` ("The Advocate case reviews"), `graph-conn`, `on-issue-deleted`, and scopes `write/read/delete:object:jira`, `read:graph:user:atlassian`, `read:graph:team:atlassian`. `forge install --upgrade` on one-atlas-varf: Jira "Upgrade complete", Confluence "already at the latest version".
+- **Graph read, live:** CLM-3 → panel → audit trail → "Show the teams of the people on this case": "Teams (Teamwork Graph)" lists the proposer with Team Pulse, Team Echo, Team Atlas, Team Vault and Team Orbit (`atlassianUserInTeams`, as the user).
+- **Admin page → Teamwork Graph tab:** "Not connected" with the one-line connect instruction, and SPK-2, CLM-1, CLM-2, CLM-3 "Not pushed yet". Pushing starts once an organization admin clicks Connect.
+- **Two adversarial reviews applied:** the Document's status is worked out from the listed arguments only (no hint of a hidden vulnerability argument); viewers are named accounts re-checked with Jira's permission check on every push; the cited clause comes from the review, not later facts; deleting a work item deletes its Document; sequence numbers only grow; "Push reviews now" works in rounds within 15 s.
+- **Offline:** 1076 tests.
+
+# Dec 4 2026: Replay, the full judge path again, independence check
+
+- **Admin → Terms → "Replay the demo from the start":** "CLM-1: moved from Settled to Waiting for support; removed 1 review(s), 1 audit row(s), 1 precedent(s) … CLM-2: moved from Declined … CLM-3: moved from Decline proposed …" and "The workflow had no way back, so a global "Reopen (Advocate demo replay)" transition to Waiting for support was added."
+- **Found and fixed live:** a proposal one minute after the replay was swallowed by the replay's two-minute hold ("ignored: demo replay"). The trigger now ignores only events that find the work item in an open status; a move into a gate status is always processed. CLM-2 was then reviewed by the trigger right away.
+- **CLM-1:** "Overturn risk score: 78/100" with "A score, not a probability…"; Jira refused Declined ("3 arguments unanswered (1, 2, 3)"); diff "Clause 4.7: cited E4 against agreed E3"; concede 1 → Jira refused ("1 decisive argument conceded (1)…"); Settle → status Settled and the customer letter.
+- **CLM-2:** 75/100; all three rebutted by the proposer; "A decline would be allowed" plus the Teamwork Graph independence check "Not an independent review: the proposer rebutted argument 1 themselves." (advisory); Decline → "Declined. Every argument for the customer was answered first…", status Declined.
+- **Also fixed:** the audit trail repeated the independence findings cumulatively (one growing note per answer); each finding is now written once (regression test).
+- Screens in `videos/public/live/adv-*.png`. **Offline:** 1098 tests.
+
+# Dec 4 2026: Teamwork Graph connector connected (dev 4.2.0, prod 3.1.0)
+
+- **Connect dialog badges fixed first (M6-7):** with `replicatesPermissions: true` and `syncFidelity: mirror` the dialog says "The connector replicates source data permissions." and "Replicates the source data (including adds, updates and deletes)".
+- **Connected** in Atlassian Administration → Connectors → Add connector → "The Advocate case reviews [development]" → name "Case reviews" → Connect: "… is now connected!". The Admin page's Teamwork Graph tab: "Connected · Case reviews".
+- **Push reviews now:** "3 of 3 case review(s) accepted by the Teamwork Graph." SPK-2, CLM-1 and CLM-2 "Pushed", then "Not indexed yet" while indexing.
+- **Rovo Search** ("Case review CLM-1"): "Case review: CLM-1 · Document · Updated 1 minute ago … The Advocate case review for Jira work item CLM-1. · Wording: the customer agreed to edition E3; the decline cites edition E4, clause 4.7. … By type: clause not in the agreed wording (1 conceded); …".
+- **Icon (M6-8):** Rovo Search showed the connector icon as a broken image (it uses `resource:advocate-assets;graph-light.svg` as-is); the manifest now carries the SVG inline as a data URI.

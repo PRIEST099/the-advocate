@@ -1,0 +1,115 @@
+{
+  "id": "kinder-later-not-applied-to-all",
+  "title": "The newest edition drops 4.7, but these terms do not pass improvements to existing customers: no FAVOURABLE_LATER",
+  "termsKey": "trap-home",
+  "versions": [
+    {
+      "versionNo": 1,
+      "page": {
+        "termsKey": "trap-home",
+        "editionId": "E1",
+        "effectiveFrom": "2024-01-01",
+        "changeNote": "First edition",
+        "clauses": [
+          {
+            "ref": "1",
+            "title": "Definitions",
+            "text": "In this policy, \"home\" means the private dwelling named in the schedule, together with its garage."
+          },
+          {
+            "ref": "2.1",
+            "title": "Escape of water",
+            "text": "We will pay for loss of or damage to your home caused by water escaping from a fixed installation."
+          },
+          {
+            "ref": "4.1",
+            "title": "Deliberate acts",
+            "text": "We will not pay for loss or damage caused deliberately by you or anyone living with you."
+          }
+        ]
+      }
+    },
+    {
+      "versionNo": 2,
+      "page": {
+        "termsKey": "trap-home",
+        "editionId": "E2",
+        "effectiveFrom": "2025-01-01",
+        "changeNote": "Adds 4.7 gradual leakage",
+        "clauses": [
+          {
+            "ref": "1",
+            "title": "Definitions",
+            "text": "In this policy, \"home\" means the private dwelling named in the schedule, together with its garage."
+          },
+          {
+            "ref": "2.1",
+            "title": "Escape of water",
+            "text": "We will pay for loss of or damage to your home caused by water escaping from a fixed installation."
+          },
+          {
+            "ref": "4.1",
+            "title": "Deliberate acts",
+            "text": "We will not pay for loss or damage caused deliberately by you or anyone living with you."
+          },
+          {
+            "ref": "4.7",
+            "title": "Gradual leakage",
+            "text": "We will not pay for loss or damage caused by water leaking gradually from any fixed installation over a period of time."
+          }
+        ]
+      }
+    },
+    {
+      "versionNo": 3,
+      "page": {
+        "termsKey": "trap-home",
+        "editionId": "E3",
+        "effectiveFrom": "2026-01-01",
+        "changeNote": "Removes 4.7",
+        "clauses": [
+          {
+            "ref": "1",
+            "title": "Definitions",
+            "text": "In this policy, \"home\" means the private dwelling named in the schedule, together with its garage."
+          },
+          {
+            "ref": "2.1",
+            "title": "Escape of water",
+            "text": "We will pay for loss of or damage to your home caused by water escaping from a fixed installation."
+          },
+          {
+            "ref": "4.1",
+            "title": "Deliberate acts",
+            "text": "We will not pay for loss or damage caused deliberately by you or anyone living with you."
+          }
+        ]
+      }
+    }
+  ],
+  "facts": {
+    "issueKey": "TRAP-17",
+    "termsKey": "trap-home",
+    "agreedOn": "2025-03-01",
+    "periodEnd": "2026-02-28",
+    "eventOn": "2025-09-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "4.7",
+    "declineReason": "The water escaped slowly over many months, which clause 4.7 excludes.",
+    "category": "escape-of-water",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 250000,
+    "currency": "GBP"
+  },
+  "favourableToAll": false,
+  "expect": {
+    "kind": "REVIEW",
+    "applicableEditionId": "E2",
+    "diffKind": "IDENTICAL",
+    "absentArgTypes": [
+      "FAVOURABLE_LATER"
+    ]
+  }
+}

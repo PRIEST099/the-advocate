@@ -1,0 +1,89 @@
+# The Advocate: Devpost submission draft
+
+**Category:** Apps for Specialized Industries (insurance claims and complaints)
+**Tagline:** Before a claim is declined, hear the customer's side, argued from the wording they actually agreed to.
+**Video:** `videos/out/the-advocate.mp4` (upload to YouTube, then paste the link here)
+**Install link:** [Install The Advocate](https://developer.atlassian.com/console/install/2f229906-37a4-43bd-8f60-4980aec7405c?signature=AYABeHNyC1e4q72G2EISTrr8sVkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2ZHhKWVSEFKCbinFpYxX4QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDH9pGZQJ5gbUWoRVGAIBEIA7qLx7abp4bXfl27xvPkpC183tP8GHBuS9qIEmyy0PCzKKoBjX1q9OKM0GICZM9a4HNosvxRuklEwifbYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG50v1O8DCv76jqLOGnC4%2BKAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFL5Qjk7zHyKp6%2FIOAgEQgDtET%2BCk5U2PYvgHsDGvxxZ7AatNyBfdNOSww2y6IRb15JZMSmCXI2zGRwSgWCSDUaSfx90j3GjgwX6LKAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASvcU5TqPHVNzojl17Kyk64AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyE%2BOFEOgouvIb3QG8CARCAO9kWBzbuWtx6KR5tATo6nVQmze7xLNuELs9AIohcZYkrkezZEcpABABu19W0ony%2FE9hviFgGG19qHqJSAgAAAAAMAAAQAAAAAAAAAAAAAAAAAG4nBL52sCgJJSCZlOuDNKb%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLQtYx3CCX6iXl5smylR84YPr2yOXMWHTgqNtQ8Pcc5WldfvRfaA0GVsD%2FpNUm8k5qcgAB1isg5B1zjehERNp6Kb%2Bs%3D&product=jira&product=confluence) (Jira, with Confluence connected; an organization admin installs it)
+**Code:** https://github.com/PRIEST099/the-advocate
+**Judge guide:** [JUDGES.md](JUDGES.md)
+
+## Inspiration
+Policy wording changes over time, and each version is an edition. What binds a customer is the edition they agreed to when they took out or renewed cover, not the one on the website today. When a decline quotes the wrong edition, it is often overturned months later by a complaint or an ombudsman. The customer waits, and the firm pays the claim plus the cost of being wrong. The wording already lives in Confluence, with every edit kept in page history, and the cases live in Jira.
+
+**It happens, and it costs:**
+- The Financial Ombudsman has ruled on a household claim declined using an exclusion that was not in the customer's edition of the wording; the insurer admitted it "quoted the wrong policy" ([FOS decision DRN7270146](https://www.financial-ombudsman.org.uk/decision/DRN7270146.pdf)).
+- In 2024/25 consumers took 7,321 buildings-insurance complaints to the Ombudsman and 41% were upheld ([FOS annual complaints data 2024/25](https://www.financial-ombudsman.org.uk/data-insight/our-insight/annual-complaints-data-insight-2024-25)); claim declines are the top cause, at 41% of buildings complaints ([FOS, Aug 2024](https://financial-ombudsman.org.uk/news/buildings-insurance-complaints-hit-10-year-high)).
+- The FCA says some policy wordings may be "unclear, inaccurate, or out-of-date" ([FCA response to the Which? super-complaint, Dec 2025](https://www.fca.org.uk/publication/corporate/fca-response-which-super-complaint.pdf)).
+- Each case that reaches the Ombudsman can cost the firm up to £680 in fees, before any redress ([FOS case fees](https://www.financial-ombudsman.org.uk/businesses/resolving-complaint/case-fees)).
+Sources and verification notes: `13-external-evidence.md`.
+
+## What it does
+- **Reads the terms from Confluence history** into editions (E1 to E4 in the demo), each with the date it took effect, and spots silent edits made without a new edition.
+- **Builds the customer's case** the moment a handler proposes a decline: eight plain rules (clause absent from the agreed wording, clause changed, silent edit, ambiguous term, similar cases that went the other way, vulnerable customer, missing evidence, a kinder later wording). Each argument has a hand-set weight, and together they give an **overturn risk score** out of 100. It is a score, not a probability: it combines the weights of the arguments not yet rebutted.
+- **Shows the proof:** a side-by-side diff of the agreed wording and the quoted wording.
+- **Gates the decline in Jira itself:** a workflow validator refuses "Declined" while any argument is unanswered, and while a decisive argument is conceded. Settling is never blocked, and the app drafts the letter to the customer in plain words.
+- **Is not a "never decline" button:** when every argument is rebutted with a reason, the decline goes out. The gate asks for answers, not an outcome.
+- **Checks that the rebuttals are independent:** a rebuttal by the person who proposed the decline, or by someone in one of their Atlassian teams (read from the Teamwork Graph), is flagged on the case and recorded in the audit trail. A project can make this block "Declined". A graph error never blocks; the panel says the check did not run.
+- **Fair Outcomes:** outcomes by state and by clause, a backtest that re-runs past decisions against the wording in force at the time (on the seeded demo labels it flags 8 of the 9 declines later overturned), and a one-click board pack published to Confluence.
+- **Teamwork Graph:** the app ships a `graph:connector`. **Once an organization admin connects it**, each case review is written as a Document linked to its work item: edition ids, the cited clause, status, overturn risk score and argument-type counts, never facts, amounts, names or anything about vulnerability, visible only to the people working the case (re-checked with Jira on every update; deleted with the work item). Until then nothing is written. Verified live: after Connect, Rovo Search finds "Case review: CLM-1". The graph read of the case's people and their teams works without the connection and drives the independence check.
+- **Rovo agent and MCP server:** "Can we decline this claim yet?", "What changed in the clause the decline cites?"
+- **Replay the demo:** an admin button puts the three open demo claims back to their seeded state, so every judge starts from CLM-1 open.
+
+## How it differs
+- **From complaint-deadline and clock tools** (which track how long a complaint has been open and when the final response is due): they manage *when* a firm answers. The Advocate checks *what* the answer relies on, clause by clause, against the edition the customer agreed to.
+- **From generic validator-gated decision apps** (a regulated decision held by a Jira validator until a checklist or set of reasons is filled in): the gate here is not the novelty. The novelty is the **edition-aware wording from Confluence history**: the app turns a page's version history into dated editions, works out which one binds this customer (inception or last renewal, not the loss date or today), and argues from the difference between that wording and the wording the decline quotes. The validator only makes sure those arguments are answered.
+
+## How we built it
+Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL and KVS; async jobs; a function workflow validator and an issue-updated trigger; issue properties with JQL aliases (`advocateRisk`, `advocateUnanswered`, `advocateState`); a read-only "Overturn risk" custom field (shown as N/100); Confluence page history as the source of truth; Rovo agent, actions and MCP; a Teamwork Graph connector and a curated graph read. The engine is deterministic TypeScript, tested by 1,098 automated tests, including a 20-trap suite that also runs inside Forge as the admin self-test.
+
+## Claims → code → test
+
+| Claim | Code | Test |
+|---|---|---|
+| The binding edition is the one in force at inception or last renewal | `src/core/terms/resolveEdition.ts` | `test/traps/traps.test.ts` (loss-date-lure, renewal-on-effective-day, renewal-day-before), `test/property/terms.property.test.ts` |
+| Editions and silent edits come from Confluence page history | `src/core/terms/parseEditionPage.ts`, `src/core/terms/buildTermsIndex.ts`, `src/usecases/indexTerms.ts` | `test/core/terms/*`, `test/seed/seed.test.ts` |
+| CLM-1: E3 agreed, E4 cited, 3 arguments, score 78 | `src/core/review/runReview.ts`, `src/core/rules/*`, `src/core/review/risk.ts` | `test/golden/heroReviews.test.ts`, `test/usecases/caseReview.test.ts` |
+| Jira refuses "Declined" while an argument is unanswered or a decisive one is conceded | `src/core/state/gate.ts`, `src/triggers/gate.ts` (`validateDecline`) | `test/core/state/gate.test.ts`, `test/triggers/gate.test.ts`, `test/property/state.property.test.ts` |
+| Settling is never blocked; the customer letter cites only conceded arguments | `src/usecases/caseReview.ts` (`settle`), `src/core/report/customerParagraph.ts` | `test/golden/judgePath.test.ts`, `test/core/report/*` |
+| Independence: proposer or shared team flagged, recorded, blocking only by setting, never on graph errors | `src/graph/independence.ts`, `src/usecases/caseReview.ts` (`refreshIndependence`, `independenceRefusal`) | `test/graph/independence.test.ts` |
+| Replay resets only the three open claims; decided claims and seeded precedents untouched; the trigger runs no review meanwhile | `src/seed/replay.ts`, `src/jira/workflow.ts` (`ensureReturnTransition`), `src/triggers/gate.ts` | `test/seed/replay.test.ts` |
+| Backtest re-runs each decided case against the wording in force that day, without seeing later precedents | `src/core/report/backtest.ts`, `src/usecases/fairOutcomes.ts` | `test/core/report/backtest.test.ts`, `test/golden/backtest.test.ts` |
+| Graph Documents carry no facts, amounts, names or vulnerability, and only the people on the case see them | `src/graph/reviewDoc.ts`, `src/graph/connector.ts` | `test/graph/graph.test.ts` |
+| The risk is called a score, never a chance or a percentage | `src/frontend/*.jsx`, `src/core/report/boardPack.ts`, `src/rovo/actions.ts`, `prompts/agent-prompt.txt` | `test/core/report/boardPack.test.ts`, `test/rovo/actions.test.ts`, `test/graph/graph.test.ts` |
+
+## Criterion → evidence
+
+| Criterion | Evidence |
+|---|---|
+| Quality of the idea | Edition-aware arguments from Confluence history (see "How it differs"); the gate asks for answers, not a particular outcome |
+| Implementation | Forge-only, deterministic engine; 1,098 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
+| Design | One panel on the work item, Jira's own status buttons and Jira's own refusal text; plain-English arguments; a ready-to-send customer letter; a 6-step solo judge path with Replay |
+| Potential impact | Fewer declines that quote the wrong wording; Fair Outcomes and the board pack show where declines lean on changed clauses |
+| Use of Atlassian platform | Jira workflow validator, trigger, entity properties with JQL, custom field, Confluence page history, Rovo agent and MCP, Teamwork Graph connector and read (the read drives the independence check) |
+
+## Challenges
+- Turning page history into editions with effective dates, and telling a new edition from a silent edit.
+- Seeding 27 already-decided claims before the validator exists, because the validator also gates the app's own transitions.
+- Writing the customer letter in the second person, citing only the conceded arguments.
+- Letting a judge replay the demo without the replay's own status changes starting a review.
+
+## Accomplishments
+Live on a real Jira Cloud and Confluence site: CLM-1 reviewed at an overturn risk score of 78 with three arguments, Jira refusing the decline word for word, the concede, settle and customer letter, then CLM-2 rebutted and declined, Fair Outcomes, the board pack, and the Rovo agent answering from the case. With the connector connected, the case reviews are written to the Teamwork Graph and Rovo Search finds them.
+
+## What we learned
+Fairness is easier to enforce than to promise: putting the gate in the workflow means nobody has to remember to be fair.
+
+## Honest limits
+- **Seeded demo data first:** the 30 claims, 6 precedents and the backtest's outcome labels are seeded by the app, so "8 of 9 flagged" shows the mechanism, not accuracy.
+- **Facts are entered by hand:** the agreed date, cited edition and clause are typed or seeded; nothing extracts them from a decline letter or policy system.
+- **The overturn risk score is not a probability**, and its weights are set by hand.
+- **Not legal advice:** decision support; the handler decides.
+- **Install needs an organization admin** (Teamwork Graph scopes), and some scopes exist for demo seeding (see JUDGES.md, "Why each permission").
+- **Teamwork Graph Documents are written only once an organization admin connects** the connector on that site (verified live on ours).
+- **Remove demo is not built**; Replay resets the three open claims.
+
+## What's next
+A complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, extracting the cited clause and edition from the decline letter, and dropping the scopes no code path uses.
+
+## Built with
+Atlassian Forge, Jira, Jira Service Management, Confluence, Forge SQL, Rovo, Teamwork Graph, TypeScript, React (UI Kit), Vitest, fast-check. No external services: eligible for Runs on Atlassian. Decision support, not legal advice.

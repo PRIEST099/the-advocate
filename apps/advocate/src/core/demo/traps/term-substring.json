@@ -1,0 +1,57 @@
+{
+  "id": "term-substring",
+  "title": "The clause says \"suddenly\"; the lexicon term \"sudden\" must match on word boundaries only: no AMBIGUOUS_TERM",
+  "termsKey": "trap-home",
+  "versions": [
+    {
+      "versionNo": 1,
+      "page": {
+        "termsKey": "trap-home",
+        "editionId": "E1",
+        "effectiveFrom": "2024-01-01",
+        "changeNote": "First edition",
+        "clauses": [
+          {
+            "ref": "1",
+            "title": "Definitions",
+            "text": "In this policy, \"home\" means the private dwelling named in the schedule, together with its garage."
+          },
+          {
+            "ref": "2.1",
+            "title": "Escape of water",
+            "text": "We will pay for loss of or damage to your home caused by water that escapes suddenly from a fixed installation."
+          },
+          {
+            "ref": "4.1",
+            "title": "Deliberate acts",
+            "text": "We will not pay for loss or damage caused deliberately by you or anyone living with you."
+          }
+        ]
+      }
+    }
+  ],
+  "facts": {
+    "issueKey": "TRAP-15",
+    "termsKey": "trap-home",
+    "agreedOn": "2024-06-01",
+    "periodEnd": "2025-05-31",
+    "eventOn": "2025-03-10",
+    "citedEditionId": "E1",
+    "citedClauseRef": "2.1",
+    "declineReason": "The water did not escape suddenly; it built up over many months.",
+    "category": "escape-of-water",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 250000,
+    "currency": "GBP"
+  },
+  "expect": {
+    "kind": "REVIEW",
+    "applicableEditionId": "E1",
+    "diffKind": "IDENTICAL",
+    "absentArgTypes": [
+      "AMBIGUOUS_TERM"
+    ]
+  }
+}

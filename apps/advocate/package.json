@@ -1,0 +1,41 @@
+{
+  "name": "advocate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Advocate: a gate for adverse decisions made against versioned terms.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "demo": "tsx scripts/demo-cli.ts",
+    "demo:cli": "tsx scripts/demo-cli.ts",
+    "manifest": "tsx scripts/compose-manifest.ts --variant core",
+    "manifest:check": "tsx scripts/check-manifest.ts",
+    "bundle:check": "node scripts/bundle-check.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "fast-check": "^4.11.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "yaml": "2.8.1"
+  },
+  "dependencies": {
+    "@forge/api": "8.5.1",
+    "@forge/bridge": "7.4.0",
+    "@forge/events": "3.0.11",
+    "@forge/kvs": "2.1.3",
+    "@forge/react": "12.6.0",
+    "@forge/resolver": "2.0.2",
+    "@forge/sql": "4.0.11",
+    "@forge/teamwork-graph": "5.4.1",
+    "htmlparser2": "^12.0.0",
+    "react": "18.3.1"
+  }
+}

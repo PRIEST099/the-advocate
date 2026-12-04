@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "core": {
+      "name": "Advocate Core",
+      "fragments": [
+        "base"
+      ],
+      "appId": "ari:cloud:ecosystem::app/2f229906-37a4-43bd-8f60-4980aec7405c"
+    },
+    "full": {
+      "name": "Advocate",
+      "fragments": [
+        "base",
+        "llm",
+        "rovo",
+        "graph",
+        "agent"
+      ],
+      "appId": null
+    }
+  }
+}
