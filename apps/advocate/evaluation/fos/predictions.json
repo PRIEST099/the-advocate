@@ -1,0 +1,321 @@
+{
+  "engineVersion": "1.0.0",
+  "threshold": 50,
+  "predictions": [
+    {
+      "drn": "DRN-3416517",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-3613393",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-3651643",
+      "status": "REVIEWED",
+      "score": 36,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [
+        {
+          "type": "AMBIGUOUS_TERM",
+          "weight": 15,
+          "decisive": false
+        },
+        {
+          "type": "EVIDENCE_GAP",
+          "weight": 25,
+          "decisive": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-4142407",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-4153994",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-4530553",
+      "status": "REVIEWED",
+      "score": 15,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [
+        {
+          "type": "AMBIGUOUS_TERM",
+          "weight": 15,
+          "decisive": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-4569764",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-4595167",
+      "status": "REVIEWED",
+      "score": 15,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [
+        {
+          "type": "AMBIGUOUS_TERM",
+          "weight": 15,
+          "decisive": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-4884747",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5098733",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5158519",
+      "status": "REVIEWED",
+      "score": 60,
+      "flagged": true,
+      "applicableEdition": "E1",
+      "citedEdition": "E2",
+      "arguments": [
+        {
+          "type": "CLAUSE_ABSENT",
+          "weight": 60,
+          "decisive": true
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5222573",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5469586",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E2",
+      "citedEdition": "E2",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5482141",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5484687",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5508314",
+      "status": "REVIEWED",
+      "score": 25,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [
+        {
+          "type": "EVIDENCE_GAP",
+          "weight": 25,
+          "decisive": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5517308",
+      "status": "REVIEWED",
+      "score": 44,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [
+        {
+          "type": "EVIDENCE_GAP",
+          "weight": 25,
+          "decisive": false
+        },
+        {
+          "type": "EVIDENCE_GAP",
+          "weight": 25,
+          "decisive": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5542179",
+      "status": "REVIEWED",
+      "score": 15,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [
+        {
+          "type": "AMBIGUOUS_TERM",
+          "weight": 15,
+          "decisive": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5766685",
+      "status": "REVIEWED",
+      "score": 36,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [
+        {
+          "type": "AMBIGUOUS_TERM",
+          "weight": 15,
+          "decisive": false
+        },
+        {
+          "type": "EVIDENCE_GAP",
+          "weight": 25,
+          "decisive": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5805040",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E2",
+      "citedEdition": "E2",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5817070",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5833922",
+      "status": "REVIEWED",
+      "score": 15,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [
+        {
+          "type": "AMBIGUOUS_TERM",
+          "weight": 15,
+          "decisive": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-5910756",
+      "status": "REVIEWED",
+      "score": 15,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [
+        {
+          "type": "AMBIGUOUS_TERM",
+          "weight": 15,
+          "decisive": false
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "drn": "DRN-6240902",
+      "status": "REVIEWED",
+      "score": 0,
+      "flagged": false,
+      "applicableEdition": "E1",
+      "citedEdition": "E1",
+      "arguments": [],
+      "warnings": []
+    }
+  ]
+}
