@@ -78,3 +78,36 @@ describe('facts payload', () => {
     expect(factsFromPayload({ facts: { termsKey: 't', amountMinor: -5 } })?.amountMinor).toBe(0);
   });
 });
+
+const { homePlusVersions } = await import('../../src/core/demo/fixtures');
+
+describe('readLetter (C7)', () => {
+  function letterHandlers(enabled: boolean) {
+    const kv = new Map<string, unknown>(enabled ? [['cfg:project:10001', { enabled: true }]] : []);
+    return panelHandlers({
+      ensureSchema: async () => true,
+      errorId: () => 'ref12345',
+      userRead: async () => ({ status: 200, body: { id: '10042', key: 'CLM-1', fields: { project: { id: '10001' } } } }),
+      permissions: () => ({ isJiraAdmin: async () => ({ ok: true as const, value: false }) }),
+      deps: () =>
+        ({
+          kv: { get: async (k: string) => kv.get(k), set: async () => undefined, setIfAbsent: async () => true, delete: async () => undefined },
+          terms: { listDocs: async () => [], getDoc: async () => ({ termsKey: 'home-plus', pack: 'insurance-home' }), listVersions: async () => homePlusVersions() },
+        }) as never,
+    });
+  }
+  const LETTER = 'We are unable to pay because of clause 4.7: "We do not cover loss or damage caused by gradual leakage: water that has escaped slowly".';
+
+  it('reads the letter against the case terms and says the quote is not in the agreed edition', async () => {
+    const r = (await letterHandlers(true).readLetter!({ context: ctx(), payload: { termsKey: 'home-plus', letter: LETTER, agreedOn: '2023-06-01' } })) as { ok: true; data: { agreedEditionId: string; findings: string[]; reading: { suggestion: unknown } } };
+    expect(r.ok).toBe(true);
+    expect(r.data.agreedEditionId).toBe('E3');
+    expect(r.data.reading.suggestion).toMatchObject({ citedEditionId: 'E4', citedClauseRef: '4.7' });
+    expect(r.data.findings[0]).toMatch(/not in E3/);
+  });
+
+  it('refuses on a project that is not enabled, and refuses an empty letter', async () => {
+    expect(await letterHandlers(false).readLetter!({ context: ctx(), payload: { termsKey: 'home-plus', letter: LETTER } })).toMatchObject({ ok: false, code: 'NOT_ENABLED' });
+    expect(await letterHandlers(true).readLetter!({ context: ctx(), payload: { termsKey: 'home-plus', letter: 'hi' } })).toMatchObject({ ok: false, code: 'INVALID' });
+  });
+});

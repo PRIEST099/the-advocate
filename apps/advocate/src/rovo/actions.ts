@@ -4,7 +4,11 @@
 // the caller from context.principal, never from an LLM-supplied input. Output is plain data for the agent to word.
 import { route } from '@forge/api';
 import type { CaseDeps, IssueRef } from '../usecases/caseReview';
-import { caseView, diffView } from '../usecases/caseReview';
+import { answer, caseView, diffView, type AnswerInput } from '../usecases/caseReview';
+import { letterFindings, readLetter } from '../core/letter/readLetter';
+import { buildTermsIndex } from '../core/terms/buildTermsIndex';
+import { resolveEdition } from '../core/terms/resolveEdition';
+import { isISODate } from '../core/dates';
 
 export interface ActionPayload {
   issueKey?: unknown;
@@ -111,5 +115,82 @@ export async function diffClauseAction(payload: ActionPayload, deps: CaseDeps, r
           : 'The cited clause is worded differently in the agreed edition.',
     onlyInCitedWording: words('add'),
     onlyInAgreedWording: words('del'),
+  };
+}
+
+/**
+ * check-letter (GET, agent + MCP): reads a decline letter pasted into the chat against this case's terms. Finds the
+ * clause it cites and which editions contain the words it quotes, and says when those words are not in the edition
+ * the customer agreed to (rejudge fix C7). Reads only.
+ */
+export async function checkLetterAction(payload: ActionPayload & { letterText?: unknown }, deps: CaseDeps, read: UserRead): Promise<unknown> {
+  const issue = await resolveIssue(payload, read);
+  if (typeof issue === 'string') return issue;
+  const letter = typeof payload.letterText === 'string' ? payload.letterText.slice(0, 20000) : '';
+  if (letter.trim().length < 20) return 'Paste the decline letter text (at least a sentence).';
+  const v = await caseView(deps, issue);
+  const termsKey = v.facts?.termsKey;
+  if (!termsKey) return `${issue.issueKey} has no case facts yet, so there are no terms to check the letter against.`;
+  const versions = await deps.terms.listVersions(termsKey);
+  if (versions.length === 0) return `The terms "${termsKey}" have no indexed versions yet.`;
+  const index = buildTermsIndex(termsKey, versions);
+  let agreedEditionId: string | null = null;
+  const agreedOn = v.facts?.agreedOn;
+  if (agreedOn && isISODate(agreedOn)) {
+    const r = resolveEdition(index, { agreedOn, scheduleEditionId: v.facts?.scheduleEditionId });
+    if (r.ok) agreedEditionId = r.value.edition.editionId;
+  }
+  const reading = readLetter(letter, index);
+  return {
+    issueKey: issue.issueKey,
+    agreedEdition: agreedEditionId,
+    clausesCited: reading.clauseRefs,
+    editionsNamed: reading.editionsNamed,
+    quoteCheck: letterFindings(reading, agreedEditionId),
+    suggestedCitedEdition: reading.suggestion.citedEditionId,
+    suggestedCitedClause: reading.suggestion.citedClauseRef,
+    basis: reading.suggestion.basis,
+    method: 'Deterministic: clause numbers and quoted words are matched against the indexed editions; no AI judges the letter.',
+  };
+}
+
+/**
+ * answer-argument (UPDATE, agent only): rebut or concede one argument on the caller's behalf, under exactly the
+ * panel's rules (a rebuttal needs a reason of at least 30 characters; argument 1 may need an evidence reference).
+ * Rovo asks the user to confirm before it runs. The actor is the Forge principal, never an LLM-supplied value, and
+ * the caller must be able to see the work item. Jira's validator still decides whether a decline may go out.
+ */
+export async function answerArgumentAction(
+  payload: ActionPayload & { argumentNumber?: unknown; answer?: unknown; reason?: unknown; evidenceRef?: unknown },
+  deps: CaseDeps,
+  read: UserRead,
+  accountId: string | undefined,
+): Promise<unknown> {
+  if (!accountId || !/^[A-Za-z0-9:_-]{6,128}$/.test(accountId)) return 'I could not tell who is answering, so nothing was recorded.';
+  const issue = await resolveIssue(payload, read);
+  if (typeof issue === 'string') return issue;
+  const cfg = await deps.kv.get<{ enabled?: boolean }>(`cfg:project:${issue.projectId}`);
+  if (!cfg?.enabled) return 'The Advocate is not enabled for this project.';
+  const n = typeof payload.argumentNumber === 'number' ? payload.argumentNumber : Number(payload.argumentNumber);
+  if (!Number.isInteger(n) || n < 1 || n > 100) return 'Give the number of the argument to answer, for example 1.';
+  const kind = String(payload.answer ?? '').trim().toLowerCase();
+  const reason = typeof payload.reason === 'string' ? payload.reason.slice(0, 2000) : '';
+  const evidenceRef = typeof payload.evidenceRef === 'string' ? payload.evidenceRef.slice(0, 255).trim() : '';
+  let input: AnswerInput;
+  if (kind === 'rebut') input = { kind: 'REBUT', n, reason, ...(evidenceRef ? { evidenceRef } : {}) };
+  else if (kind === 'concede') input = { kind: 'CONCEDE', n, ...(reason ? { reason } : {}) };
+  else return 'Say whether to rebut or concede the argument.';
+  const out = await answer(deps, issue, input, accountId);
+  if (out.kind === 'BUSY') return 'Another answer is being saved on this case. Try again in a moment.';
+  if (out.kind === 'REFUSED') return `Not recorded: ${out.message}`;
+  const v = await caseView(deps, issue);
+  return {
+    issueKey: issue.issueKey,
+    recorded: `${kind === 'rebut' ? 'Rebutted' : 'Conceded'} argument ${n}; it is in the audit trail.`,
+    overturnRiskScore: out.risk,
+    overturnRiskScoreMeaning: RISK_SCORE_MEANING,
+    stillUnanswered: out.unanswered,
+    declineAllowed: v.gate.decline.allow,
+    gate: v.gate.decline.message,
   };
 }

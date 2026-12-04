@@ -41,7 +41,7 @@ describe('src/index.ts', () => {
   it('defines every admin resolver call, and the panel resolver separately', () => {
     expect(instances).toHaveLength(3);
     expect([...instances[0]!.keys()].sort()).toEqual(['bootstrap', 'graphStatus', 'preflight', 'projectSettings', 'pushReviews', 'replayDemo', 'seedAdvanceAsUser', 'seedStart', 'seedStatus', 'setIndependence', 'termsIndex', 'termsList', 'termsRegister']);
-    expect([...instances[1]!.keys()].sort()).toEqual(['answer', 'checkIndependence', 'diff', 'enableProject', 'getCase', 'graphTeams', 'moveTo', 'propose', 'saveFacts', 'settle']);
+    expect([...instances[1]!.keys()].sort()).toEqual(['answer', 'checkIndependence', 'diff', 'enableProject', 'getCase', 'graphTeams', 'moveTo', 'propose', 'readLetter', 'saveFacts', 'settle']);
     expect([...instances[2]!.keys()].sort()).toEqual(['getFairOutcomes', 'publishBoardPack']);
   });
 

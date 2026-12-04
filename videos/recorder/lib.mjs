@@ -30,20 +30,30 @@ const CURSOR = `(() => {
   };
   if (document.documentElement) add(); else addEventListener('DOMContentLoaded', add);
   // Browser extensions in the recording profile (for example Grammarly) must not draw on the recorded page.
-  const hide = document.createElement('style');
-  hide.textContent = 'grammarly-extension, grammarly-desktop-integration, grammarly-popups, [data-grammarly-shadow-root], [class*="gr_-editor"] { display: none !important; }';
-  (document.head || document.documentElement).appendChild(hide);
+  try {
+    const hide = document.createElement('style');
+    hide.textContent = 'grammarly-extension, grammarly-desktop-integration, grammarly-mirror, grammarly-popups, #shadow-host-companion, [data-grammarly-shadow-root] { display: none !important; }';
+    const put = () => (document.head || document.documentElement).appendChild(hide);
+    if (document.head || document.documentElement) put(); else addEventListener('DOMContentLoaded', put);
+  } catch {}
   const quiet = (root) => {
     for (const el of root.querySelectorAll ? root.querySelectorAll('textarea, input, [contenteditable]') : []) {
       el.setAttribute('data-gramm', 'false'); el.setAttribute('data-gramm_editor', 'false'); el.setAttribute('data-enable-grammarly', 'false');
     }
     for (const el of root.querySelectorAll ? root.querySelectorAll('*') : []) if (el.tagName.startsWith('GRAMMARLY')) el.remove();
   };
-  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
+  if (document.documentElement) new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
     if (n.nodeType !== 1) return;
     if (n.tagName.startsWith('GRAMMARLY')) { n.remove(); return; }
     if (/^(TEXTAREA|INPUT)$/.test(n.tagName)) quiet(n.parentNode || n); else quiet(n);
   }))).observe(document.documentElement, { childList: true, subtree: true });
+  // Hide extension widgets drawn on the page (Grammarly, other helpers) every 300 ms, whatever their own styles say.
+  setInterval(() => {
+    for (const el of document.querySelectorAll('grammarly-extension, grammarly-desktop-integration, grammarly-mirror, grammarly-popups, #shadow-host-companion, [data-grammarly-shadow-root]')) {
+      el.style.setProperty('display', 'none', 'important');
+      el.style.setProperty('visibility', 'hidden', 'important');
+    }
+  }, 300);
   // Privacy: the signed-in owner's display name is shown as "Demo admin" in the recording. The name is read from
   // Jira at run time and never stored in this project.
   if (location.hostname.endsWith('.atlassian.net')) (async () => {

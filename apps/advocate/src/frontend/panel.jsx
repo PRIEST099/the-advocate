@@ -119,6 +119,9 @@ function emptyForm(view) {
 function FactsForm({ view, busy, onSave, onCancel }) {
   const [form, setForm] = useState(() => emptyForm(view));
   const [error, setError] = useState(null);
+  const [letter, setLetter] = useState('');
+  const [reading, setReading] = useState(null);
+  const [readingBusy, setReadingBusy] = useState(false);
   const set = (k) => (v) => setForm((s) => ({ ...s, [k]: v }));
   const ev = (k) => (e) => set(k)(e && e.target ? e.target.value : e);
   const terms = view.terms || [];
@@ -191,6 +194,57 @@ function FactsForm({ view, busy, onSave, onCancel }) {
           <Textfield id="clause" value={form.citedClauseRef} onChange={ev('citedClauseRef')} placeholder="4.7" />
         </Box>
       </Inline>
+      <Box>
+        <Label labelFor="letter">Decline letter (optional): paste it and The Advocate reads it</Label>
+        <TextArea id="letter" value={letter} onChange={(e) => { setLetter(e && e.target ? e.target.value : e); setReading(null); }} placeholder="Paste the draft decline letter here" />
+        <Inline space="space.100" alignBlock="center">
+          <Button
+            spacing="compact"
+            isDisabled={readingBusy || !form.termsKey || letter.trim().length < 20}
+            onClick={async () => {
+              setReadingBusy(true);
+              const r = await call('readLetter', { termsKey: form.termsKey, letter, agreedOn: form.agreedOn, scheduleEditionId: form.scheduleEditionId });
+              setReadingBusy(false);
+              setReading(r);
+            }}
+          >
+            Read the letter
+          </Button>
+          {readingBusy ? <Spinner size="small" label="Reading the letter" /> : null}
+        </Inline>
+        {reading && !reading.ok ? <SectionMessage appearance="warning"><Text>{reading.message}</Text></SectionMessage> : null}
+        {reading && reading.ok ? (
+          <SectionMessage appearance={reading.data.findings.some((f) => f.includes('but not in')) ? 'warning' : 'information'} title="What the letter says">
+            <Stack space="space.050">
+              <Text>
+                Cites {reading.data.reading.clauseRefs.length ? `clause ${reading.data.reading.clauseRefs.join(', ')}` : 'no clause number'}
+                {reading.data.reading.editionsNamed.length ? `; names edition ${reading.data.reading.editionsNamed.join(', ')}` : ''}.
+              </Text>
+              {reading.data.findings.map((f, i) => (
+                <Text key={i}>{f}</Text>
+              ))}
+              {reading.data.reading.suggestion.citedEditionId || reading.data.reading.declineReason ? (
+                <Button
+                  spacing="compact"
+                  onClick={() => {
+                    const sg = reading.data.reading.suggestion;
+                    setForm((f) => ({
+                      ...f,
+                      citedEditionId: sg.citedEditionId || f.citedEditionId,
+                      citedClauseRef: sg.citedClauseRef || f.citedClauseRef,
+                      declineReason: f.declineReason || reading.data.reading.declineReason || '',
+                    }));
+                  }}
+                >
+                  Use these facts
+                  {reading.data.reading.suggestion.citedEditionId ? `: edition ${reading.data.reading.suggestion.citedEditionId}` : ''}
+                  {reading.data.reading.suggestion.citedClauseRef ? `, clause ${reading.data.reading.suggestion.citedClauseRef}` : ''}
+                </Button>
+              ) : null}
+            </Stack>
+          </SectionMessage>
+        ) : null}
+      </Box>
       <Box>
         <Label labelFor="reason">Reason for the decline, as it would be sent</Label>
         <TextArea id="reason" value={form.declineReason} onChange={ev('declineReason')} />

@@ -3,7 +3,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@forge/api', () => ({ route: (s: TemplateStringsArray, ...v: unknown[]) => s.reduce((a, p, i) => a + p + (i < v.length ? String(v[i]) : ''), ''), default: {} }));
 import { DEMO_PRECEDENTS, HERO_CASES, HOME_PLUS_TERMS_KEY, homePlusIndex } from '../../src/core/demo/fixtures';
-import { diffClauseAction, explainDecision, resolveWording } from '../../src/rovo/actions';
+import { answerArgumentAction, checkLetterAction, diffClauseAction, explainDecision, resolveWording } from '../../src/rovo/actions';
 import { enableProject, propose, saveFacts, type CaseDeps, type FactsInput, type IssueRef } from '../../src/usecases/caseReview';
 import { fakeWorld } from '../support/fakes';
 import { MemCaseStore } from '../support/memCaseStore';
@@ -51,5 +51,36 @@ describe('Rovo actions', () => {
     const d = (await diffClauseAction({ issueKey: 'CLM-1' }, deps, canSee)) as Record<string, string>;
     expect(d.result).toBe('Clause 4.7 is not in edition E3; it first appears in E4.');
     expect(d.onlyInCitedWording).toMatch(/gradual leakage/);
+  });
+
+  it('check-letter: finds clause 4.7 and that the quoted words are in E4 but not E3, the agreed edition', async () => {
+    const letterText = 'We are unable to pay because of clause 4.7: "We do not cover loss or damage caused by gradual leakage: water that has escaped slowly".';
+    const r = (await checkLetterAction({ issueKey: 'CLM-1', letterText }, deps, canSee)) as Record<string, unknown>;
+    expect(r).toMatchObject({ issueKey: 'CLM-1', agreedEdition: 'E3', clausesCited: ['4.7'], suggestedCitedEdition: 'E4', suggestedCitedClause: '4.7' });
+    expect((r.quoteCheck as string[])[0]).toMatch(/in edition E4 but not in E3/);
+    expect(await checkLetterAction({ issueKey: 'CLM-1', letterText: 'short' }, deps, canSee)).toMatch(/Paste the decline letter/);
+    expect(await checkLetterAction({ issueKey: 'CLM-2', letterText }, deps, canSee)).toMatch(/cannot see CLM-2/);
+  });
+
+  it('answer-argument: rebuts as the Forge principal, under the panel rules, and the gate still decides', async () => {
+    const reason = 'The renewal schedule shows the customer moved to edition E4 in 2024.';
+    const short = await answerArgumentAction({ issueKey: 'CLM-1', argumentNumber: 2, answer: 'rebut', reason: 'too short' }, deps, canSee, 'acc-handler-1');
+    expect(short).toMatch(/^Not recorded:/);
+    const ok = (await answerArgumentAction({ issueKey: 'CLM-1', argumentNumber: 2, answer: 'rebut', reason }, deps, canSee, 'acc-handler-1')) as Record<string, unknown>;
+    expect(ok).toMatchObject({ issueKey: 'CLM-1', declineAllowed: false, stillUnanswered: [1, 3] });
+    expect(ok.recorded).toMatch(/Rebutted argument 2/);
+    const conceded = (await answerArgumentAction({ issueKey: 'CLM-1', argumentNumber: 1, answer: 'concede' }, deps, canSee, 'acc-handler-1')) as Record<string, unknown>;
+    expect(conceded.declineAllowed).toBe(false);
+    expect(String(conceded.gate)).toMatch(/decisive/);
+  });
+
+  it('answer-argument refuses without a principal, for an unknown answer, on a project that is not enabled, and for a hidden work item', async () => {
+    const reason = 'The renewal schedule shows the customer moved to edition E4 in 2024.';
+    expect(await answerArgumentAction({ issueKey: 'CLM-1', argumentNumber: 2, answer: 'rebut', reason }, deps, canSee, undefined)).toMatch(/could not tell who/);
+    expect(await answerArgumentAction({ issueKey: 'CLM-1', argumentNumber: 2, answer: 'approve', reason }, deps, canSee, 'acc-handler-1')).toMatch(/rebut or concede/);
+    expect(await answerArgumentAction({ issueKey: 'CLM-1', argumentNumber: 0, answer: 'rebut', reason }, deps, canSee, 'acc-handler-1')).toMatch(/number of the argument/);
+    expect(await answerArgumentAction({ issueKey: 'CLM-2', argumentNumber: 2, answer: 'rebut', reason }, deps, canSee, 'acc-handler-1')).toMatch(/cannot see CLM-2/);
+    await deps.kv.set('cfg:project:10001', { enabled: false });
+    expect(await answerArgumentAction({ issueKey: 'CLM-1', argumentNumber: 2, answer: 'rebut', reason }, deps, canSee, 'acc-handler-1')).toMatch(/not enabled/);
   });
 });

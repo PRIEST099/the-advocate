@@ -10,7 +10,7 @@ import { JiraIssueSync } from './adapters/issueSync';
 import { forgeSql } from './adapters/sql';
 import { ensureSchema } from './migrations/schema';
 import { call } from './adapters/http';
-import { diffClauseAction, explainDecision, resolveWording, type ActionPayload } from './rovo/actions';
+import { answerArgumentAction, checkLetterAction, diffClauseAction, explainDecision, resolveWording, type ActionPayload } from './rovo/actions';
 import { fairOutcomesHandlers, type ProjectRequest } from './resolvers/fairOutcomes';
 import { onIssueUpdated as handleIssueUpdated, validateDecline, type IssueUpdatedEvent, type ValidatorArgs } from './triggers/gate';
 import { forgeKv } from './adapters/kvs';
@@ -115,6 +115,19 @@ export async function actResolve(payload: ActionPayload): Promise<unknown> {
 /** Rovo action `diff-clause` (agent + MCP). */
 export async function actDiff(payload: ActionPayload): Promise<unknown> {
   return diffClauseAction(payload, caseDeps(), userRead);
+}
+
+/** Rovo action `check-letter` (agent + MCP): the quote check on a pasted decline letter. */
+export async function actLetter(payload: ActionPayload & { letterText?: unknown }): Promise<unknown> {
+  return checkLetterAction(payload, caseDeps(), userRead);
+}
+
+/** Rovo action `answer-argument` (agent only, UPDATE, confirmed by the user in Rovo): rebut or concede one argument. */
+export async function actAnswer(
+  payload: ActionPayload & { argumentNumber?: unknown; answer?: unknown; reason?: unknown; evidenceRef?: unknown },
+  context?: { principal?: { accountId?: string } },
+): Promise<unknown> {
+  return answerArgumentAction(payload, caseDeps(), userRead, context?.principal?.accountId);
 }
 
 /** jira:workflowValidator `advocate-gate` (function validator). */

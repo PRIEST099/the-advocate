@@ -59,6 +59,8 @@ modules:
         - explain-decision
         - resolve-wording
         - diff-clause
+        - check-letter
+        - answer-argument
   rovo:mcp:
     - key: advocate-mcp
       name: The Advocate
@@ -66,6 +68,7 @@ modules:
         - explain-decision
         - resolve-wording
         - diff-clause
+        - check-letter
   action:
     - key: explain-decision
       name: Explain decision
@@ -100,6 +103,53 @@ modules:
           type: string
           required: false
           description: Jira work item key of the claim or complaint, for example CLM-1.
+    - key: check-letter
+      name: Check decline letter
+      function: act-letter
+      actionVerb: GET
+      description: Reads a decline letter against the claim's policy wording. Finds the clause it cites and which editions contain the words it quotes, and says when those words are not in the edition the customer agreed to.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Jira work item key of the claim or complaint, for example CLM-1.
+        letterText:
+          title: Letter text
+          type: string
+          required: true
+          description: The full text of the decline letter, pasted as it would be sent.
+    - key: answer-argument
+      name: Answer argument
+      function: act-answer
+      actionVerb: UPDATE
+      description: Rebuts or concedes one argument on a claim for the signed-in user, under the panel's rules (a rebuttal needs a reason of 30+ characters). Use only when the user asks to answer an argument and gives the reason.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Jira work item key of the claim or complaint, for example CLM-1.
+        argumentNumber:
+          title: Argument number
+          type: integer
+          required: true
+          description: The number of the argument, as shown in the case (1, 2, 3...).
+        answer:
+          title: Answer
+          type: string
+          required: true
+          description: Either rebut or concede.
+        reason:
+          title: Reason
+          type: string
+          required: false
+          description: The user's own reason, in their words. Required to rebut (at least 30 characters).
+        evidenceRef:
+          title: Evidence reference
+          type: string
+          required: false
+          description: A reference to the evidence the rebuttal rests on, for example RENEWAL-SCHEDULE-2024.
   jira:projectPage:
     - key: fair-outcomes
       resource: fair-outcomes
@@ -178,6 +228,10 @@ modules:
       handler: index.actResolve
     - key: act-diff
       handler: index.actDiff
+    - key: act-letter
+      handler: index.actLetter
+    - key: act-answer
+      handler: index.actAnswer
     - key: onIssueUpdated
       handler: index.onIssueUpdated
     - key: onLifecycle

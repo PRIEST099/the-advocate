@@ -6,6 +6,10 @@ import { route } from '@forge/api';
 import type { PermissionPort } from '../core/ports';
 import type { CaseFacts } from '../core/types';
 import { isNeedsAuthentication } from '../shared/errors';
+import { letterFindings, readLetter } from '../core/letter/readLetter';
+import { buildTermsIndex } from '../core/terms/buildTermsIndex';
+import { resolveEdition } from '../core/terms/resolveEdition';
+import { isISODate } from '../core/dates';
 import { call, isOk, type HttpResult } from '../adapters/http';
 import { statusKey, type StatusMap } from '../triggers/gate';
 import { bestEffort, RESOLVER_PUSH_CAP_MS } from '../graph/connector';
@@ -230,6 +234,30 @@ export function panelHandlers(pd: PanelDeps): Record<string, (req: PanelRequest)
       if (!isOk(r.status)) return refuse('JIRA', `Jira answered HTTP ${r.status} to the transition.`);
       if (role === 'settled') return { ok: true, data: { via: 'jira', outcome: await settle(deps, a.issue, a.accountId) } };
       return { ok: true, data: { via: 'jira', outcome: { kind: 'DECLINED', result: await recordDecline(deps, a.issue) } } };
+    },
+    /**
+     * "Read the letter": finds the clause and edition a pasted decline letter cites, and which editions contain the
+     * words it quotes (rejudge fix C7). Read-only: it fills nothing on its own; the handler confirms in the form.
+     */
+    async readLetter(req, a, deps) {
+      const off = await requireEnabled(deps, a.issue);
+      if (off) return off;
+      const p = (req.payload as Record<string, unknown> | undefined) ?? {};
+      const termsKey = str(p.termsKey, 64);
+      const letter = typeof p.letter === 'string' ? p.letter.slice(0, 20000) : '';
+      if (!termsKey || letter.trim().length < 20) return refuse('INVALID', 'Paste the decline letter (at least a sentence) and choose the terms first.');
+      if (!(await deps.terms.getDoc(termsKey))) return refuse('NO_TERMS', `The terms "${termsKey}" are not registered.`);
+      const versions = await deps.terms.listVersions(termsKey);
+      if (versions.length === 0) return refuse('NO_TERMS', `The terms "${termsKey}" have no indexed versions yet.`);
+      const index = buildTermsIndex(termsKey, versions);
+      const agreedOn = str(p.agreedOn, 10);
+      let agreedEditionId: string | null = null;
+      if (agreedOn && isISODate(agreedOn)) {
+        const r = resolveEdition(index, { agreedOn, scheduleEditionId: str(p.scheduleEditionId, 16) });
+        if (r.ok) agreedEditionId = r.value.edition.editionId;
+      }
+      const reading = readLetter(letter, index);
+      return { ok: true, data: { reading, agreedEditionId, findings: letterFindings(reading, agreedEditionId) } };
     },
     async diff(_req, a, deps) {
       return { ok: true, data: await diffView(deps, a.issue) };

@@ -1182,7 +1182,7 @@ export const Rovo: React.FC<SceneProps> = ({ cue }) => {
 
 /* ---------- 13. live ---------- */
 const ADV_SHOTS = [
-  { src: 'shots/adv-panel.png', label: 'Jira refuses a decline with unanswered arguments', w: 420, h: 612 },
+  { src: 'shots/adv-panel.png', label: 'Jira refuses a decline with unanswered arguments', w: 580, h: 422 },
   { src: 'shots/adv-teams.png', label: 'Teams from the Teamwork Graph (name blurred)', w: 272, h: 280 },
   { src: 'shots/adv-outcomes.png', label: 'Fair Outcomes backtest', w: 760, h: 630 },
   { src: 'shots/adv-rovo.png', label: 'The Advocate in Rovo Chat', w: 494, h: 600 },

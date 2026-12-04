@@ -76,6 +76,10 @@
         {
           "cap": "The Advocate reviews it at once. The customer agreed to edition E3. The decline quotes E4.",
           "say": "The Advocate reviews it at once. The customer agreed to edition E three. The decline quotes E four."
+        },
+        {
+          "cap": "It can even read the decline letter: the words it quotes are only in E4, not in the wording the customer agreed to.",
+          "say": "It can even read the decline letter. The words it quotes are only in E four, not in the wording the customer agreed to."
         }
       ]
     },
@@ -173,21 +177,12 @@
       "id": "rovo",
       "lines": [
         {
-          "cap": "Handlers can also just ask the app's Rovo agent, which answers from the case itself.",
-          "say": "Handlers can also just ask the app's Rovo agent, which answers from the case itself."
+          "cap": "Handlers can also just ask the app's Rovo agent, which answers from the case, checks a decline letter, and records an answer once they confirm.",
+          "say": "Handlers can also just ask the app's Rovo agent, which answers from the case, checks a decline letter, and records an answer once they confirm."
         },
         {
           "cap": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer.",
           "say": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer."
-        }
-      ]
-    },
-    {
-      "id": "live",
-      "lines": [
-        {
-          "cap": "Everything you just saw runs live on Jira Cloud and Confluence.",
-          "say": "Everything you just saw runs live on Jira Cloud and Confluence."
         }
       ]
     },

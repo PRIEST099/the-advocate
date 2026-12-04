@@ -1,7 +1,7 @@
 // One narrated video: scenes in a TransitionSeries (fade + slight slide), the voice lines placed on the global
 // timeline at each sentence's start, and the matching caption over everything.
 import React from 'react';
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
 import { fade } from '@remotion/transitions/fade';
 import { Backdrop, Caption, clamp, useSpring } from './components/motion';
@@ -27,6 +27,8 @@ export interface LiveShot {
   clip?: { from: number; to: number; rate?: number };
   /** Several trimmed parts of the recording played back to back: [from s, to s, rate]. Overrides `clip`. */
   parts?: [number, number, number][];
+  /** Where the slow zoom over a clip heads (CSS transform-origin), for example '30% 40%'. */
+  focus?: string;
 }
 const partsOf = (shot: LiveShot): [number, number, number][] =>
   shot.parts ?? (shot.clip ? [[shot.clip.from, shot.clip.to, shot.clip.rate ?? 1]] : []);
@@ -65,7 +67,10 @@ const LiveCut: React.FC<{ shot: LiveShot; from: number; accent: string }> = ({ s
           LIVE ON JIRA CLOUD · REAL SCREEN RECORDING{rate > 1.05 ? ' · SPED UP' : ''}
         </div>
         <div style={{ transform: `translateY(${(1 - s) * 30}px)`, borderRadius: 14, overflow: 'hidden', boxShadow: `0 40px 100px rgba(0,0,0,0.6), 0 0 0 3px ${accent}66`, background: '#fff', width: 1440, height: 810 }}>
-          {seqs}
+          {/* A slow camera move over the recording, so the picture keeps moving while the real page waits on Jira. */}
+          <div style={{ width: 1440, height: 810, transformOrigin: shot.focus ?? '38% 40%', transform: `scale(${interpolate(frame, [from, from + dur], [1, 1.16], { ...clamp, easing: Easing.inOut(Easing.sin) })}) translateY(${interpolate(frame, [from, from + dur], [0, -10], clamp)}px)` }}>
+            {seqs}
+          </div>
         </div>
         <div style={{ marginTop: 16, fontFamily, fontSize: 30, fontWeight: 700, color: C.sub }}>{shot.label}</div>
       </AbsoluteFill>

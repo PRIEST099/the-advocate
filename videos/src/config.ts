@@ -15,15 +15,17 @@ export const SR_LIVES: Record<string, LiveShot> = {
   close: { src: 'rec/sr.mp4', parts: [[109.5, 126.3, 3.2], [126.3, 153.4, 3.2]], label: 'Line 30 upheld, short-pay, release, invoice closed' },
   rovo: { src: 'rec/sr-search.mp4', parts: [[0, 10, 1.3]], label: 'Rovo Search finds the receipt the connector wrote to the Teamwork Graph' },
 };
-export const ADV_EXTRA = { diff: 30, rovo: 60, live: 150, outro: 30 };
+export const ADV_EXTRA = { outro: 30 };
 // Each key scene ends on a clip of the live screen recording of that same step (public/rec/adv.mp4, recorded on
 // one-atlas-varf on Dec 4 after Replay by videos/recorder/record-adv.mjs; times in seconds, from public/rec/adv.json).
 export const ADV_LIVES: Record<string, LiveShot> = {
+  propose: { src: 'rec/adv-letter.mp4', parts: [[3.8, 12.6, 1.4], [12.6, 18.6, 1.6]], focus: '30% 45%', label: 'The decline letter, read: the quoted words are in E4, not in E3' },
   arguments: { src: 'rec/adv.mp4', parts: [[0.5, 17.9, 2.4]], label: "Jira's status button: CLM-1 to Decline proposed, reviewed at once (78/100)" },
   diff: { src: 'rec/adv.mp4', parts: [[17.9, 25.3, 1.2]], label: 'The clause diff, read from Confluence page history' },
   gate: { src: 'rec/adv.mp4', parts: [[27.1, 37.5, 1.5]], label: 'Jira refuses the decline, word for word' },
   settle: { src: 'rec/adv.mp4', parts: [[40, 61.6, 4], [63, 76.4, 2.4]], label: 'Concede, refused again, settled with the letter to the customer' },
   fair: { src: 'rec/adv.mp4', parts: [[92, 99, 2], [160, 169.9, 1.6]], label: 'CLM-2: every argument answered, so Jira lets the decline go out' },
+  outcomes: { src: 'rec/adv-outcomes.mp4', parts: [[0.5, 19.0, 2.6]], focus: '40% 40%', label: 'Fair Outcomes, live: outcomes, clauses, the backtest and the board pack' },
   rovo: { src: 'rec/adv.mp4', parts: [[150, 160, 1.6]], label: 'Teamwork Graph independence check (four-eyes)' },
   tech: { src: 'rec/adv-search.mp4', parts: [[0, 11.4, 1.4]], label: 'Rovo Search finds the case review the connector wrote to the Teamwork Graph' },
 };
