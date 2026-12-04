@@ -44,7 +44,7 @@ export const Hook: React.FC<SceneProps> = ({ cue }) => {
   const c47 = cue(0, 'clause four');
   const cGrad = cue(0, 'Gradual leaks');
   const cNot = cue(0, 'not covered');
-  const cBought = cue(1, 'when you bought');
+  const cBought = cue(1, 'you agreed to');
   const c47b = cue(1, 'clause four');
   const cExist = cue(1, 'did not exist');
   const slide = useSpring(2, { damping: 18 });
@@ -182,7 +182,7 @@ export const Problem: React.FC<SceneProps> = ({ cue }) => {
   const cNotIn = cue(2, 'the insurer');
   const cInsurer = cue(2, 'the insurer admitted');
   const cWrong = cue(2, 'quoted the wrong');
-  const cYear = cue(3, 'Last year');
+  const cYear = cue(3, 'In twenty');
   const cUpheld = cue(3, 'upheld');
   const c41 = cue(3, 'forty-one');
   const cBuild = cue(3, 'buildings insurance');
@@ -1079,7 +1079,7 @@ export const Proof: React.FC<SceneProps> = ({ cue }) => {
   const cBlind = cue(0, 'tested it blind');
   const c48 = cue(0, 'forty-eight');
   const cReal = cue(0, 'real ombudsman');
-  const cSealed = cue(0, 'sealed in public');
+  const cSealed = cue(0, 'sealed and committed');
   const cBefore = cue(0, 'before the engine ran');
   const cWording = cue(1, 'On wording disputes');
   const c3of4 = cue(1, 'three of the four');
@@ -1299,15 +1299,15 @@ const TECH: { icon: Parameters<typeof Icon>[0]['name']; label: string; color: st
   { icon: 'flow', label: 'Jira workflow gate', color: C.red, cue: [0, 'Jira workflow gate'] },
   { icon: 'history', label: 'Confluence page history', color: C.teal, cue: [0, 'Confluence page history'] },
   { icon: 'search', label: 'JQL fields + risk field', color: C.amber, cue: [0, 'J Q L fields'] },
-  { icon: 'board', label: 'Teamwork Graph connector', color: P, cue: [0, 'Teamwork Graph connector'] },
-  { icon: 'chat', label: 'Rovo agent + MCP', color: P, cue: [0, 'a Rovo agent'] },
+  { icon: 'board', label: 'Teamwork Graph connector', color: P, cue: [0, 'the Teamwork Graph'] },
+  { icon: 'chat', label: 'Rovo agent + MCP', color: P, cue: [0, 'Rovo with'] },
   { icon: 'bolt', label: 'Atlassian Forge', color: C.blue, cue: [0, 'Atlassian Forge'] },
   { icon: 'db', label: 'Forge SQL', color: C.teal, cue: [0, 'Atlassian Forge'] },
   { icon: 'test', label: '1,100+ automated tests', color: C.green, cue: [1, 'eleven hundred'] },
 ];
 export const Tech: React.FC<SceneProps> = ({ cue }) => {
   const cHood = cue(0, 'Under the hood');
-  const cMcp = cue(0, 'M C P server');
+  const cMcp = cue(0, 'with M C P');
   const cForge = cue(0, 'Atlassian Forge');
   const cAI = cue(1, 'No A I');
   const cRules = cue(1, 'Plain, published rules');

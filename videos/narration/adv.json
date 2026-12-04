@@ -10,8 +10,8 @@
           "say": "Your home insurance claim is declined. The letter says: clause four point seven. Gradual leaks are not covered."
         },
         {
-          "cap": "But when you bought the policy, clause 4.7 did not exist.",
-          "say": "But when you bought the policy, clause four point seven did not exist."
+          "cap": "But in the policy you agreed to, clause 4.7 did not exist.",
+          "say": "But in the policy you agreed to, clause four point seven did not exist."
         }
       ]
     },
@@ -31,8 +31,8 @@
           "say": "It really happens. In one Financial Ombudsman decision, the insurer admitted it had quoted the wrong policy."
         },
         {
-          "cap": "Last year (2024/25) the ombudsman upheld 41% of buildings-insurance complaints, and each case can cost up to £680 in fees.",
-          "say": "Last year, the ombudsman upheld forty-one percent of buildings insurance complaints, and each case can cost up to six hundred and eighty pounds in fees."
+          "cap": "In 2024/25 the ombudsman upheld 41% of buildings-insurance complaints, and each case can cost up to £680 in fees.",
+          "say": "In twenty twenty-four to twenty-five, the ombudsman upheld forty-one percent of buildings insurance complaints, and each case can cost up to six hundred and eighty pounds in fees."
         }
       ]
     },
@@ -177,8 +177,8 @@
       "id": "proof",
       "lines": [
         {
-          "cap": "We also tested it blind on 48 real ombudsman decisions, sealed in public before the engine ran.",
-          "say": "We also tested it blind, on forty-eight real ombudsman decisions, sealed in public before the engine ran."
+          "cap": "We also tested it blind on 48 real ombudsman decisions, sealed and committed before the engine ran.",
+          "say": "We also tested it blind, on forty-eight real ombudsman decisions, sealed and committed before the engine ran."
         },
         {
           "cap": "On wording disputes it flagged 3 of the 4 overturned declines. Every case is published, misses and false alarms included.",
@@ -203,8 +203,8 @@
       "id": "tech",
       "lines": [
         {
-          "cap": "Under the hood: a Jira workflow gate, Confluence page history, JQL fields, a Teamwork Graph connector, and a Rovo agent with an MCP server, on Atlassian Forge.",
-          "say": "Under the hood: a Jira workflow gate, Confluence page history, J Q L fields, a Teamwork Graph connector, and a Rovo agent with an M C P server, on Atlassian Forge."
+          "cap": "Under the hood: a Jira workflow gate, Confluence page history, JQL fields, the Teamwork Graph, and Rovo with MCP, all on Atlassian Forge.",
+          "say": "Under the hood: a Jira workflow gate, Confluence page history, J Q L fields, the Teamwork Graph, and Rovo with M C P, all on Atlassian Forge."
         },
         {
           "cap": "No AI decides a claim. Plain, published rules, over 1,100 automated tests, and every argument shows its source.",

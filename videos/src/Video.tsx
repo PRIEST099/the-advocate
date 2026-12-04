@@ -44,7 +44,7 @@ export const LIVE_FRAMES = 96;
 export const liveFrames = (shot: LiveShot): number =>
   partsOf(shot).length ? partsOf(shot).reduce((n, p) => n + partFrames(p), 0) : LIVE_FRAMES;
 /** How much of a live moment plays over the scene's own narration (the rest extends the scene). */
-export const liveOverlap = (shot: LiveShot): number => (partsOf(shot).length ? Math.min(210, Math.round(liveFrames(shot) * 0.6)) : 30);
+export const liveOverlap = (shot: LiveShot): number => (partsOf(shot).length ? Math.min(300, Math.round(liveFrames(shot) * 0.8)) : 30);
 
 const LiveCut: React.FC<{ shot: LiveShot; from: number; accent: string }> = ({ shot, from, accent }) => {
   const frame = useCurrentFrame();

@@ -88,9 +88,9 @@ Seven steps, all Done (`job seed: done` at 15:11:44Z). The three M2 terms steps 
 - **Rovo Search** ("Case review CLM-1"): "Case review: CLM-1 · Document · Updated 1 minute ago … The Advocate case review for Jira work item CLM-1. · Wording: the customer agreed to edition E3; the decline cites edition E4, clause 4.7. … By type: clause not in the agreed wording (1 conceded); …".
 - **Icon (M6-8):** Rovo Search showed the connector icon as a broken image (it uses `resource:advocate-assets;graph-light.svg` as-is); the manifest now carries the SVG inline as a data URI.
 
-# Dec 4 2026 (evening): letter reader, the Rovo write, live refresh (dev 4.7.0; production 3.4.0 is the same build)
+# Dec 4 2026 (evening): letter reader, the Rovo write, live refresh (dev 4.7.0; production 3.4.0 is the same source tree at engine 1.1, not yet installed on any site)
 
-The demo site runs the **development** install, so the panel shows a "DEV" badge. Forge allows one environment per site. Production 3.4.0 was deployed from the same source tree and engine (1.1.0), and has no site install yet. An outside install of the production link is listed in `YOUR-STEPS.md`.
+The demo site runs the **development** install, so the panel shows a "DEV" badge. Forge allows one environment per site. Production 3.4.0 was deployed from the same source tree and engine (1.1.0), and has not been installed on any site yet.
 
 - **Letter reader on CLM-1** (recording `videos/public/rec/adv-letter.mp4`):
   - **Pasted letter:** the decline letter quoting clause 4.7 → **Read the letter** → "What the letter says: Cites clause 4.7. The quoted words "We do not cover loss or damage caused by gradual leakage: water that has esca..." are in edition E4 but not in E3, the edition the customer agreed to."
@@ -104,3 +104,9 @@ The demo site runs the **development** install, so the panel shows a "DEV" badge
   - **Four-eyes:** "Not an independent review", because the proposer answered their own case.
 - **Live refresh:** after Jira's status button moved CLM-1 to Decline proposed, the panel showed the 78/100 review without a page reload. It listens for the `JIRA_ISSUE_CHANGED` event and reloads quietly.
 - **Offline:** 1,115 tests.
+
+# Dec 4 2026 (night): engine 1.2 on development 4.8.0
+
+- **Deployed** engine 1.2.0 (`DECISIONS.md` M6-9) to development as 4.8.0 on one-atlas-varf. The deploy passed Forge's pre-deployment check on a retry.
+- **Production 3.5.0 (engine 1.2)** was deployed at 18:55 UTC. Atlassian's pre-deployment check had answered "Agent not allowed" (MANIFEST_INVALID_RULE) on most attempts for about an hour, with the manifest unchanged since the 3.4.0 deploy. It was retried, never forced with `--no-verify`, and passed on a later attempt.
+- **Offline:** 1,127 tests.

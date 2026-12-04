@@ -5,16 +5,17 @@
 **The idea in one line:** policy wording changes over time; The Advocate works out which edition binds this customer and catches a decline that quotes the wrong one.
 **Video:** `videos/out/the-advocate.mp4` (upload to YouTube, then paste the link here)
 **Install link:** [Install The Advocate](https://developer.atlassian.com/console/install/2f229906-37a4-43bd-8f60-4980aec7405c?signature=AYABeHNyC1e4q72G2EISTrr8sVkAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB2ZHhKWVSEFKCbinFpYxX4QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDH9pGZQJ5gbUWoRVGAIBEIA7qLx7abp4bXfl27xvPkpC183tP8GHBuS9qIEmyy0PCzKKoBjX1q9OKM0GICZM9a4HNosvxRuklEwifbYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG50v1O8DCv76jqLOGnC4%2BKAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFL5Qjk7zHyKp6%2FIOAgEQgDtET%2BCk5U2PYvgHsDGvxxZ7AatNyBfdNOSww2y6IRb15JZMSmCXI2zGRwSgWCSDUaSfx90j3GjgwX6LKAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASvcU5TqPHVNzojl17Kyk64AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyE%2BOFEOgouvIb3QG8CARCAO9kWBzbuWtx6KR5tATo6nVQmze7xLNuELs9AIohcZYkrkezZEcpABABu19W0ony%2FE9hviFgGG19qHqJSAgAAAAAMAAAQAAAAAAAAAAAAAAAAAG4nBL52sCgJJSCZlOuDNKb%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLQtYx3CCX6iXl5smylR84YPr2yOXMWHTgqNtQ8Pcc5WldfvRfaA0GVsD%2FpNUm8k5qcgAB1isg5B1zjehERNp6Kb%2Bs%3D&product=jira&product=confluence) (Jira, with Confluence connected; an organization admin installs it)
+**Which engine the install link runs:** production 3.5.0, engine 1.2 (ten rules), the same engine as the repo and our development site (4.8.0).
 **Code:** https://github.com/PRIEST099/the-advocate
 **Judge guide:** [JUDGES.md](JUDGES.md)
 
 ## Proof from outside, in one box
 
-**48 published UK Financial Ombudsman decisions, tested in two sealed rounds.** Encoders recorded only the facts on file when the claim was declined, never the outcome (they could read the whole decision, and two verifiers checked every file for leaks). A separate agent labelled the outcome from the published decision, and the cases, labels and hashes were committed before the engine ran. Every case is published with the engine's answer: [round 1](evaluation/fos/RESULTS.md), [round 2](evaluation/fos2/RESULTS.md).
+**48 published UK Financial Ombudsman decisions, tested in two sealed rounds.** Encoders recorded only the facts on file when the claim was declined, never the outcome (they could read the whole decision, and two verifiers checked every file for leaks). A separate agent labelled the outcome from the published decision, and the cases, labels and hashes were committed before the engine ran. Every case is published with the engine's answer. A third round (engine 1.2) is sealed with private labels and runs at least three hours after its seal: [round 1](evaluation/fos/RESULTS.md), [round 2](evaluation/fos2/RESULTS.md).
 
 | | |
 |---|---|
-| Wording disputes, the cases the product is built for | **3 of 4 overturns flagged**; 3 false alarms in 12 upheld declines |
+| Wording disputes, the cases the product is built for | **3 of 4 overturns flagged**; 3 false alarms in 12 upheld declines. Two of the three hits score exactly the threshold (renewal weight 50 = threshold 50), in a round-2 group aimed at renewal changes |
 | The renewal rule, added after round 1's one renewal miss | **2 of 2** renewal-change overturns flagged in a fresh round |
 | Controls (the term was in the customer's wording) | **16 of 16 quiet**. This is partly by design: a control has one edition, so the edition rules cannot fire |
 | All 48 | 5 of 13 overturns flagged, 5 false alarms in 35. It misses overturns that turn on fairness, medical evidence or the burden of proof, which it does not judge |
@@ -36,7 +37,7 @@ Sources and verification notes: `13-external-evidence.md`.
 
 ## What it does
 - **Reads the terms from Confluence history** into editions (E1 to E4 in the demo), each with the date it took effect, and spots silent edits made without a new edition.
-- **Builds the customer's case** the moment a handler proposes a decline: ten plain rules (clause absent from the agreed wording, clause changed, silent edit, ambiguous term, similar cases that went the other way, vulnerable customer, missing evidence, a kinder later wording, a clause that came in or changed at the customer's last renewal, and an exclusion relied on with nothing on file to show it applies). When the decline applies a term because of a misrepresentation, a missing clause is argued as a misrepresentation remedy the decision must justify, not as decisive. Each argument has a hand-set weight, and together they give an **overturn risk score** out of 100. It is a score, not a probability: it combines the weights of the arguments not yet rebutted.
+- **Builds the customer's case** the moment a handler proposes a decline: ten plain rules (clause absent from the agreed wording, clause changed, silent edit, ambiguous term, similar cases that went the other way, vulnerable customer, missing evidence, a kinder later wording, a clause that came in or changed at the customer's last renewal, and an exclusion relied on with nothing on file to show it applies). When the decline applies a term because of a misrepresentation, a missing clause is argued as a misrepresentation remedy the decision must justify: a lower weight (30), but still decisive, so a rebuttal needs evidence such as the question asked and the underwriting criteria (engine 1.2). Each argument has a hand-set weight, and together they give an **overturn risk score** out of 100. It is a score, not a probability: it combines the weights of the arguments not yet rebutted.
 - **Shows the proof:** a side-by-side diff of the agreed wording and the quoted wording.
 - **Gates the decline in Jira itself:** a workflow validator refuses "Declined" while any argument is unanswered, and while a decisive argument is conceded. Settling is never blocked, and the app drafts the letter to the customer in plain words.
 - **Is not a "never decline" button:** when every argument is rebutted with a reason, the decline goes out. The gate asks for answers, not an outcome.
@@ -55,7 +56,7 @@ Sources and verification notes: `13-external-evidence.md`.
 - **From generic validator-gated decision apps** (a regulated decision held by a Jira validator until a checklist or set of reasons is filled in): the gate here is not the novelty. The novelty is the **edition-aware wording from Confluence history**: the app turns a page's version history into dated editions, works out which one binds this customer (inception or last renewal, not the loss date or today), and argues from the difference between that wording and the wording the decline quotes. The validator only makes sure those arguments are answered.
 
 ## How we built it
-Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL and KVS; async jobs; a function workflow validator and an issue-updated trigger; issue properties with JQL aliases (`advocateRisk`, `advocateUnanswered`, `advocateState`); a read-only "Overturn risk" custom field (shown as N/100); Confluence page history as the source of truth; Rovo agent, actions and MCP; a Teamwork Graph connector and a curated graph read. The engine is deterministic TypeScript, tested by 1,125 automated tests, including a 20-trap suite that also runs inside Forge as the admin self-test.
+Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL and KVS; async jobs; a function workflow validator and an issue-updated trigger; issue properties with JQL aliases (`advocateRisk`, `advocateUnanswered`, `advocateState`); a read-only "Overturn risk" custom field (shown as N/100); Confluence page history as the source of truth; Rovo agent, actions and MCP; a Teamwork Graph connector and a curated graph read. The engine is deterministic TypeScript, tested by 1,127 automated tests, including a 20-trap suite that also runs inside Forge as the admin self-test.
 
 ## Sealed outside test (real Financial Ombudsman decisions)
 
@@ -65,7 +66,7 @@ The demo data is seeded, so a seeded backtest proves only the mechanism. We also
 - 8 overturned for other reasons.
 
 **How the test was kept honest:**
-- The decisions were chosen by a fixed rule from 142 screened.
+- The decisions were chosen by a fixed rule from 142 screened rows (139 distinct decisions).
 - One set of agents encoded the facts at decline time without the outcome, and a separate agent labelled the outcomes.
 - Every file was checked against its PDF.
 - The cases, the labels, their hashes and an engine fingerprint were **committed before the engine ran**. The predictions were committed before scoring.
@@ -117,7 +118,7 @@ Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, e
 | Criterion | Evidence |
 |---|---|
 | Quality of the idea | Edition-aware arguments from Confluence history (see "How it differs"); the gate asks for answers, not a particular outcome |
-| Implementation | Forge-only, deterministic engine; 1,125 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
+| Implementation | Forge-only, deterministic engine; 1,127 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
 | Design | One panel on the work item, Jira's own status buttons and Jira's own refusal text; plain-English arguments; a ready-to-send customer letter; a 6-step solo judge path with Replay |
 | Potential impact | Two sealed blind tests on 48 real ombudsman decisions: on wording disputes, 3 of 4 overturns flagged (3 false alarms in 12); all 16 controls quiet; the renewal rule built from round 1's miss caught both renewal overturns in a fresh round, with 3 false alarms where the renewal pack had highlighted the change; overall 5 of 13 overturns flagged and 5 false alarms in 35, every one explained. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
 | Use of Atlassian platform | Jira workflow validator, trigger, entity properties with JQL, custom field, Confluence page history, Rovo agent and MCP, Teamwork Graph connector and read (the read drives the independence check) |

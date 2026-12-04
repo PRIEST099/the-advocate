@@ -91,7 +91,7 @@ A control has one edition, and that edition contains the term. So the four rules
 
 ## A note on counts
 
-The protocol says "139 decisions screened for test 1". That is the number of distinct decisions. Test 1's `screening.json` has 142 rows because three decisions were listed by two finders.
+The protocol says "139 decisions screened for test 1". That is the number of distinct decisions. Test 1's `screening.json` has 142 rows because three decisions were listed by two finders. Likewise this test's protocol says 108 decisions were screened: `screening.json` has 108 rows for 107 distinct decisions.
 
 ## Reproducing after later engine changes
 

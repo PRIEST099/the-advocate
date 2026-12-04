@@ -20,12 +20,12 @@ export const ADV_EXTRA = { outro: 0 };
 // one-atlas-varf on Dec 4 after Replay by videos/recorder/record-adv.mjs; times in seconds, from public/rec/adv.json).
 export const ADV_LIVES: Record<string, LiveShot> = {
   propose: { src: 'rec/adv-letter.mp4', parts: [[4.3, 13.2, 1.4], [13.2, 19.6, 1.6]], focus: '30% 45%', label: 'The decline letter, read: the quoted words are in E4, not in E3' },
-  arguments: { src: 'rec/adv.mp4', parts: [[0.5, 6, 1.5], [6, 22.5, 3.5]], label: "Jira's status button: CLM-1 to Decline proposed, reviewed at once (78/100)" },
-  diff: { src: 'rec/adv.mp4', parts: [[22.5, 30.5, 1.2]], label: 'The clause diff, read from Confluence page history' },
+  arguments: { src: 'rec/adv.mp4', parts: [[0.5, 6, 1.5], [6, 22.5, 2.6]], label: "Jira's status button: CLM-1 to Decline proposed, reviewed at once (78/100)" },
+  diff: { src: 'rec/adv.mp4', parts: [[22.5, 24.5, 1.5], [30.4, 32.2, 0.6]], label: 'The clause diff, read from Confluence page history' },
   gate: { src: 'rec/adv.mp4', parts: [[32.9, 44.1, 1.5]], label: 'Jira refuses the decline, word for word' },
-  settle: { src: 'rec/adv.mp4', parts: [[46, 68.9, 5], [70, 85.6, 3]], label: 'Concede, refused again, settled with the letter to the customer' },
+  settle: { src: 'rec/adv.mp4', parts: [[46, 68.9, 3.6], [70, 85.6, 2.4]], label: 'Concede, refused again, settled with the letter to the customer' },
   fair: { src: 'rec/adv.mp4', parts: [[99, 106, 2.5], [164.6, 174.3, 2]], label: 'CLM-2: every argument answered, so Jira lets the decline go out' },
   outcomes: { src: 'rec/adv-outcomes.mp4', parts: [[0.5, 21, 2.6]], focus: '12% 18%', zoom: 1.35, label: 'Fair Outcomes, live: outcomes, clauses, the backtest and the board pack' },
   proof: { src: 'rec/adv-proof.mp4', parts: [[0.5, 6.4, 2.4], [13, 21.5, 3.6]], focus: '50% 25%', tag: 'LIVE ON GITHUB · THE PUBLIC REPO', label: 'Seal, then predictions, then score; every case in RESULTS.md' },
-  rovo: { src: 'rec/adv-rovo-write.mp4', parts: [[14, 27.5, 3.2], [27.5, 34.4, 3], [39.5, 45.4, 1.5]], focus: '80% 45%', label: "Rovo Chat: the handler's rebuttal, confirmed, then recorded on CLM-1" },
+  rovo: { src: 'rec/adv-rovo-write.mp4', parts: [[14, 26.5, 3.2], [26.5, 29, 1], [29, 34.4, 3], [39.5, 45.4, 1.5]], focus: '80% 45%', label: "Rovo Chat: the handler's rebuttal, confirmed, then recorded on CLM-1" },
 };

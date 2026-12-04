@@ -13,9 +13,9 @@
         },
         {
           "file": "voice/adv/hook-2.wav",
-          "seconds": 4.525,
-          "cap": "But when you bought the policy, clause 4.7 did not exist.",
-          "say": "But when you bought the policy, clause four point seven did not exist."
+          "seconds": 4.95,
+          "cap": "But in the policy you agreed to, clause 4.7 did not exist.",
+          "say": "But in the policy you agreed to, clause four point seven did not exist."
         }
       ]
     },
@@ -42,9 +42,9 @@
         },
         {
           "file": "voice/adv/problem-4.wav",
-          "seconds": 9.875,
-          "cap": "Last year (2024/25) the ombudsman upheld 41% of buildings-insurance complaints, and each case can cost up to £680 in fees.",
-          "say": "Last year, the ombudsman upheld forty-one percent of buildings insurance complaints, and each case can cost up to six hundred and eighty pounds in fees."
+          "seconds": 11.5,
+          "cap": "In 2024/25 the ombudsman upheld 41% of buildings-insurance complaints, and each case can cost up to £680 in fees.",
+          "say": "In twenty twenty-four to twenty-five, the ombudsman upheld forty-one percent of buildings insurance complaints, and each case can cost up to six hundred and eighty pounds in fees."
         }
       ]
     },
@@ -236,9 +236,9 @@
       "lines": [
         {
           "file": "voice/adv/proof-1.wav",
-          "seconds": 7.95,
-          "cap": "We also tested it blind on 48 real ombudsman decisions, sealed in public before the engine ran.",
-          "say": "We also tested it blind, on forty-eight real ombudsman decisions, sealed in public before the engine ran."
+          "seconds": 7.925,
+          "cap": "We also tested it blind on 48 real ombudsman decisions, sealed and committed before the engine ran.",
+          "say": "We also tested it blind, on forty-eight real ombudsman decisions, sealed and committed before the engine ran."
         },
         {
           "file": "voice/adv/proof-2.wav",
@@ -270,9 +270,9 @@
       "lines": [
         {
           "file": "voice/adv/tech-1.wav",
-          "seconds": 12.7,
-          "cap": "Under the hood: a Jira workflow gate, Confluence page history, JQL fields, a Teamwork Graph connector, and a Rovo agent with an MCP server, on Atlassian Forge.",
-          "say": "Under the hood: a Jira workflow gate, Confluence page history, J Q L fields, a Teamwork Graph connector, and a Rovo agent with an M C P server, on Atlassian Forge."
+          "seconds": 11.1,
+          "cap": "Under the hood: a Jira workflow gate, Confluence page history, JQL fields, the Teamwork Graph, and Rovo with MCP, all on Atlassian Forge.",
+          "say": "Under the hood: a Jira workflow gate, Confluence page history, J Q L fields, the Teamwork Graph, and Rovo with M C P, all on Atlassian Forge."
         },
         {
           "file": "voice/adv/tech-2.wav",
