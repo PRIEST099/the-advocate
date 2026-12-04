@@ -108,6 +108,7 @@ export function factsFromPayload(p: unknown): FactsInput | null {
   };
   const optional: [keyof CaseFacts, string | undefined][] = [
     ['agreedOn', date(o.agreedOn)],
+    ['coverSince', date(o.coverSince)],
     ['periodEnd', date(o.periodEnd)],
     ['eventOn', date(o.eventOn)],
     ['scheduleEditionId', str(o.scheduleEditionId, 32)],

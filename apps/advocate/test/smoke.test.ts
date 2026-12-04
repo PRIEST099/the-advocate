@@ -27,10 +27,10 @@ describe('core public API', () => {
     expect(typeof (core as Record<string, unknown>)[name]).toBe('function');
   });
 
-  it('applies the eight rules in a fixed order', () => {
+  it('applies the nine rules in a fixed order (RENEWAL_CHANGE last, engine 1.1)', () => {
     expect(core.ALL_RULES).toEqual([
       core.clauseAbsent, core.clauseChanged, core.silentEdit, core.ambiguousTerm,
-      core.precedent, core.vulnerability, core.evidenceGap, core.favourableLater,
+      core.precedent, core.vulnerability, core.evidenceGap, core.favourableLater, core.renewalChange,
     ]);
   });
 });

@@ -10,6 +10,7 @@ import type { CaseFacts, TermsIndex } from '../types';
 const FINGERPRINT_FIELDS: Record<Exclude<keyof CaseFacts, 'issueKey'>, true> = {
   termsKey: true,
   agreedOn: true,
+  coverSince: true,
   periodEnd: true,
   scheduleEditionId: true,
   eventOn: true,

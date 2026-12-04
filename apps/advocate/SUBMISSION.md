@@ -20,14 +20,16 @@ Sources and verification notes: `13-external-evidence.md`.
 
 ## What it does
 - **Reads the terms from Confluence history** into editions (E1 to E4 in the demo), each with the date it took effect, and spots silent edits made without a new edition.
-- **Builds the customer's case** the moment a handler proposes a decline: eight plain rules (clause absent from the agreed wording, clause changed, silent edit, ambiguous term, similar cases that went the other way, vulnerable customer, missing evidence, a kinder later wording). Each argument has a hand-set weight, and together they give an **overturn risk score** out of 100. It is a score, not a probability: it combines the weights of the arguments not yet rebutted.
+- **Builds the customer's case** the moment a handler proposes a decline: nine plain rules (clause absent from the agreed wording, clause changed, silent edit, ambiguous term, similar cases that went the other way, vulnerable customer, missing evidence, a kinder later wording, and a clause that came in or changed at the customer's last renewal). Each argument has a hand-set weight, and together they give an **overturn risk score** out of 100. It is a score, not a probability: it combines the weights of the arguments not yet rebutted.
 - **Shows the proof:** a side-by-side diff of the agreed wording and the quoted wording.
 - **Gates the decline in Jira itself:** a workflow validator refuses "Declined" while any argument is unanswered, and while a decisive argument is conceded. Settling is never blocked, and the app drafts the letter to the customer in plain words.
 - **Is not a "never decline" button:** when every argument is rebutted with a reason, the decline goes out. The gate asks for answers, not an outcome.
 - **Checks that the rebuttals are independent:** a rebuttal by the person who proposed the decline, or by someone in one of their Atlassian teams (read from the Teamwork Graph), is flagged on the case and recorded in the audit trail. A project can make this block "Declined". A graph error never blocks; the panel says the check did not run.
 - **Fair Outcomes:** outcomes by state and by clause, a backtest that re-runs past decisions against the wording in force at the time (on the seeded demo labels it flags 8 of the 9 declines later overturned), and a one-click board pack published to Confluence.
 - **Teamwork Graph:** the app ships a `graph:connector`. **Once an organization admin connects it**, each case review is written as a Document linked to its work item: edition ids, the cited clause, status, overturn risk score and argument-type counts, never facts, amounts, names or anything about vulnerability, visible only to the people working the case (re-checked with Jira on every update; deleted with the work item). Until then nothing is written. Verified live: after Connect, Rovo Search finds "Case review: CLM-1". The graph read of the case's people and their teams works without the connection and drives the independence check.
-- **Rovo agent and MCP server:** "Can we decline this claim yet?", "What changed in the clause the decline cites?"
+- **Reads the decline letter:** paste the draft letter and The Advocate finds the clause it cites and, word for word, which edition its quoted wording comes from. If the letter quotes words that are not in the edition the customer agreed to, it says so before the letter goes out, and fills the facts for the handler to confirm. No AI: clause numbers and quoted words are matched against the indexed editions.
+- **Rovo agent and MCP server:** five agent actions. Four read (explain the case, which wording applies, the clause diff, check a decline letter) and are also the MCP server's tools. One writes: rebut or concede an argument from chat, which Rovo asks the user to confirm, recorded as that user under the panel's rules. Jira still decides. Ask "Can we decline this claim yet?" or paste a letter and ask "Check this decline letter".
+- **Tested blind on real ombudsman decisions:** see "Sealed outside test" below.
 - **Replay the demo:** an admin button puts the three open demo claims back to their seeded state, so every judge starts from CLM-1 open.
 
 ## How it differs
@@ -37,7 +39,32 @@ Sources and verification notes: `13-external-evidence.md`.
 - **From generic validator-gated decision apps** (a regulated decision held by a Jira validator until a checklist or set of reasons is filled in): the gate here is not the novelty. The novelty is the **edition-aware wording from Confluence history**: the app turns a page's version history into dated editions, works out which one binds this customer (inception or last renewal, not the loss date or today), and argues from the difference between that wording and the wording the decline quotes. The validator only makes sure those arguments are answered.
 
 ## How we built it
-Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL and KVS; async jobs; a function workflow validator and an issue-updated trigger; issue properties with JQL aliases (`advocateRisk`, `advocateUnanswered`, `advocateState`); a read-only "Overturn risk" custom field (shown as N/100); Confluence page history as the source of truth; Rovo agent, actions and MCP; a Teamwork Graph connector and a curated graph read. The engine is deterministic TypeScript, tested by 1,098 automated tests, including a 20-trap suite that also runs inside Forge as the admin self-test.
+Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL and KVS; async jobs; a function workflow validator and an issue-updated trigger; issue properties with JQL aliases (`advocateRisk`, `advocateUnanswered`, `advocateState`); a read-only "Overturn risk" custom field (shown as N/100); Confluence page history as the source of truth; Rovo agent, actions and MCP; a Teamwork Graph connector and a curated graph read. The engine is deterministic TypeScript, tested by 1,115 automated tests, including a 20-trap suite that also runs inside Forge as the admin self-test.
+
+## Sealed outside test (real Financial Ombudsman decisions)
+
+The demo data is seeded, so a seeded backtest proves only the mechanism. We also ran the **unchanged engine blind on 24 published Financial Ombudsman decisions**:
+- 8 disputes about which wording applied;
+- 8 controls, where the ombudsman upheld the decline;
+- 8 overturned for other reasons.
+
+**How the test was kept honest:**
+- The decisions were chosen by a fixed rule from 142 screened.
+- One set of agents encoded the facts at decline time without the outcome, and a separate agent labelled the outcomes.
+- Every file was checked against its PDF.
+- The cases, the labels, their hashes and an engine fingerprint were **committed before the engine ran**. The predictions were committed before scoring.
+
+Protocol: [`evaluation/fos/PROTOCOL.md`](evaluation/fos/PROTOCOL.md). Results, every case listed: [`evaluation/fos/RESULTS.md`](evaluation/fos/RESULTS.md).
+
+**Results:**
+- **0 false alarms in 19 declines the ombudsman upheld**, and 1 flag, which was correct: the insurer had applied an endorsement retrospectively.
+- **It caught 1 of 5 overturns.**
+- **The misses are explained:**
+  - 2 turned on the vet's evidence or on fair handling, which the engine does not judge.
+  - 1 near miss scored 36.
+  - **1 was a real gap**: cover reduced at renewal without the change being made clear.
+
+**What we did with the gap:** we fixed it in engine 1.1 (the RENEWAL_CHANGE rule) and did **not** re-score the 24. Engine 1.1 is being tested on a second, fresh set of decisions under the same protocol.
 
 ## Claims → code → test
 
@@ -52,6 +79,10 @@ Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL
 | Replay resets only the three open claims; decided claims and seeded precedents untouched; the trigger runs no review meanwhile | `src/seed/replay.ts`, `src/jira/workflow.ts` (`ensureReturnTransition`), `src/triggers/gate.ts` | `test/seed/replay.test.ts` |
 | Backtest re-runs each decided case against the wording in force that day, without seeing later precedents | `src/core/report/backtest.ts`, `src/usecases/fairOutcomes.ts` | `test/core/report/backtest.test.ts`, `test/golden/backtest.test.ts` |
 | Graph Documents carry no facts, amounts, names or vulnerability, and only the people on the case see them | `src/graph/reviewDoc.ts`, `src/graph/connector.ts` | `test/graph/graph.test.ts` |
+| Reading a decline letter: cited clause and which edition the quoted words come from | `src/core/letter/readLetter.ts`, `src/resolvers/panel.ts` (`readLetter`), `src/rovo/actions.ts` (`checkLetterAction`) | `test/core/letter/readLetter.test.ts`, `test/resolvers/panel.test.ts`, `test/rovo/actions.test.ts` |
+| The agent's write action answers an argument as the signed-in user, under the panel's rules, and the gate still decides | `src/rovo/actions.ts` (`answerArgumentAction`), `manifest/base.yml` (`answer-argument`, UPDATE) | `test/rovo/actions.test.ts` |
+| A clause that came in or changed at the last renewal is raised (engine 1.1) | `src/core/rules/renewalChange.ts` | `test/core/rules/renewalChange.test.ts` |
+| Blind test on real ombudsman decisions, sealed before the engine ran | `evaluation/fos/predict.ts`, `evaluation/fos/score.ts`, `evaluation/fos/engine-fingerprint.ts` | `evaluation/fos/PROTOCOL.md`, `SEAL.json`, `RESULTS.md` (git history shows seal, then predictions, then score) |
 | The risk is called a score, never a chance or a percentage | `src/frontend/*.jsx`, `src/core/report/boardPack.ts`, `src/rovo/actions.ts`, `prompts/agent-prompt.txt` | `test/core/report/boardPack.test.ts`, `test/rovo/actions.test.ts`, `test/graph/graph.test.ts` |
 
 ## Criterion → evidence
@@ -59,9 +90,9 @@ Atlassian Forge only: UI Kit issue panel, admin page and project page; Forge SQL
 | Criterion | Evidence |
 |---|---|
 | Quality of the idea | Edition-aware arguments from Confluence history (see "How it differs"); the gate asks for answers, not a particular outcome |
-| Implementation | Forge-only, deterministic engine; 1,098 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
+| Implementation | Forge-only, deterministic engine; 1,115 tests including property-based tests and a 20-trap suite that also runs in-app; live run log in `M2-LIVE.md` |
 | Design | One panel on the work item, Jira's own status buttons and Jira's own refusal text; plain-English arguments; a ready-to-send customer letter; a 6-step solo judge path with Replay |
-| Potential impact | Fewer declines that quote the wrong wording; Fair Outcomes and the board pack show where declines lean on changed clauses |
+| Potential impact | A sealed blind test on 24 real ombudsman decisions: no false alarms on 19 upheld declines, the retrospective-endorsement overturn caught, and every miss explained. The letter reader catches a wrong-edition quote before the letter goes out. Fair Outcomes and the board pack show where declines lean on changed clauses |
 | Use of Atlassian platform | Jira workflow validator, trigger, entity properties with JQL, custom field, Confluence page history, Rovo agent and MCP, Teamwork Graph connector and read (the read drives the independence check) |
 
 ## Challenges
@@ -77,8 +108,8 @@ Live on a real Jira Cloud and Confluence site: CLM-1 reviewed at an overturn ris
 Fairness is easier to enforce than to promise: putting the gate in the workflow means nobody has to remember to be fair.
 
 ## Honest limits
-- **Seeded demo data first:** the 30 claims, 6 precedents and the backtest's outcome labels are seeded by the app, so "8 of 9 flagged" shows the mechanism, not accuracy.
-- **Facts are entered by hand:** the agreed date, cited edition and clause are typed or seeded; nothing extracts them from a decline letter or policy system.
+- **The demo data is seeded:** the 30 claims, 6 precedents and the in-app backtest's labels are seeded, so "8 of 9 flagged" shows the mechanism. The outside evidence is the sealed test on real ombudsman decisions: small (24, of which 5 overturned), honest about its misses, and see its own limits.
+- **Facts are mostly entered by hand:** the agreed date and amounts are typed or seeded. The cited edition and clause can now come from the pasted decline letter, which the handler confirms. Nothing reads a policy system yet.
 - **The overturn risk score is not a probability**, and its weights are set by hand.
 - **Not legal advice:** decision support; the handler decides.
 - **Install needs an organization admin** (Teamwork Graph scopes), and some scopes exist for demo seeding (see JUDGES.md, "Why each permission").
@@ -86,7 +117,7 @@ Fairness is easier to enforce than to promise: putting the gate in the workflow 
 - **Remove demo is not built**; Replay resets the three open claims.
 
 ## What's next
-A complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, extracting the cited clause and edition from the decline letter, and dropping the scopes no code path uses.
+A complaints pack for financial-services complaint handling, real (not seeded) outcome labels feeding the backtest, packs for travel, motor and pet cover (where the sealed test missed), a larger sealed test, and dropping the scopes no code path uses.
 
 ## Built with
 Atlassian Forge, Jira, Jira Service Management, Confluence, Forge SQL, Rovo, Teamwork Graph, TypeScript, React (UI Kit), Vitest, fast-check. No external services: eligible for Runs on Atlassian. Decision support, not legal advice.

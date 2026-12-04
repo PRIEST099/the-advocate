@@ -26,6 +26,7 @@ export {
   vulnerability,
   evidenceGap,
   favourableLater,
+  renewalChange,
 } from './rules/index';
 
 export { riskScore, currentRisk } from './review/risk';

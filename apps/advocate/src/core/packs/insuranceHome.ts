@@ -37,5 +37,7 @@ export const INSURANCE_HOME_PACK: Pack = {
     EVIDENCE_GAP: 'The decision asserts "{fact}" but no {kind} is on file.',
     FAVOURABLE_LATER:
       'The current edition no longer contains the wording of clause {clauseRef} that the decision relies on, and these terms apply improvements to all customers.',
+    RENEWAL_CHANGE:
+      'Clause {clauseRef} {change} at the customer\'s renewal on {agreedOn}, when edition {previousEditionId} was replaced by {applicableEditionId}. A change that reduces cover must be clearly brought to the customer\'s attention at renewal; the decision needs to show that it was.',
   },
 };

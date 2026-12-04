@@ -161,11 +161,11 @@ describe('makeDraft', () => {
 });
 
 describe('rules barrel', () => {
-  it('applies the eight rules in the scaffolded order and re-exports the key helper', async () => {
+  it('applies the nine rules in the scaffolded order and re-exports the key helper', async () => {
     const r = await import('../../../src/core/rules/index');
     expect(r.ALL_RULES).toEqual([
       r.clauseAbsent, r.clauseChanged, r.silentEdit, r.ambiguousTerm,
-      r.precedent, r.vulnerability, r.evidenceGap, r.favourableLater,
+      r.precedent, r.vulnerability, r.evidenceGap, r.favourableLater, r.renewalChange,
     ]);
     expect(r.argKey).toBe(argKey);
   });

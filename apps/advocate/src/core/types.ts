@@ -104,6 +104,8 @@ export interface CaseFacts {
   issueKey: string;
   termsKey: string;
   agreedOn?: ISODate;
+  /** When the customer first took out cover (engine 1.1). Before agreedOn means agreedOn was a renewal. */
+  coverSince?: ISODate;
   periodEnd?: ISODate;
   scheduleEditionId?: string;
   eventOn?: ISODate;
@@ -166,7 +168,8 @@ export type ArgType =
   | 'PRECEDENT'
   | 'VULNERABILITY'
   | 'EVIDENCE_GAP'
-  | 'FAVOURABLE_LATER';
+  | 'FAVOURABLE_LATER'
+  | 'RENEWAL_CHANGE';
 
 export const ARG_TYPES: readonly ArgType[] = [
   'CLAUSE_ABSENT',
@@ -178,6 +181,7 @@ export const ARG_TYPES: readonly ArgType[] = [
   'VULNERABILITY',
   'EVIDENCE_GAP',
   'FAVOURABLE_LATER',
+  'RENEWAL_CHANGE',
 ] as const;
 
 export interface Citation {

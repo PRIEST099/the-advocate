@@ -29,6 +29,7 @@ const TYPE_LABEL: Record<string, string> = {
   VULNERABILITY: 'Customer may be vulnerable',
   EVIDENCE_GAP: 'Evidence the decline needs is missing',
   FAVOURABLE_LATER: 'A kinder later wording applies to everyone',
+  RENEWAL_CHANGE: 'Cover changed at renewal: was the change made clear?',
 };
 
 async function resolveIssue(payload: ActionPayload, read: UserRead): Promise<IssueRef | string> {

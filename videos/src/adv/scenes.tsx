@@ -1088,20 +1088,22 @@ const Node: React.FC<{ at: number; icon: Parameters<typeof Badge>[0]['icon']; co
 };
 export const Rovo: React.FC<SceneProps> = ({ cue }) => {
   const frame = useCurrentFrame();
-  const cAsk = cue(0, 'just ask');
-  const cAgent = cue(0, 'Rovo agent');
-  const cAnswers = cue(0, 'which answers');
-  const cAdmin = cue(1, 'An admin');
-  const cConn = cue(1, 'connects it once');
-  const cReview = cue(1, 'each review');
-  const cGraph = cue(1, 'into the Teamwork Graph');
-  const cVis = cue(1, 'visible only');
-  const cPeople = cue(1, 'the people on the case');
-  const cPanel = cue(1, 'the panel checks');
-  const cAnsw = cue(1, 'the person who answered');
-  const cInd = cue(1, 'independent');
-  const cProp = cue(1, 'the proposer');
-  const up = useSpring(cAdmin - 8, { damping: 18, stiffness: 90 });
+  const cAsk = cue(1, 'just ask');
+  const cAgent = cue(1, 'Rovo agent');
+  const cAnswers = cue(1, 'It answers');
+  const cAdmin = cue(0, 'An admin');
+  const cConn = cue(0, 'connects it once');
+  const cReview = cue(0, 'each review');
+  const cGraph = cue(0, 'into the Teamwork Graph');
+  const cVis = cue(0, 'visible only');
+  const cPeople = cue(0, 'the people on the case');
+  const cPanel = cue(0, 'the panel checks');
+  const cAnsw = cue(0, 'the person who answered');
+  const cInd = cue(0, 'independent');
+  const cProp = cue(0, 'the proposer');
+  // The graph part leaves as the agent part arrives; the chat card then holds the centre until the real clip.
+  const graphOut = 1 - useT(cAsk - 16, 12);
+  const chatIn = useSpring(cAsk - 12, { damping: 18, stiffness: 90 });
   const pAgent = usePulse(cAgent, 0.12);
   const fly = useT(cReview, Math.max(14, cGraph - cReview + 10));
   const flyOn = useOn(cReview - 2, cGraph + 12, 8);
@@ -1110,8 +1112,8 @@ export const Rovo: React.FC<SceneProps> = ({ cue }) => {
   const chk = useOn(cInd, NEVER, 12);
   const dot = 0.5 - 0.5 * Math.cos((frame - cInd) / 14);
   return (
-    <CamStage keys={[{ at: -1, s: 1.06, y: 60, dur: 1 }, { at: cAdmin - 8, s: 1, y: 0, dur: 30 }, { at: cPanel - 6, s: 1.02, dur: 34 }]}>
-      <At y={170 - up * 120} style={{ transform: `translateX(-50%) scale(${1 - up * 0.4})`, transformOrigin: 'center top' }}>
+    <CamStage keys={[{ at: -1, s: 1.04, y: 30, dur: 1 }, { at: 2, s: 1, y: 0, dur: 40 }, { at: cPanel - 6, s: 1.02, dur: 34 }, { at: cAsk - 12, s: 1.04, dur: 40 }]}>
+      <At y={260 - chatIn * 60} style={{ transform: `translateX(-50%) scale(${0.9 + chatIn * 0.1})`, transformOrigin: 'center top', opacity: chatIn }}>
         <Card style={{ width: 1300, padding: 36 }} glow={`${P}22`}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 26 }}>
             <Badge icon="chat" color={P} size={60} />
@@ -1130,6 +1132,7 @@ export const Rovo: React.FC<SceneProps> = ({ cue }) => {
           </div>
         </Card>
       </At>
+      <div style={{ position: 'absolute', inset: 0, opacity: graphOut }}>
       <div style={{ position: 'absolute', left: 210, top: 330 }}>
         <Node at={cAdmin - 4} icon="user" color={C.teal} label="An admin" sub={<div style={{ fontSize: 26, color: C.sub, opacity: useT(cConn, 10) }}>connects it once</div>} />
       </div>
@@ -1176,6 +1179,7 @@ export const Rovo: React.FC<SceneProps> = ({ cue }) => {
           </Pill>
         </Pop>
       </At>
+      </div>
     </CamStage>
   );
 };
@@ -1219,15 +1223,15 @@ const TECH: { icon: Parameters<typeof Icon>[0]['name']; label: string; color: st
   { icon: 'chat', label: 'Rovo agent + MCP', color: P, cue: [0, 'a Rovo agent'] },
   { icon: 'bolt', label: 'Atlassian Forge', color: C.blue, cue: [0, 'Atlassian Forge'] },
   { icon: 'db', label: 'Forge SQL', color: C.teal, cue: [0, 'Atlassian Forge'] },
-  { icon: 'test', label: '1,098 automated tests', color: C.green, cue: [1, 'one thousand'] },
+  { icon: 'test', label: '1,100+ automated tests', color: C.green, cue: [1, 'eleven hundred'] },
 ];
 export const Tech: React.FC<SceneProps> = ({ cue }) => {
   const cHood = cue(0, 'Under the hood');
   const cMcp = cue(0, 'M C P server');
   const cForge = cue(0, 'Atlassian Forge');
   const cAI = cue(1, 'No A I');
-  const cRules = cue(1, 'Eight plain rules');
-  const cTests = cue(1, 'one thousand');
+  const cRules = cue(1, 'Nine plain rules');
+  const cTests = cue(1, 'eleven hundred');
   const cSource = cue(1, 'every argument shows');
   return (
     <CamStage keys={[{ at: -1, s: 1.04, y: 40, dur: 1 }, { at: 2, s: 1, y: 0, dur: 60 }, { at: cHood + 40, s: 1.03, dur: Math.max(60, cForge - cHood) }, { at: cAI - 6, y: -60, s: 1.03, dur: 34 }, { at: cSource, x: -30, dur: 40 }]}>
@@ -1238,15 +1242,15 @@ export const Tech: React.FC<SceneProps> = ({ cue }) => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 400px)', gap: 30 }}>
           {TECH.map((t, i) => {
             const at = cue(t.cue[0], t.cue[1]) - 4 + (t.label === 'Forge SQL' ? 8 : 0);
-            const p = usePulses(t.label === 'Rovo agent + MCP' ? [cMcp] : t.label.startsWith('1,098') ? [cTests + 30] : [], 0.08);
+            const p = usePulses(t.label === 'Rovo agent + MCP' ? [cMcp] : t.label.startsWith('1,100') ? [cTests + 30] : [], 0.08);
             return (
               <Pop key={t.label} at={at}>
                 <Card style={{ display: 'flex', alignItems: 'center', gap: 22, padding: 26, transform: `scale(${p})` }}>
                   <Badge icon={t.icon} color={t.color} size={74} />
                   <div style={{ fontSize: 30, fontWeight: 700 }}>
-                    {t.label.startsWith('1,098') ? (
+                    {t.label.startsWith('1,100') ? (
                       <>
-                        <Counter from={0} to={1098} at={cTests} dur={30} fmt={(n) => Math.round(n).toLocaleString('en-GB')} /> automated tests
+                        <Counter from={0} to={1100} at={cTests} dur={30} fmt={(n) => Math.round(n).toLocaleString('en-GB')} />+ automated tests
                       </>
                     ) : (
                       t.label
@@ -1263,7 +1267,7 @@ export const Tech: React.FC<SceneProps> = ({ cue }) => {
           <Pill color={C.green} style={{ fontSize: 28 }}>No AI decides a claim</Pill>
         </Pop>
         <Pop at={cRules - 4}>
-          <Pill color={P} style={{ fontSize: 28 }}>8 plain argument rules</Pill>
+          <Pill color={P} style={{ fontSize: 28 }}>9 plain argument rules</Pill>
         </Pop>
         <Pop at={cSource - 4}>
           <Pill color={C.blue} style={{ fontSize: 28 }}>Every argument shows its source</Pill>

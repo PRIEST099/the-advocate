@@ -40,6 +40,7 @@ const TYPE_LABEL = {
   VULNERABILITY: 'Customer may be vulnerable',
   EVIDENCE_GAP: 'Evidence the decline needs is missing',
   FAVOURABLE_LATER: 'A kinder later wording applies to everyone',
+  RENEWAL_CHANGE: 'Cover changed at renewal',
 };
 const STATUS_LOZENGE = { OPEN: 'moved', REBUTTED: 'success', CONCEDED: 'removed' };
 /** What the overturn risk score is (DECISIONS.md M6-2): never shown as a chance or a percentage. */
@@ -102,6 +103,7 @@ function emptyForm(view) {
   return {
     termsKey: f.termsKey || (view.project && view.project.termsKey) || (terms[0] && terms[0].termsKey) || '',
     agreedOn: f.agreedOn || '',
+    coverSince: f.coverSince || '',
     periodEnd: f.periodEnd || '',
     eventOn: f.eventOn || '',
     scheduleEditionId: f.scheduleEditionId || '',
@@ -138,6 +140,7 @@ function FactsForm({ view, busy, onSave, onCancel }) {
       {
         termsKey: form.termsKey,
         agreedOn: form.agreedOn,
+        coverSince: form.coverSince,
         periodEnd: form.periodEnd,
         eventOn: form.eventOn,
         scheduleEditionId: form.scheduleEditionId,
@@ -170,6 +173,10 @@ function FactsForm({ view, busy, onSave, onCancel }) {
         <Box>
           <Label labelFor="agreedOn">Agreed on (inception or last renewal)</Label>
           <DatePicker id="agreedOn" value={form.agreedOn} onChange={set('agreedOn')} dateFormat="YYYY-MM-DD" placeholder="YYYY-MM-DD" />
+        </Box>
+        <Box>
+          <Label labelFor="coverSince">Customer since (optional)</Label>
+          <DatePicker id="coverSince" value={form.coverSince} onChange={set('coverSince')} dateFormat="YYYY-MM-DD" placeholder="YYYY-MM-DD" />
         </Box>
         <Box>
           <Label labelFor="periodEnd">Period ends</Label>

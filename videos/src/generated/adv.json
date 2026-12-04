@@ -236,15 +236,15 @@
       "lines": [
         {
           "file": "voice/adv/rovo-1.wav",
-          "seconds": 9.6,
-          "cap": "Handlers can also just ask the app's Rovo agent, which answers from the case, checks a decline letter, and records an answer once they confirm.",
-          "say": "Handlers can also just ask the app's Rovo agent, which answers from the case, checks a decline letter, and records an answer once they confirm."
-        },
-        {
-          "file": "voice/adv/rovo-2.wav",
           "seconds": 13.3,
           "cap": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer.",
           "say": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer."
+        },
+        {
+          "file": "voice/adv/rovo-2.wav",
+          "seconds": 9.225,
+          "cap": "Or handlers just ask the app's Rovo agent. It answers from the case, checks a decline letter, and records an answer once they confirm.",
+          "say": "Or handlers just ask the app's Rovo agent. It answers from the case, checks a decline letter, and records an answer once they confirm."
         }
       ]
     },
@@ -259,9 +259,9 @@
         },
         {
           "file": "voice/adv/tech-2.wav",
-          "seconds": 9.15,
-          "cap": "No AI decides a claim. Eight plain rules, 1,098 automated tests, and every argument shows its source.",
-          "say": "No A I decides a claim. Eight plain rules, one thousand and ninety-eight automated tests, and every argument shows its source."
+          "seconds": 8.475,
+          "cap": "No AI decides a claim. Nine plain rules, over 1,100 automated tests, and every argument shows its source.",
+          "say": "No A I decides a claim. Nine plain rules, over eleven hundred automated tests, and every argument shows its source."
         }
       ]
     },

@@ -24,14 +24,14 @@ import { riskScore } from './risk';
 /** Required facts, in the order `missing` lists them. */
 export const REQUIRED_FACTS = ['termsKey', 'agreedOn', 'citedEditionId', 'citedClauseRef', 'declineReason'] as const;
 
-const DATE_FACTS = ['agreedOn', 'periodEnd', 'eventOn'] as const;
+const DATE_FACTS = ['agreedOn', 'coverSince', 'periodEnd', 'eventOn'] as const;
 
 /** A string fact that is undefined or blank after trimming counts as absent. */
 function present(v: string | undefined): v is string {
   return typeof v === 'string' && v.trim() !== '';
 }
 
-const OPTIONAL_STRING_FACTS = ['agreedOn', 'periodEnd', 'scheduleEditionId', 'eventOn', 'citedEditionId', 'citedClauseRef', 'category'] as const;
+const OPTIONAL_STRING_FACTS = ['agreedOn', 'coverSince', 'periodEnd', 'scheduleEditionId', 'eventOn', 'citedEditionId', 'citedClauseRef', 'category'] as const;
 
 /**
  * The facts as the engine reads them (DECISIONS.md F-013): every string trimmed, a blank optional string dropped,

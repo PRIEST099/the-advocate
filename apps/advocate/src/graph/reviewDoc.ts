@@ -58,6 +58,7 @@ const TYPE_WORD: Partial<Record<ArgType, string>> = {
   PRECEDENT: 'similar cases went the other way',
   EVIDENCE_GAP: 'evidence the decline needs is missing',
   FAVOURABLE_LATER: 'a kinder later wording applies to everyone',
+  RENEWAL_CHANGE: 'cover changed at renewal',
 };
 
 const STATUS_WORD: Record<'CLOSED_DECLINED' | 'CLOSED_SETTLED' | 'SUPERSEDED', string> = {

@@ -33,5 +33,7 @@ export const COMPLAINTS_PACK: Pack = {
     EVIDENCE_GAP: 'The response asserts "{fact}" but no {kind} is on file.',
     FAVOURABLE_LATER:
       'The current terms no longer contain the wording of term {clauseRef} that the response relies on, and improvements apply to all customers.',
+    RENEWAL_CHANGE:
+      'Clause {clauseRef} {change} at the customer\'s renewal on {agreedOn}, when edition {previousEditionId} was replaced by {applicableEditionId}. A change that reduces cover must be clearly brought to the customer\'s attention at renewal; the decision needs to show that it was.',
   },
 };
