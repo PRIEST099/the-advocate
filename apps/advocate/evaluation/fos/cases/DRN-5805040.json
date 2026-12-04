@@ -1,0 +1,88 @@
+{
+  "drn": "DRN-5805040",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5805040.pdf",
+  "product": "home buildings (unoccupied property)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-09-01",
+      "label": "policy arranged September 2022 with unoccupancy endorsement 001",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Unoccupancy endorsement (001)",
+          "text": "The insurer will not provide cover for an escape of water or oil during the period of November to April unless the central heating is installed and maintained at a minimum 15 degrees Celsius, or all water supplies are turned off at the mains and the water drained from the system."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2023-09-01",
+      "label": "September 2023 renewal wording with unoccupancy endorsement 003",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Unoccupancy endorsement (003)",
+          "text": "The insurer will only provide cover for damage caused by certain insured events; damage caused by an escape of water is not included."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5805040",
+    "termsKey": "fos-DRN-5805040",
+    "agreedOn": "2023-09-01",
+    "eventOn": "2024-01-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "1.1",
+    "declineReason": "The insurer declined the claim as it said the policy didn't include cover for an escape of water (endorsement 003). In its final response Saga added that, under the previous endorsement 001, energy bills showed no gas consumption between October and December 2023, so the central heating had not been maintained as that endorsement required.",
+    "category": "escape-of-water",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "other",
+      "loss-adjuster-report"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "This said the insurer would not provide cover for an escape of water or oil during the period of November to April unless the central heating was installed and maintained at a minimum 15 degrees Celsius, or all water supplies were turned off at the mains and the water drained from the system.",
+      "where": "What happened (reported speech, tense adjusted)"
+    },
+    {
+      "field": "editions[1].clauses[0].text",
+      "source": "The new endorsement on the policy explained the insurer would only provide cover for damage caused by certain insured events, and damage caused by an escape of water wasn't included.",
+      "where": "What happened (reported speech, paraphrased)"
+    },
+    {
+      "field": "editions[1].effectiveFrom",
+      "source": "In August 2023 Saga sent Mr B a renewal notice. The endorsement on the policy had now changed to endorsement 003.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.agreedOn",
+      "source": "In September 2023 Mr B contacted Saga as he hadn't received the renewal notice and wanted to know whether the property was still insured. Following discussion Mr B agreed to renew the policy.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.eventOn",
+      "source": "In January 2024 damage was caused to the property following an escape of water",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "The insurer declined Mr B's claim as it said the policy didn't include cover for an escape of water.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "The energy bills Mr B had provided showed there was no gas consumption or energy usage between October 2023 and December 2023",
+      "where": "What happened (Saga final response)"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "The endorsement change happened AT the renewal the customer agreed to (Sept 2023), so agreedOn = E2 and the cited edition is the agreed one; however the customer said he had not received the renewal notice and Saga's final response acknowledged the change had not been confirmed to him when he renewed by phone. Both endorsements encoded under the same ref 1.1 (one replaced the other). Endorsement texts are reported speech, not verbatim. Dates month-only (1st used): policy Sept 2022, renewal Sept 2023, loss Jan 2024. The policyholder had died and the executor was dealing with the estate; the decision does not describe a vulnerability, so vulnerable=false. Loss adjuster report is mentioned only by the executor; energy bills = 'other'. The property was unoccupied (known to the insurer, set up as an unoccupied policy) but the decline did not assert unoccupancy as a fact against the customer, so assertedFacts is empty. Claim value not stated."
+}

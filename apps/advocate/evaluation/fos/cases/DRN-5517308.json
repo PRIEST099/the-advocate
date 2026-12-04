@@ -1,0 +1,48 @@
+{
+  "drn": "DRN-5517308",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5517308.pdf",
+  "product": "home buildings",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2024-01-01",
+      "label": "home policy wording in force in May 2024 (inception/renewal date not stated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "This policy doesn't cover - lack of maintenance",
+          "text": "Loss or damage as a result of the lack of maintenance or routine decoration"
+        },
+        {
+          "ref": "1.2",
+          "title": "This policy doesn't cover - gradual damage",
+          "text": "Any damage caused gradually"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5517308",
+    "termsKey": "fos-DRN-5517308",
+    "agreedOn": "2024-01-01",
+    "eventOn": "2024-05-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "The damage occurred gradually over time from two leaks (one from a boiler, one not yet located), not a one-off event, and the policyholder failed to mitigate the damage through maintenance given the condition of the home; the gradual damage and lack of maintenance exclusions apply.",
+    "category": "escape-of-water",
+    "assertedFacts": ["leak-gradual", "poor-maintenance"],
+    "evidenceKinds": ["loss-adjuster-report", "photo"],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].clauses", "source": "UKI has pointed to a section of its policy titled \"This policy doesn't cover\" and highlights two of the exclusions listed below this: • \"Loss or damage as a result of the lack of maintenance or routine decoration\" • \"Any damage caused gradually\"", "where": "reasons section (verbatim)" },
+    { "field": "facts.declineReason", "source": "They determined the damage had occurred gradually over time – not due a one-off event – which wasn't covered by the policy. And they said Mr S had failed to mitigate the damage through maintenance due to the condition of the home", "where": "What happened" },
+    { "field": "facts.citedClauseRef", "source": "UKI said policy exclusions related to gradual damage and damage as a result of a lack of maintenance applied in these circumstances, so it would not pay the claim.", "where": "What happened; both exclusions relied on, gradual damage (1.2) taken as the primary cited clause" },
+    { "field": "facts.eventOn", "source": "In late May 2024 Mr S contacted UKI to make a claim for an escape of water in his home.", "where": "What happened; month only, encoded 2024-05-01" },
+    { "field": "facts.evidenceKinds", "source": "This is a detailed document that includes commentary, moisture readings, and photos across the home taken shortly after Mr S made the claim to UKI.", "where": "reasons section (loss adjuster report, June 2024)" }
+  ],
+  "encodingConfidence": "high",
+  "ambiguities": "Inception/renewal date not stated (placeholder 2024-01-01); only one wording is involved so this does not affect which edition applies. Two exclusions were relied on; 1.2 (gradual) chosen as cited, 1.1 (maintenance) also relied on. The customer described personal and family difficulties to the ombudsman service, but the record does not show the insurer knew of a vulnerability at decline time, so vulnerable is false. The customer's request for about £40,000 was compensation sought, not a claim value, so amountMinor is 0."
+}

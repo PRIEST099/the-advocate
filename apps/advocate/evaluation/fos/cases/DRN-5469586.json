@@ -1,0 +1,78 @@
+{
+  "drn": "DRN-5469586",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5469586.pdf",
+  "product": "home contents",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-01-01",
+      "label": "wording at purchase online (January 2023)",
+      "clauses": [
+        {
+          "ref": "2.1",
+          "title": "Contents - what contents does not include (vehicles)",
+          "text": "Contents does not include: motorised vehicles (other than those considered as High Risk Items), aircraft (e.g. drones or gliders) or watercraft (e.g. hovercraft or boats);"
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2024-01-01",
+      "label": "updated terms at renewal (January 2024): latest home insurance product",
+      "clauses": [
+        {
+          "ref": "2.1",
+          "title": "Contents - what contents does not include (vehicles)",
+          "text": "Contents does not include: vehicles (the definition of vehicles now includes trailers), aircraft or watercraft."
+        },
+        {
+          "ref": "2.2",
+          "title": "Make sure you're covered for the right amount - Specified items",
+          "text": "Specified items - the cost to replace, on a new for old basis, any Bike, Electronic Gadget, High Risk Item or any other item that's listed in your Policy Document as a Specified Item"
+        },
+        {
+          "ref": "2.3",
+          "title": "Policy Booklet - how to read your policy",
+          "text": "This Policy Booklet contains the general terms and conditions of our home insurance policy. But your Policy Document ... is specific to you. It shows the type of cover you've chosen, the amount you're insured for, and any special terms that may apply. Please read this Policy Booklet together with your Policy Document."
+        },
+        {
+          "ref": "9.1",
+          "title": "Renewal - Changes to your policy (summary sent with renewal)",
+          "text": "Your home insurance has been upgraded to our latest product. See section 5 for more details. Our definition of buildings and contents cover has changed. Check your sums insured in section 1 are sufficient to avoid being underinsured. We've made changes to your special policy terms. Check that you're happy with Your Endorsements in section 1. [Section 5, relevant part:] Specified items excess: An excess of £99 has been introduced for any claim made under Section 5a (Specified items inside the home) or 5b (Specified items away from the home)"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5469586",
+    "termsKey": "fos-DRN-5469586",
+    "agreedOn": "2024-01-01",
+    "eventOn": "2024-07-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "2.1",
+    "declineReason": "The policy doesn't provide cover for vehicles. When the policy was bought in January 2023 motorised vehicles were excluded; at renewal in January 2024 the policy terms and conditions had been updated and didn't provide cover for trailers. Non-advised online sale, so it was the customer's responsibility to ensure the policy was suitable; the additional premium paid for the trailer was refunded.",
+    "category": "theft",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 800000,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].effectiveFrom", "source": "AXA said that when Mr B bought the policy in January 2023, motorised vehicles were excluded from cover.", "where": "What happened. Day unknown: 1st of month used." },
+    { "field": "editions[0].clauses[0].text", "source": "I've looked at the policy which was in force at that time, and it states: Contents does not include: motorised vehicles (other than those considered as High Risk Items), aircraft (e.g. drones or gliders) or watercraft (e.g. hovercraft or boats);", "where": "Provisional findings (verbatim policy text)" },
+    { "field": "editions[1].effectiveFrom", "source": "When he renewed in January 2024, the policy terms and conditions had been updated and didn't provide cover for trailers.", "where": "What happened (AXA's final response). Day unknown: 1st of month used." },
+    { "field": "editions[1].clauses[0].text", "source": "the change in definition of 'vehicles', which now includes trailers.", "where": "Provisional findings. PARAPHRASE: the decision does not quote the 2024 vehicles definition or exclusion; text reconstructed from 'Vehicles are excluded under contents' plus the changed definition. Same ref 2.1 kept so the two editions can be compared." },
+    { "field": "editions[1].clauses[1].text", "source": "Page 6 says: Make sure you're covered for the right amount: Specified items - the cost to replace, on a new for old basis, any Bike, Electronic Gadget, High Risk Item or any other item that's listed in your Policy Document as a Specified Item", "where": "Provisional findings (verbatim from the renewal policy booklet)" },
+    { "field": "editions[1].clauses[2].text", "source": "And on page 5: This Policy Booklet contains the general terms and conditions of our home insurance policy. But your Policy Document ... is specific to you.", "where": "Provisional findings (verbatim from the renewal policy booklet)" },
+    { "field": "editions[1].clauses[3].text", "source": "Changes to your policy - Your home insurance has been upgraded to our latest product. See section 5 for more details.", "where": "Provisional findings (verbatim renewal documents; bullet list flattened)" },
+    { "field": "facts.agreedOn", "source": "When he renewed in January 2024, the policy terms and conditions had been updated", "where": "What happened. The cover in force at the theft was the January 2024 renewal (AXA relied on the updated terms), so agreedOn = last renewal. Day unknown: 1st of month used." },
+    { "field": "facts.eventOn", "source": "Mr B claimed under his policy following the theft of a trailer.", "where": "What happened. PLACEHOLDER: no theft date given; it must fall in the policy year from the January 2024 renewal, since AXA applied the 2024 terms. 2024-07-01 chosen." },
+    { "field": "facts.declineReason", "source": "AXA declined the claim, saying the policy didn't provide cover for vehicles.", "where": "What happened" },
+    { "field": "facts.declineReason", "source": "AXA said Mr B bought the policy online and it was a non-advised sale, so it was his responsibility to ensure the policy was suitable for his needs. AXA refunded the additional premium Mr B had paid for the trailer.", "where": "What happened (AXA's final response)" },
+    { "field": "facts.amountMinor", "source": "Mr B complained because the trailer was listed in the policy documents with cover for £8,000 under specified items.", "where": "What happened (specified sum insured for the trailer, used as claim value)" },
+    { "field": "facts.evidenceKinds", "source": "AXA declined the claim, saying the policy didn't provide cover for vehicles.", "where": "What happened. Decline on policy wording; no evidence on file described (sales-journey screenshots were supplied later, during the ombudsman review, not at decline)." }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "The customer renewed in January 2024 onto the updated wording, so agreedOn is set to that renewal and the applicable edition equals the cited edition (E2). An alternative reading would anchor agreement at the January 2023 purchase (E1, where only motorised vehicles were excluded), since the trailer was a specified item on the schedule at both dates and the renewal change summary did not mention vehicles or trailers. The 2024 vehicles wording is a paraphrase (not quoted). Theft date is a placeholder. The schedule listing the trailer as a specified item for £8,000 is not itself encoded as a clause."
+}

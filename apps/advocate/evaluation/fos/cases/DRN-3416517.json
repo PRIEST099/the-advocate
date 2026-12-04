@@ -1,0 +1,48 @@
+{
+  "drn": "DRN-3416517",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3416517.pdf",
+  "product": "legal expenses (add-on to home insurance)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2016-01-01",
+      "label": "family legal protection wording, unchanged on this point at every annual renewal from inception (2016)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Family legal protection - property and contract disputes cover",
+          "text": "We will cover legal costs for property disputes and contract disputes."
+        },
+        {
+          "ref": "2.1",
+          "title": "Exclusions - altering or constructing buildings",
+          "text": "We will not cover claims arising from altering or constructing buildings for your use."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-3416517",
+    "termsKey": "fos-DRN-3416517",
+    "agreedOn": "2019-01-01",
+    "eventOn": "2020-01-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "2.1",
+    "declineReason": "Whilst the policy covers property and contract disputes, it excludes claims arising from altering or constructing buildings for the policyholders' use (claim against builder of extension and balcony).",
+    "category": "legal-expenses",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].clauses", "source": "They said that whilst the policy covered property and contract disputes, it excluded claims arising from altering or constructing buildings for Mr and Mrs T's use.", "where": "What happened; policy wording not quoted, so both clause texts are faithful paraphrases" },
+    { "field": "editions (single edition)", "source": "Homeprotect has said that Mr and Mrs T took out the policy in 2016 and renewed it each year. The exclusion applicable to their claim was present in each policy they purchased.", "where": "reasons/enquiries section" },
+    { "field": "editions[0].effectiveFrom", "source": "In 2016 Mr and Mrs T took out legal expenses insurance through an internet based search engine.", "where": "What happened; month not stated, encoded 2016-01-01" },
+    { "field": "facts.agreedOn", "source": "I understand the renewal documents in at least the policy year preceding their claim were sent to them by post.", "where": "reasons section; the 2019 renewal is the policy year preceding the 2020 claim, month not stated, encoded 2019-01-01" },
+    { "field": "facts.eventOn", "source": "In 2020 Mr and Mrs T made a claim on their policy for cover to pursue a claim against a builder who they'd contracted to construct an extension and balcony to their property.", "where": "What happened; month not stated, encoded 2020-01-01" }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "No policy wording is quoted; the cover and exclusion are paraphrased from the insurer's decline as reported. Months of inception, the 2019 renewal and the 2020 claim are not stated (1st January used); with no periodEnd the 2020-01-01 event date sits at the edge of the 2019 policy year. The complaint is about the sale and renewal information rather than the decline itself; the insurer confirmed the exclusion was present in every policy year, so one edition. Evidence held by the insurer at decline is not described (a building inspector had raised concerns; the customers' expert report was commissioned around the claim), so evidenceKinds is empty."
+}

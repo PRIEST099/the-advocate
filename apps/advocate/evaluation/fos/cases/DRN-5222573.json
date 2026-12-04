@@ -1,0 +1,84 @@
+{
+  "drn": "DRN-5222573",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5222573.pdf",
+  "product": "home buildings",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-09-01",
+      "label": "wording and schedule at inception (September 2023, unoccupied-property endorsements applied)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Endorsement S004 - Restricted Perils - Building",
+          "text": "Cover under Section A – Buildings is restricted to: fire, explosion, lightning or earthquake only."
+        },
+        {
+          "ref": "1.2",
+          "title": "Endorsement S021 - Unoccupied Property Conditions",
+          "text": "You have advised that the property is unoccupied. We will not pay for loss or damage unless:- i) An inspection of the building, internally and externally, is completed at least once every seven days by a responsible adult ii) All external doors and windows must not be boarded, bricked or secured with any metal or timber sheeting, grills or shutters, to prevent unlawful entry."
+        },
+        {
+          "ref": "2.1",
+          "title": "Section A - Buildings: insured perils (escape of water)",
+          "text": "Section A – Buildings lists escape of water among the perils covered; the schedule shows an escape of water excess of £350."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5222573",
+    "termsKey": "fos-DRN-5222573",
+    "agreedOn": "2023-09-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "Escape of water is not covered: the unoccupied-property endorsement restricts buildings cover to fire, explosion, lightning or earthquake only.",
+    "category": "escape-of-water",
+    "evidenceKinds": [
+      "occupancy-record"
+    ],
+    "assertedFacts": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].effectiveFrom / facts.agreedOn",
+      "source": "In September 2023 Mrs N bought a home insurance policy online through Sainsbury’s.",
+      "where": "What happened (month only; 1st of month used)"
+    },
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "S004- Restricted Perils- Building Cover under Section A – Buildings is restricted to 9: fire, explosion, lightning or earthquake only.",
+      "where": "provisional findings, quoting page two of the policy schedule (the stray '9' in the PDF text is treated as a colon/typo)"
+    },
+    {
+      "field": "editions[0].clauses[1].text",
+      "source": "S021- Unoccupied Property Conditions You have advised that the property is unoccupied. We will not pay for loss or damage unless:-",
+      "where": "provisional findings, quoting the policy schedule"
+    },
+    {
+      "field": "editions[0].clauses[2].text",
+      "source": "Mrs N has pointed out that the policy documents set out escape of water being a peril covered under the policy terms. And the schedule says the excess for escape of water was £350",
+      "where": "provisional findings (paraphrase, not verbatim policy text)"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "She made a claim to her insurer who declined to pay the claim as escape of water wasn’t covered.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "When she answered the questions on the application form, she declared her property was unoccupied.",
+      "where": "What happened (the proposal-form declaration is treated as the occupancy record on file)"
+    },
+    {
+      "field": "facts.category",
+      "source": "Mrs N’s property was damaged by water from a burst pipe.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "high",
+  "ambiguities": "Date of the burst pipe is not stated, so eventOn is omitted. The decline is reported only in summary; no claim value given. The complaint is brought against the seller (Sainsbury's) rather than the underwriter; the decline reason is the underwriter's as reported. assertedFacts left empty because the decline relies on the endorsement rather than asserting unoccupancy as a disputed fact (the customer herself declared it)."
+}

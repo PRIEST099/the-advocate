@@ -1,0 +1,46 @@
+{
+  "drn": "DRN-5484687",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5484687.pdf",
+  "product": "home buildings (unoccupied estate property)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-05-26",
+      "label": "policy terms and IPID sent after the May 2023 renewal (same general terms as prior years)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Your home and personal possessions - What is not covered (freezing while not lived in, October to April)",
+          "text": "We do not cover: 1. Loss of or damage caused by: e. freezing of water in fixed tanks, apparatus and pipes while your home is not being lived in for more than 60 days in a row during the months of October through to April. This exclusion shall not apply if your home is constantly heated to a temperature of at least ten degrees centigrade during these months."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5484687",
+    "termsKey": "fos-DRN-5484687",
+    "agreedOn": "2023-05-26",
+    "eventOn": "2024-01-26",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "Policy condition over the winter months while the property is unoccupied: the heating wasn't on, a pipe froze in January 2024 which caused damage, and the policy specifically excludes this.",
+    "category": "escape-of-water",
+    "assertedFacts": ["property-unoccupied"],
+    "evidenceKinds": ["occupancy-record"],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].clauses[0].text", "source": "the policy terms under section \"Your home and personal possessions\" says the following: \"What is not covered We do not cover: 1. Loss of or damage caused by: e. freezing of water in fixed tanks, apparatus and pipes while your home is not being lived in for more than 60 days in a row during the months of October through to April. ...\"", "where": "Provisional decision quoted in the final decision (verbatim)" },
+    { "field": "editions[0].effectiveFrom", "source": "Mr C then contacted Hiscox by phone on 26 May 2023 because the policy was due to expire. The agent facilitated the transfer of the policy to the estate and payment details were provided by Mr C. The agent informed Mr C the policy would roll-over and renew.", "where": "Provisional decision. Exact renewal start date not stated; the call date 26 May 2023 is used." },
+    { "field": "editions[0].label", "source": "It said the condition it relied on was a general policy condition, it wasn't added once the property became unoccupied, and was set out clearly within the policy information, including the Important Product Information Document (IPID), sent to Mr C, and the late Mr S in the years prior.", "where": "What happened (Hiscox's final response, July 2024)" },
+    { "field": "facts.agreedOn", "source": "Mr C renewed the policy in 2023 on behalf of the estate.", "where": "What happened; renewal call dated 26 May 2023 in the provisional decision." },
+    { "field": "facts.eventOn", "source": "it was on when they visited the property on 26 January 2024 (the date of discovery)", "where": "What happened (discovery date used; Hiscox says the pipe froze in January 2024)" },
+    { "field": "facts.declineReason", "source": "Hiscox declined the claim referring to the policy terms regarding a policy condition over the winter months while the property is unoccupied. Hiscox has said, in brief, the heating wasn't on, a pipe froze in January 2024 which caused damage, and the policy specifically excludes this.", "where": "What happened" },
+    { "field": "facts.assertedFacts", "source": "a policy condition over the winter months while the property is unoccupied", "where": "What happened (heating-off is also asserted but has no allowed key)" },
+    { "field": "facts.evidenceKinds", "source": "On 15 May 2023, a representative of the estate informed Hiscox of the very unfortunate circumstances regarding the late Mr S. Their email confirmed the property was unoccupied.", "where": "Provisional decision (occupancy-record). The utility bill and the estate's own damage report were supplied by Mr C; when they reached Hiscox relative to the decline is not stated, so they are not encoded." }
+  ],
+  "encodingConfidence": "high",
+  "ambiguities": "Renewal start date taken as the 26 May 2023 renewal call. Loss date taken as the 26 January 2024 discovery date (pipe froze in January 2024). Hiscox asserts heating was off; the estate disputes it, and the gas bill and estate report may have arrived after the decline, so only the unoccupancy record is encoded as evidence. 'Not being lived in' is not defined in the extract. The executor was dealing with a bereavement; the decision does not describe a vulnerability known to the insurer, so vulnerable=false. Claim value not stated. The complaint also covered pricing and service, which are not encoded."
+}

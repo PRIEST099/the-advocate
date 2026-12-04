@@ -1,0 +1,49 @@
+{
+  "drn": "DRN-4153994",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4153994.pdf",
+  "product": "legal expenses (add-on to home insurance)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2021-01-01",
+      "label": "policy document sent with the 2021 postal renewal (policy first taken out online in 2013)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Conditions - reasonable prospects",
+          "text": "We will only cover a claim where it has reasonable prospects of success (recovery)."
+        },
+        {
+          "ref": "2.1",
+          "title": "Exclusions - constructing or altering buildings",
+          "text": "We will not cover claims directly or indirectly arising from constructing buildings or altering their structure for your use, except in relation to disputes where the amount in dispute is below £5,000."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4153994",
+    "termsKey": "fos-DRN-4153994",
+    "agreedOn": "2021-01-01",
+    "eventOn": "2022-01-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "Relying on a legal opinion from its panel firm, the claim against the builder does not have reasonable prospects of recovery; also, the policy does not cover claims of this kind (constructing or altering buildings) where the value exceeds £5,000.",
+    "category": "legal-expenses",
+    "assertedFacts": [],
+    "evidenceKinds": ["other"],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].clauses[1].text", "source": "Specifically, the policy excludes claims directly or indirectly arising from constructing buildings or altering their structure for a policyholder's use, except in relation to disputes where the amount in dispute is below £5,000.", "where": "reasons section; near-verbatim description of the term, recast in policy voice" },
+    { "field": "editions[0].clauses[0].text", "source": "the insurer turned the claim down based on advice that the claim had no reasonable prospects of recovery", "where": "reasons section; prospects wording not quoted, clause text is a paraphrase" },
+    { "field": "editions[0].effectiveFrom / facts.agreedOn", "source": "Mrs L initially took out a legal expenses insurance policy with Esure in 2013 online. Following this, she renewed the policy each year over a number of years. The renewal documents for 2021 appear to have been sent by post.", "where": "What happened; month not stated, encoded 2021-01-01" },
+    { "field": "facts.eventOn", "source": "In 2022 Mrs L made a claim on the policy for help to pursue a claim against a builder she'd engaged to build an extension for her.", "where": "What happened; month not stated, encoded 2022-01-01" },
+    { "field": "facts.declineReason", "source": "They then subsequently accepted a contract was in place but again turned down cover in reliance of a legal opinion from their panel firm which said the claim didn't have reasonable prospects of recovery. They also said the policy wouldn't cover claims like the one Mrs L was making if their value exceeded £5000.", "where": "What happened" },
+    { "field": "facts.evidenceKinds", "source": "in reliance of a legal opinion from their panel firm", "where": "What happened; panel firm legal opinion mapped to other" }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Only the 2021-renewal wording is encoded; the decision does not quote the 2013 inception wording, nor say whether it differed (it does not suggest a change). Months not stated (1st January used); event at the edge of the 2021 policy year. Two decline grounds: prospects (1.1, chosen as cited, as the primary ground) and the £5,000 construction limit (2.1). An earlier ground (no contract with the builder) was dropped by the insurer and is not encoded. The complaint is a mis-sale complaint against the seller, not the insurer's decline. Claim value is only described as over £5,000, so amountMinor is 0."
+}

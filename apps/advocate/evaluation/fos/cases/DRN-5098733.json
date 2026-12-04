@@ -1,0 +1,68 @@
+{
+  "drn": "DRN-5098733",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5098733.pdf",
+  "product": "legal expenses (landlord)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-01-01",
+      "label": "landlord's legal expenses wording at last renewal before the December 2023 claim (date not stated; placeholder)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Tenancy disputes",
+          "text": "Cover for pursuing a tenant in tenancy disputes in relation to maintenance, dilapidations, eviction and rent arrears. Defending claims brought by a tenant is not covered."
+        },
+        {
+          "ref": "2.1",
+          "title": "Protection of property",
+          "text": "Cover for pursuing or defending a claim only for a nuisance or trespass relating to your property, damage to your property, and a breach of an agreement for the sale or purchase of your property. This section excludes any damage to your property by your tenant."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5098733",
+    "termsKey": "fos-DRN-5098733",
+    "agreedOn": "2023-01-01",
+    "eventOn": "2023-12-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The claim was accepted in error. It is not covered because the policy only covers pursuing tenancy disputes in relation to maintenance, dilapidations, eviction and rent arrears, and Mrs S is defending a claim from her tenant. The protection of property section does not apply because the tenant's claim is for failing to comply with a statutory obligation of repair.",
+    "category": "legal-expenses",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "facts.eventOn",
+      "source": "In December 2023 she made a claim on the policy relating to damage to her property.",
+      "where": "What happened (claim month; 1st of month used)"
+    },
+    {
+      "field": "facts.agreedOn / editions[0].effectiveFrom",
+      "source": "the Insurance Product Information Document (IPID) attached to the renewal documents she was supplied with",
+      "where": "ombudsman's reasons section - renewal date not given; 2023-01-01 is a placeholder before the claim"
+    },
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "For tenancy disputes, only claims for pursuing a tenant are covered in certain circumstances, but not for defending claims against them.",
+      "where": "ombudsman's reasons section (paraphrase of policy terms, not verbatim)"
+    },
+    {
+      "field": "editions[0].clauses[1].text",
+      "source": "For protection of property claims, both pursuing and defending claims are covered but only for a nuisance or trespass relating to Mrs S’ property, damage to her property and a breach of an agreement for the sale or purchase of her property. This section excludes any damage to Mrs S’ property by her tenant.",
+      "where": "ombudsman's reasons section (paraphrase of policy terms)"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "it wasn’t covered under the terms of her policy because this only covers her for pursuing tenancy disputes in relation to maintenance, dilapidations, eviction and rent arrears. LV said that as Mrs S was defending a claim from her tenant, there was no cover available.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Inception/renewal date not stated; agreedOn and effectiveFrom are placeholders (2023-01-01), so dates carry no information. Clause texts are paraphrases of the policy as summarised in the decision. Evidence on file at decline (tenant's claim papers, panel solicitor review) not itemised, so evidenceKinds is empty. Scope-of-cover dispute with a single wording."
+}

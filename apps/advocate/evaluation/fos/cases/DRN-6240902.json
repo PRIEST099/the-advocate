@@ -1,0 +1,51 @@
+{
+  "drn": "DRN-6240902",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6240902.pdf",
+  "product": "travel (legal expenses section)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2025-01-01",
+      "label": "travel policy terms at purchase - date not stated",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Legal assistance - What is covered",
+          "text": "We will pay up to the policy limits shown in the policy schedule for legal costs to help you claim damages or compensation for injury, illness or death which happens during your trip. We will only pay legal costs for claims relating to mental health if it resulted from an accident that also caused injury to you."
+        },
+        {
+          "ref": "1.2",
+          "title": "Legal assistance - What is not covered (travel agent, tour operator or carrier)",
+          "text": "legal costs which arise from any claim against a travel agent, tour operator or carrier (such as an airline)"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-6240902",
+    "termsKey": "fos-DRN-6240902",
+    "agreedOn": "2025-01-01",
+    "eventOn": "2025-02-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The policy only provided cover for claims arising from an injury, illness or death; the claim against a hotel for breach of privacy by a member of staff is not one of these.",
+    "category": "legal-expenses",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].clauses[0].text", "source": "The terms and conditions of the legal assistance section of Mr S and Mrs S' travel insurance policy says: \"What is covered We will pay up to the policy limits shown in the policy schedule for legal costs to help you claim damages or compensation for injury, illness or death which happens during your trip.", "where": "findings section (verbatim)" },
+    { "field": "editions[0].clauses[1].text", "source": "Both policies exclude \"legal costs which arise from any claim against a travel agent, tour operator or carrier (such as an airline)\".", "where": "findings section (verbatim). The decision states both the insurer's copy and the customers' copy of the terms are identical, so one edition." },
+    { "field": "editions[0].effectiveFrom", "source": "Mr S and Mrs S hold a travel insurance policy, underwritten by Admiral, which benefits from legal expenses cover.", "where": "What happened. No purchase date stated; 2025-01-01 is a PLACEHOLDER." },
+    { "field": "facts.agreedOn", "source": "Mr S and Mrs S hold a travel insurance policy", "where": "What happened. PLACEHOLDER (purchase date not stated)." },
+    { "field": "facts.eventOn", "source": "In 2025, Mr S and Mrs S made a claim for legal assistance. They wanted to pursue a hotel for breach of privacy by a member of their staff.", "where": "What happened. Only the claim year is stated; 2025-02-01 is a PLACEHOLDER for the incident." },
+    { "field": "facts.declineReason", "source": "Admiral declined the claim. It said the policy only provided cover for claims arising from an injury, illness or death.", "where": "What happened" },
+    { "field": "facts.citedClauseRef", "source": "Admiral declined the claim. It said the policy only provided cover for claims arising from an injury, illness or death.", "where": "What happened. The cover-scope clause is the stated decline ground; the travel agent/tour operator/carrier exclusion is in the terms but the record does not show it as the decline ground." },
+    { "field": "facts.evidenceKinds", "source": "They wanted to pursue a hotel for breach of privacy by a member of their staff.", "where": "What happened. Decline on scope of cover; no evidence on file described." }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "All dates are placeholders (only 'in 2025' for the claim is stated). The customers allege the insurer changed the terms after the claim (adding a hotel exclusion); the record contains two copies of the terms said to be identical, so one edition. The task summary says the carrier exclusion was also cited, but the decision text indicates the insurer did not rely on it, so the cover-scope clause 1.1 is the cited clause. 'Injury' is not defined in the extract. Claim value not stated."
+}

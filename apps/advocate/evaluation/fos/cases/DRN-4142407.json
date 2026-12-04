@@ -1,0 +1,91 @@
+{
+  "drn": "DRN-4142407",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4142407.pdf",
+  "product": "travel (annual multi-trip)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2021-10-01",
+      "label": "policy E wording (1 Oct 2021 - 30 Sep 2022); policy N renewal (from 1 Oct 2022) has the same terms",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Section D - Cancellation: exclusion 2 (pre-existing medical condition)",
+          "text": "any claim directly or indirectly caused by, arising or resulting from, or in connection with: … 2. A pre-existing medical condition unless the insurer has agreed to provide cover and you have paid any additional premium required"
+        },
+        {
+          "ref": "1.2",
+          "title": "General exclusions - 1(a) pre-existing medical condition at the time of taking out the policy",
+          "text": "You will not be covered under … Section D – Cancellation or curtailment .. for any claim directly or indirectly caused by, arising or resulting from, or in connection with either; 1 At the time of taking out this policy: a. Any pre-existing medical condition unless you have contacted the medical screening service on (phone number), online at (website address) and the insurer has agreed to provide cover and you have paid any additional premium required"
+        },
+        {
+          "ref": "1.3",
+          "title": "Definitions - pre-existing medical condition",
+          "text": "‘a. Any respiratory condition (relating to the lungs or breathing), heart condition… for which you have received treatment (including surgery, tests or investigations by your doctor or a consultant/specialist or prescribed medication) in the last five years. b. Any medical condition for which you have received surgery, in-patient treatment or investigations in a hospital or clinic within the last 12 months, or are prescribed medication’."
+        },
+        {
+          "ref": "2.1",
+          "title": "Section D - Cancellation cover",
+          "text": "Cover up to £5,000 per insured person if you have to cancel your trip due to illness."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4142407",
+    "termsKey": "fos-DRN-4142407",
+    "agreedOn": "2021-10-01",
+    "periodEnd": "2022-09-30",
+    "eventOn": "2022-08-24",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The GP's medical certificate shows Mr T was diagnosed with a medical condition in 2012 and consulted in July 2022 for an exacerbation of that condition, so it is a pre-existing medical condition investigated within the last five years of taking out the policy, which is not covered under the policy terms.",
+    "category": "travel-cancellation",
+    "evidenceKinds": [
+      "other"
+    ],
+    "assertedFacts": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].effectiveFrom / facts.agreedOn / facts.periodEnd",
+      "source": "policy E, which covered them from 1 October 2021 until 30 September 2022",
+      "where": "What happened"
+    },
+    {
+      "field": "editions[0].label",
+      "source": "In August 2022 they renewed the policy, the policy reference beginning with N (policy N), which covered them from 1 October 2022 to 30 September 2023. Both policies were insured by AWP.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.eventOn",
+      "source": "On 24 August 2022 Mr T’s GP told Mr T to cancel the trip due to the procedure.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "A policy exclusion under the cancellation section of the policies says AWP won’t pay for:",
+      "where": "ombudsman's reasons section (verbatim quote of policy E and N)"
+    },
+    {
+      "field": "editions[0].clauses[3].text",
+      "source": "The policy terms and conditions of policy E and policy N cover Mrs and Mr T up to £5,000 per insured person if they have to cancel their trip due to illness.",
+      "where": "ombudsman's reasons section (paraphrase)"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "AWP said that meant Mr T’s medical condition was a pre-existing condition investigated within in the last five years of taking out the policy which wasn’t covered under the policy terms.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "the medical certificate completed by Mr T’s GP to support the claim",
+      "where": "What happened (GP certificate = other)"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "AWP's decline does not say which policy (E or N) it applied; the cancellation (advised 24 Aug 2022, cancelled 30 Aug 2022) fell in policy E's period, so agreedOn is policy E's start. Policy N was issued on 15 Aug 2022 with the condition declared; the decision treats both wordings as identical, so one edition. The decline cites 'the policy terms' generally; the cancellation-section exclusion (1.1) is used as the cited clause, with the general exclusion (1.2) and definition (1.3) also present. Claim value not stated (said to exceed the £5,000 per person limit). Serious heart condition known to the insurer, but the decision does not describe the customers as vulnerable, so vulnerable=false."
+}

@@ -1,0 +1,86 @@
+{
+  "drn": "DRN-5910756",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5910756.pdf",
+  "product": "home buildings and contents",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2024-08-01",
+      "label": "wording at inception (August 2024, when the property was bought)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Buildings - structure of your home",
+          "text": "Walls, gates, fences, hedges and railings"
+        },
+        {
+          "ref": "1.2",
+          "title": "Definitions - storm",
+          "text": "A period of violent weather with wind speeds and gusts of at least 48 knots (55mph)."
+        },
+        {
+          "ref": "2.1",
+          "title": "General exclusions - gradual causes",
+          "text": "Anything that happens gradually over a period of time including damage and depreciation in value. Gradual causes include: Wear and tear; General lack of maintenance of your home."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5910756",
+    "termsKey": "fos-DRN-5910756",
+    "agreedOn": "2024-08-01",
+    "eventOn": "2024-12-07",
+    "citedEditionId": "E1",
+    "citedClauseRef": "2.1",
+    "declineReason": "Advantage's loss adjusters concluded the damage to the boundary wall was caused by wear and tear. Advantage declined the claim as the policy doesn't cover damage caused by wear and tear.",
+    "category": "storm",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "loss-adjuster-report",
+      "photo"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[2].text",
+      "source": "But there's a general exclusion for \"Anything that happens gradually over a period of time including damage and depreciation in value.\" The policy then provides a list of gradual causes which includes \"Wear and tear\" and \"General lack of maintenance of your home.\"",
+      "where": "Provisional findings quoted in the final decision (policy wording quoted)"
+    },
+    {
+      "field": "editions[0].clauses[1].text",
+      "source": "It defines a storm as \"A period of violent weather with wind speeds and gusts of at least 48 knots (55mph).\"",
+      "where": "Provisional findings (policy wording quoted)"
+    },
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "Mr D's policy confirms that it provides cover for the structure of his home including \"Walls, gates, fences, hedges and railings\".",
+      "where": "Provisional findings (policy wording quoted)"
+    },
+    {
+      "field": "facts.agreedOn",
+      "source": "Mr D also said that he bought the property in August 2024",
+      "where": "What happened (policy start inferred from purchase month)"
+    },
+    {
+      "field": "facts.eventOn",
+      "source": "Weather data for Mr D's area on 7 December 2024 shows that peak windspeeds of 60mph were recorded.",
+      "where": "Provisional findings quoted in the final decision (weather record; claim made December 2024, loss adjusters attended 14 December 2024)"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "Advantage notified Mr D on 20 December 2024 that his claim was declined as his policy doesn't cover damage caused by wear and tear.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "They attended Mr D's property on 14 December 2024 and prepared a report for Advantage. The report concluded that the damage to the wall was caused by wear and tear.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Policy start date not stated; inferred as August 2024 (month he bought the property; 1st used). The clause 2.1 text joins the quoted general exclusion and the two quoted list items; the list's lead-in sentence is paraphrased. Photos are those in the loss adjuster report. The customer's May 2024 pre-purchase survey was supplied later to the ombudsman, not on the insurer's file at decline, so it is not encoded. The decline cited wear and tear only (not lack of maintenance), so assertedFacts is empty. A later request for proof of wall ownership is not part of the decline reason. Claim value not stated."
+}

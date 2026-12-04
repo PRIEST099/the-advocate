@@ -1,0 +1,50 @@
+{
+  "drn": "DRN-5508314",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5508314.pdf",
+  "product": "home buildings",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-01-01",
+      "label": "wording of the annual policy in force for the late-2023 claim (renewal 2023; month not stated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water - exclusions",
+          "text": "We will not pay for loss or damage: ... caused by failure or lack of appropriate sealant and/or grout; caused by any gradually operating cause"
+        },
+        {
+          "ref": "2.1",
+          "title": "General exclusions (all sections)",
+          "text": "We will not pay for loss, damage or any liability resulting directly or indirectly from: ... wear and tear; loss or damage as a result of the lack of maintenance; loss of value over time; or loss or damage that happens gradually over time (for example, loss or damage as a result of wet rot or dry rot, or loss resulting from wet rot or dry rot, rusting, corrosion, the affects of light or the atmosphere, damp, condensation, fading, moths, vermin, birds, insects, fungi or other gradual deterioration)."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5508314",
+    "termsKey": "fos-DRN-5508314",
+    "agreedOn": "2023-01-01",
+    "eventOn": "2023-11-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "Inspection concluded the damage had been occurring over time and was due to failed sealant and grouting in the shower, both of which are excluded under the policy.",
+    "category": "escape-of-water",
+    "assertedFacts": ["leak-gradual"],
+    "evidenceKinds": ["loss-adjuster-report", "photo"],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].clauses[0].text", "source": "We will not pay for loss or damage: … caused by failure or lack of appropriate sealant and/or grout • caused by any gradually operating cause", "where": "reasons section (escape of water cover exclusions, quoted verbatim; bullets joined with semicolons)" },
+    { "field": "editions[0].clauses[1].text", "source": "There are also similar wider general exclusions which apply to all sections of the policy", "where": "reasons section (general exclusions quoted verbatim)" },
+    { "field": "editions[0].effectiveFrom / facts.agreedOn", "source": "Esure said the damage occurred before the policy inception in 2023, but they'd had a policy for five years. However, each policy year is a new annual contract", "where": "reasons section, last paragraph; renewal month not stated, so 1st January 2023 used as a placeholder" },
+    { "field": "facts.eventOn", "source": "In late 2023 they contacted Esure to make a claim for damage caused by an escape of water to their bathroom", "where": "What happened; 'late 2023' encoded as 2023-11-01 (month assumed)" },
+    { "field": "facts.declineReason", "source": "Esure carried out an inspection and declined the claim. They concluded the damage had been occurring over time and was due to failed sealant and grouting in the shower, both of which are excluded under Mr and Mrs T's policy.", "where": "What happened" },
+    { "field": "facts.evidenceKinds", "source": "I've seen the reports from when Esure inspected the damage reported in late 2023 and again in 2024 ... the photographs taken", "where": "reasons section; insurer's own inspection report mapped to loss-adjuster-report" },
+    { "field": "facts.evidenceKinds (no plumber-report)", "source": "Therefore, they arranged for a plumber to visit.", "where": "reasons section; the plumber visit was arranged by the customers after the first decline, so it is not on file at the first decline" }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Renewal date and event month are not stated (placeholders 2023-01-01 and 2023-11-01). Encoded against the first (late 2023) decline; a second decline in 2024 followed a re-inspection that also found a leaking toilet, by which time the customers' plumber evidence existed. Wording only quoted in part. The insurer's inspection report is mapped to loss-adjuster-report. The decline also relies on the general exclusions (clause 2.1); 1.1 chosen as the cited clause because the decline names sealant/grout and gradual cause."
+}

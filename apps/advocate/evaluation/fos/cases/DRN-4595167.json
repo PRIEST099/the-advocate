@@ -1,0 +1,60 @@
+{
+  "drn": "DRN-4595167",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4595167.pdf",
+  "product": "home contents",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-01-01",
+      "label": "wording in force when the claim was made (dates not stated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "What is not covered? - Wear and tear",
+          "text": "What is not covered?\nWear and tear\nBy this we mean damage which happens naturally and predictable as a result of normal use or ageing"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4595167",
+    "termsKey": "fos-DRN-4595167",
+    "agreedOn": "2022-01-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "Gresham's inspector said the damage to the sofa didn't look consistent with a one-off event. Gresham declined the claim, maintaining the damage was not covered as it had occurred over time, relying on the wear and tear exclusion.",
+    "category": "accidental-damage",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "other",
+      "photo"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "What is not covered? / Wear and tear / By this we mean damage which happens naturally and predictable as a result of normal use or ageing",
+      "where": "Provisional findings quoted in the final decision (policy wording quoted)"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "Gresham sent out an inspector, who said the damage didn't look consistent with a one-off event. The claim was declined.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "maintaining their position the damage was not covered, suggesting it had occurred over time and relying on the wear and tear exclusion.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "Gresham has now provided a much more detailed explanation of the photographs that accompanied the reports it sent.",
+      "where": "Provisional findings (record fact: inspector reports with photographs)"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "No policy, claim or event dates are given in the decision (provisional decision Jan 2024): agreedOn/effectiveFrom are placeholders (2022-01-01) and eventOn is omitted. Clause verbatim. Evidence: inspector's report(s) with photographs ('other' + 'photo'); the inspector's profession is not stated. The final response also said damage needed to be a one-off incident, which the decision does not quote as a policy term; not encoded as a clause. Claim value not stated."
+}

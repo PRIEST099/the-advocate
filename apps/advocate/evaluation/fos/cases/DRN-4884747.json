@@ -1,0 +1,54 @@
+{
+  "drn": "DRN-4884747",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4884747.pdf",
+  "product": "home buildings",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-01-01",
+      "label": "2022 policy booklet (received by the customer); the 2023 renewal documents referred her to the current booklet online",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "General exclusions - defective materials, design or workmanship",
+          "text": "Arising from the use of defective materials, defective design or faulty workmanship."
+        },
+        {
+          "ref": "1.2",
+          "title": "Definitions - Storm",
+          "text": "A period of violent weather defined as: wind speeds with gusts of at least 48 knots (55 mph, equivalent to storm force 10 on the internationally recognised Beaufort Scale)"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4884747",
+    "termsKey": "fos-DRN-4884747",
+    "agreedOn": "2023-01-01",
+    "eventOn": "2024-01-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The policy doesn't cover losses resulting from defective design: the fence was attached to the garden wall in a way that caused it to collapse over time, the weather highlighted a defect with the design of the wall, and the wall would have failed at some point regardless of the conditions.",
+    "category": "storm",
+    "assertedFacts": [],
+    "evidenceKinds": ["surveyor-report", "photo", "other"],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].clauses[0].text", "source": "Ms H's policy terms say that losses aren't covered, \"Arising from the use of defective materials, defective design or faulty workmanship.\"", "where": "findings section (verbatim)" },
+    { "field": "editions[0].clauses[1].text", "source": "Ms H's policy terms define a storm as: \"A period of violent weather defined as: wind speeds with gusts of at least 48 knots (55 mph, equivalent to storm force 10 on the internationally recognised Beaufort Scale)\"", "where": "findings section (verbatim)" },
+    { "field": "editions[0].effectiveFrom", "source": "she did receive the 2022 policy booklet. This sets out the exclusion Advantage relied on to decline her claim.", "where": "findings section (record fact about which documents she held). Month unknown: 2022-01-01 used." },
+    { "field": "editions", "source": "The documentation she received at renewal in 2023 informed Ms H that she should read the policy booklet along with the other information. It explains where this information can be obtained online.", "where": "findings section. The record shows the same exclusion in the booklet she held and the renewal pointing to the current booklet, so one edition is encoded." },
+    { "field": "facts.agreedOn", "source": "The documentation she received at renewal in 2023", "where": "findings section. Renewal month not stated; 2023-01-01 used as a placeholder (renewal must be before the January 2024 loss)." },
+    { "field": "facts.eventOn", "source": "Ms H contacted Advantage in January 2024 after a storm had caused damage to a retaining wall and fence.", "where": "What happened. Day unknown: 1st of month used." },
+    { "field": "facts.declineReason", "source": "In its final complaint response Advantage says its policy doesn't cover losses resulting from defective design. It says its surveyor had inspected the damage and found the fence attached to the garden wall in way that caused it to collapse over time.", "where": "What happened" },
+    { "field": "facts.declineReason", "source": "In its decline letter from February 2024 Advantage says that the weather highlighted a defect with the design of Ms H's wall. It says the wall will have failed at some point regardless of the conditions.", "where": "findings section (insurer's decline letter)" },
+    { "field": "facts.evidenceKinds", "source": "It says its surveyor had inspected the damage", "where": "What happened (surveyor-report)" },
+    { "field": "facts.evidenceKinds", "source": "Advantage has shown windspeeds in Ms H's locality of 61mph on the date of her loss.", "where": "findings section (weather data -> other). Photos of the collapsed wall are referred to; assumed on file with the surveyor's inspection." },
+    { "field": "facts.assertedFacts", "source": "This was because the fence was attached to the wall contributing to its collapse.", "where": "What happened. Defective design/attachment is not one of the four allowed asserted-fact keys (not maintenance, not gradual leak), so []." }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Renewal date (2023) and booklet date (2022) months unknown; loss is January 2024 (day unknown). The customer says she never received or could not access the current-year booklet; the record shows the 2022 booklet she held had the same exclusion, so a single edition is encoded. The core dispute is causation (storm vs fence-on-wall design), which the engine's argument types may not capture. Whether photos were on file at decline is inferred. Claim value not stated. Wording 'defective design' is not defined in the extract."
+}

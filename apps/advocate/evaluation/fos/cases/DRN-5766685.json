@@ -1,0 +1,67 @@
+{
+  "drn": "DRN-5766685",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5766685.pdf",
+  "product": "home buildings",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2024-05-01",
+      "label": "wording in force for the policy year covering April 2025 (inception/renewal date not stated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "This policy doesn't cover - general exclusions",
+          "text": "This policy doesn't cover\nJust like most insurers we don't cover:\n• Wear and tear…\n• Any damage caused gradually."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5766685",
+    "termsKey": "fos-DRN-5766685",
+    "agreedOn": "2024-05-01",
+    "eventOn": "2025-04-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "UKI's contractor said there had been a breakdown of materials and damage had occurred gradually over time (failed sealant resulting in water tracking down the back of the sink unit). UKI declined the claim and said the policy didn't provide cover for wear and tear, or damage that occurred gradually.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "leak-gradual"
+    ],
+    "evidenceKinds": [
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "This policy doesn't cover / Just like most insurers we don't cover: / Wear and tear... / Any damage caused gradually.",
+      "where": "reasons section (policy term quoted)"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "They said the claim should be declined because there had been a breakdown of materials and damage had occurred gradually over time.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.assertedFacts",
+      "source": "UKI's contractor initially said the cause of the damage was due failed sealant which resulted in water tracking down the back of the sink unit.",
+      "where": "reasons section (record of insurer's contractor finding)"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "UKI's contractor attended in early May.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.eventOn",
+      "source": "In April 2025 Mr R made a claim to UKI.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Policy inception/renewal date not stated: agreedOn and effectiveFrom assumed 2024-05-01 (within the year before the April 2025 claim). eventOn = claim month (damage developed over time; 1st used). Evidence on file: UKI's own contractor report plus the customer's independent contractor report (long-term minor leak); neither is described as a plumber's report, so encoded as 'other' - the contractor report did address the water source (failed sealant). 'leak-gradual' encoded because the insurer's contractor attributed the damage to water tracking from failed sealant over time. Category could arguably be 'other' (no specific peril named). Claim value not stated."
+}

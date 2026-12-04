@@ -1,0 +1,66 @@
+{
+  "drn": "DRN-4530553",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4530553.pdf",
+  "product": "home buildings",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-07-01",
+      "label": "policy booklet + amended policy schedule after notification of death (July 2022), carried into the December 2022 renewal",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Buildings section - what's not covered (unoccupied home)",
+          "text": "Loss or damage caused by any of the following when your home has been left unoccupied for more than the period shown on your schedule: Malicious people or vandals; Water escaping from or freezing in water tanks, pipes, plumbed-in home appliances, fixed equipment or fixed heating system; Heating fuel leaking from a fixed heating system; Theft or attempted theft."
+        },
+        {
+          "ref": "1.2",
+          "title": "Definitions - Unoccupied",
+          "text": "Not lived in by you or anyone who has your permission or doesn't contain enough furniture for normal living purposes. 'Lived in' means that normal living activities like bathing cooking and sleeping are regularly carried out in the home."
+        },
+        {
+          "ref": "1.3",
+          "title": "Policy schedule - Unoccupancy",
+          "text": "You have confirmed that the home will be unoccupied for more than 60 consecutive days."
+        },
+        {
+          "ref": "1.4",
+          "title": "Policy schedule - Clauses applicable to the Property: Unoccupied Exclusions",
+          "text": "You have told us that you may leave the home unoccupied for more than 60 days in a row. We will provide full cover as per the policy wording for the first 60 days in a row that the home is unoccupied. After the home has been left unoccupied for more than 60 days in a row we will not cover loss or damage under the CONTENTS Section and (if covered) the BUILDINGS SECTION caused by: malicious people or vandals; water escaping or heating fuel leaking; or attempted theft. Also, we will not cover loss or damage under the CONTENTS SECTION to contents in the garden, or under the BUILDINGS SECTION to fixed glass and sanitary fittings."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4530553",
+    "termsKey": "fos-DRN-4530553",
+    "agreedOn": "2022-12-01",
+    "eventOn": "2023-01-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The property had been unoccupied for over 60 days and the 'lived in' clause was not met, so the unoccupancy exclusion for escape of water from water tanks and pipes applies.",
+    "category": "escape-of-water",
+    "assertedFacts": ["property-unoccupied"],
+    "evidenceKinds": ["loss-adjuster-report", "occupancy-record"],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].effectiveFrom", "source": "Ms B had a home insurance policy with Aviva. Sadly, she passed away at the beginning of July 2022. E, as one of the three executors of her will, contacted Aviva three days later", "where": "What happened" },
+    { "field": "editions[0].effectiveFrom", "source": "Aviva also said the policy schedule set out guidance on the unoccupancy condition, both at the time of the amendment to the policy in July 2022 and the renewal in December 2022.", "where": "What happened (Aviva's final response). Day unknown: 1st of month used. The booklet's own original date is not given; July 2022 is when the amended schedule recording unoccupancy took effect." },
+    { "field": "editions[0].clauses[0].text", "source": "Under a heading Buildings section - what's not covered? it states: \"Loss or damage caused by any of the following when your home has been left unoccupied for more than the period shown on your schedule: ...\"", "where": "findings section (policy terms quoted verbatim; bullet list flattened with semicolons)" },
+    { "field": "editions[0].clauses[1].text", "source": "The Policy Booklet also defines Unoccupied as follows: \"Not lived in by you or anyone who has your permission or doesn't contain enough furniture for normal living purposes. 'Lived in' means that normal living activities like bathing cooking and sleeping are regularly carried out in the home.\"", "where": "findings section (verbatim)" },
+    { "field": "editions[0].clauses[2].text", "source": "Moving to the amended Policy Schedule issued after the call, it records the property will be unoccupied, by including the following statement: \"Unoccupancy You have confirmed that the home will be unoccupied for more than 60 consecutive days.\"", "where": "findings section (verbatim)" },
+    { "field": "editions[0].clauses[3].text", "source": "The Schedule then includes the following, under a heading Clauses applicable to the Property: Unoccupied Exclusions ...", "where": "findings section. Verbatim except obvious typos in the decision's transcription corrected ('ill' -> 'will', 'BULDINGS' -> 'BUILDINGS', stray comma removed)." },
+    { "field": "facts.agreedOn", "source": "The policy was then renewed in December 2022.", "where": "What happened. Day unknown: 1st of month used." },
+    { "field": "facts.eventOn", "source": "In January 2023, E's estate agent discovered a serious leak at the property, a result of the failure of a cold water mains inlet feed to the loft cold water tank.", "where": "What happened. Day unknown: 1st of month used (discovery month)." },
+    { "field": "facts.declineReason", "source": "Aviva declined the claim, on the basis the property had been unoccupied for over 60 days and the 'lived in' clause (which would have negated the withdrawal of full cover after 60 days) wasn't met.", "where": "What happened" },
+    { "field": "facts.assertedFacts", "source": "Aviva declined the claim, on the basis the property had been unoccupied for over 60 days", "where": "What happened" },
+    { "field": "facts.evidenceKinds", "source": "E told Aviva about the leak and arranged to meet their assessor at the property to assess the damage. However, at the conclusion of the assessment, Aviva declined the claim", "where": "What happened (assessor's assessment -> loss-adjuster-report)" },
+    { "field": "facts.evidenceKinds", "source": "Following the call, Aviva sent an amended/updated policy schedule to E, including confirmation the property would be unoccupied and the unoccupancy exclusion.", "where": "What happened (call recording + amended schedule recording unoccupancy -> occupancy-record)" },
+    { "field": "facts.amountMinor", "source": "He was eventually able to engage a property restoration firm, but at a coos of some £15,000. He'd also incurred some £10,000 to buy and hire drying equipment", "where": "What happened. These are approximate costs raised in the complaint, not a stated claim value, so 0 used." }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Exact renewal day (December 2022) and loss day (January 2023) not given; 1st of month used. The exclusion text is from the policy booklet; the executor says he never had the booklet, but the same exclusion was in the amended schedule (clause 1.4) he was sent in July 2022 and again at the December 2022 renewal, so a single edition is used. The 60-day period is stated on the schedule, not the booklet clause. Customer is an estate shortly after a bereavement; the decision does not describe a vulnerability known to the insurer, so vulnerable=false. Claim value not stated (approx. £25,000 of costs mentioned)."
+}

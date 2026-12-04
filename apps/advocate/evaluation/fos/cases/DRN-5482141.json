@@ -1,0 +1,64 @@
+{
+  "drn": "DRN-5482141",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5482141.pdf",
+  "product": "legal expenses",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2019-01-01",
+      "label": "legal expenses wording that applied to the claim (inception date not stated; placeholder)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Exclusions - clause (xii) construction or structural alterations",
+          "text": "We will not cover claims arising from or relating to…the construction of or structural alterations to buildings or parts of buildings."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5482141",
+    "termsKey": "fos-DRN-5482141",
+    "agreedOn": "2019-01-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The policy doesn't cover claims arising out of or relating to the construction of buildings (claim against the developer over the gabion basket boundary wall of a new build property); RAC relied on a barrister's opinion.",
+    "category": "legal-expenses",
+    "evidenceKinds": [
+      "other"
+    ],
+    "assertedFacts": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "That exclusion says there is no cover for claims “arising from or relating to…the construction of or structural alterations to buildings or parts of buildings”",
+      "where": "ombudsman's reasons section (verbatim fragment; lead-in words supplied)"
+    },
+    {
+      "field": "editions[0].clauses[0].title",
+      "source": "Clause Xii [the exclusion clause]",
+      "where": "reasons section, quoting a disputed email; used only for the clause number (xii)"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "RAC did reconsider the claim and turned it down because the policy didn’t cover claims arising out of or relating to the construction of buildings.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "RAC relied on a barrister’s opinion it had obtained",
+      "where": "What happened (paraphrased to drop an earlier ombudsman's assessment; barrister's opinion on file = other)"
+    },
+    {
+      "field": "facts.agreedOn / editions[0].effectiveFrom",
+      "source": "In 2019 Miss C purchased a new build property.",
+      "where": "What happened (policy inception not stated; year of purchase used as placeholder, 1 January)"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Policy inception date and event date not stated (an earlier decline said the event pre-dated the policy), so agreedOn is a placeholder and eventOn is omitted. An administrator email quoted wording from a later policy by a different insurer without this exclusion; RAC did not rely on that wording, so only one edition is encoded. The decision mainly concerns whether new evidence reopens an earlier complaint. Claim value not stated."
+}

@@ -1,0 +1,72 @@
+{
+  "drn": "DRN-5833922",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5833922.pdf",
+  "product": "home buildings",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2024-01-01",
+      "label": "wording in force for the policy year covering December 2024 (inception/renewal date not stated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Insured perils - storm",
+          "text": "We will cover loss or damage to your home caused by storm."
+        },
+        {
+          "ref": "2.1",
+          "title": "General exclusions - wear and tear / gradual damage",
+          "text": "We will not cover damage caused gradually through wear and tear."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5833922",
+    "termsKey": "fos-DRN-5833922",
+    "agreedOn": "2024-01-01",
+    "eventOn": "2024-12-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "2.1",
+    "declineReason": "AIEL declined the claim for storm damage to the chimney. It said the external damage was caused gradually through wear and tear, and damage caused in these circumstances is excluded under the policy.",
+    "category": "storm",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "surveyor-report",
+      "photo",
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[1].text",
+      "source": "PARAPHRASE: AIEL said as the external damage was caused gradually through wear and tear, its decision to decline the claim was correct as damage caused in these circumstances is excluded under the policy.",
+      "where": "What happened (exclusion not quoted)"
+    },
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "PARAPHRASE: storm is referred to as an insured peril ('AIEL declined the claim for the insured peril of storm'); wording not quoted.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.eventOn",
+      "source": "Mr A made a claim in December 2024 for water damage to various parts of their home caused by a named storm.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "Photos of the chimney taken by a Surveyor appointed by AIEL in January 2025",
+      "where": "reasons section (record fact)"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "On 11 April 2025 on reviewing the roofer's quote, AIEL told Mr A it maintained its decision to decline the claim for storm damage to the chimney.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Neither the storm cover nor the exclusion wording is quoted; both are paraphrased from how the decline was described. Inception/renewal date not stated: agreedOn/effectiveFrom assumed 2024-01-01. eventOn = December 2024 (month only, 1st used; named storm). Evidence: insurer-appointed surveyor's photos (Jan 2025) and the customer's roofer quote ('other'). The insurer asserted wear and tear, not lack of maintenance, so assertedFacts is empty. Internal damage was accepted under accidental damage; only the chimney decline is encoded. Claim value not stated."
+}

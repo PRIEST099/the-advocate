@@ -1,0 +1,46 @@
+{
+  "drn": "DRN-5542179",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5542179.pdf",
+  "product": "home buildings",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-01-01",
+      "label": "home insurance wording in force at the time of the damage (inception/renewal date not stated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "General exclusions - gradual damage and wear and tear",
+          "text": "We will not pay for damage that occurs gradually or due to wear and tear."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5542179",
+    "termsKey": "fos-DRN-5542179",
+    "agreedOn": "2023-01-01",
+    "eventOn": "2023-12-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The cause of damage to the bathroom floors was due to gradual wear and tear (poor sealant and grout over a long period of time), which is excluded from cover under the policy; the damage claimed is inconsistent with the failed shower valve being the cause.",
+    "category": "escape-of-water",
+    "assertedFacts": ["leak-gradual"],
+    "evidenceKinds": ["plumber-report", "loss-adjuster-report", "photo", "other"],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].clauses[0].text", "source": "Insurers don't provide cover for damage that occurs gradually or due to wear and tear. AXA sets this out under the policy wording", "where": "reasons section; policy wording not quoted, so the clause text is a faithful paraphrase" },
+    { "field": "facts.declineReason", "source": "On the basis of the LA's findings, AXA rejected Mr M's claim as it said the cause of damage to the bathroom floors was due to gradual wear and tear, which was excluded from cover under the policy. It said the damage being claimed for was inconsistent with the failed shower valve being the cause of damage.", "where": "What happened" },
+    { "field": "facts.eventOn", "source": "They reported that Mr M had advised he noticed the damage to the ensuite in December 2023", "where": "What happened; month only, so 2023-12-01. Claim made March 2024." },
+    { "field": "facts.evidenceKinds", "source": "When Mr M did so, a contractor said the cause of damage was due to a failed thermostat valve from the shower in the ensuite.", "where": "What happened; customer's plumber/contractor cause report and repair estimate were on file" },
+    { "field": "facts.evidenceKinds", "source": "The LA provided a report to AXA.", "where": "What happened; loss adjuster report on file before decline" },
+    { "field": "facts.evidenceKinds", "source": "I have looked at the supporting evidence by way of photos and comments provided by Mr M and the LA", "where": "reasons section" },
+    { "field": "facts.assertedFacts", "source": "The LA reported that the cause of damage to the bathroom floors was due to poor sealant and grout over a long period of time.", "where": "What happened" },
+    { "field": "editions[0].effectiveFrom / facts.agreedOn", "source": "In March 2024 Mr M made a claim to his insurer AXA for damage to his main bathroom and ensuite.", "where": "What happened; inception/renewal date not stated, placeholder 2023-01-01 chosen so the December 2023 damage falls in the policy year" }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Policy wording is not quoted; the exclusion text is paraphrased from the decision's description. Inception/renewal date not stated (placeholder 2023-01-01). eventOn uses the month the damage was first noticed (December 2023); the claim was notified in March 2024. The plumber-report on file is the customer's contractor report attributing the leak to a failed thermostatic valve, which the insurer's loss adjuster disputed. The loss adjuster also noted the customer stopped using the ensuite rather than rectify it, but the decline as stated rests on gradual wear and tear, so poor-maintenance is not encoded."
+}

@@ -1,0 +1,89 @@
+{
+  "drn": "DRN-5158519",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5158519.pdf",
+  "product": "home buildings",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-07-01",
+      "label": "wording agreed at the July 2023 renewal (no subsidence endorsement)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Buildings cover - subsidence, heave or landslip",
+          "text": "We will cover damage to the buildings caused by subsidence, heave or landslip."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2024-03-01",
+      "label": "wording after the subsidence exclusion endorsement was added (March 2024, stated by the insurer to apply from the July 2023 renewal)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Buildings cover - subsidence, heave or landslip",
+          "text": "We will cover damage to the buildings caused by subsidence, heave or landslip."
+        },
+        {
+          "ref": "2.1",
+          "title": "Endorsement - subsidence exclusion",
+          "text": "This policy excludes damage caused by subsidence."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5158519",
+    "termsKey": "fos-DRN-5158519",
+    "agreedOn": "2023-07-01",
+    "eventOn": "2024-03-01",
+    "periodEnd": "2024-06-30",
+    "citedEditionId": "E2",
+    "citedClauseRef": "2.1",
+    "declineReason": "Subsidence claim for the detached outbuilding declined. AXA said some of the information given in answer to a question about subsidence when taking out the policy was incorrect, so it added an endorsement excluding damage caused by subsidence, backdated to July 2023 when the policy renewed. It relied on comments in the homebuyers report highlighting previous damage to the outbuilding.",
+    "category": "subsidence",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "surveyor-report",
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[1].clauses[1].text",
+      "source": "This endorsement excluded damage caused by subsidence and was backdated to July 2023 when the policy renewed.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions[1].effectiveFrom",
+      "source": "In March 2024, AXA sent Mrs B an email following an enquiry about potential subsidence damage to their detached outbuilding.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.agreedOn",
+      "source": "the questions relating to subsidence set out in the in the statement of fact when the policy renewed in 2023",
+      "where": "reasons section (record fact: renewal date July 2023)"
+    },
+    {
+      "field": "editions[0].clauses[0].text",
+      "source": "PARAPHRASE: the decision does not quote the subsidence insured-peril wording. This endorsement excluded damage caused by subsidence and was backdated to July 2023 when the policy renewed.",
+      "where": "What happened (an exclusion endorsement was needed to remove subsidence cover, so the wording before it covered subsidence)"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "AXA said the decision to add the endorsement was made having considered comments in the homebuyers report which highlighted previous damage to the outbuilding.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "This said when taking out the policy some of the information they'd provided in relation to a question asked about subsidence was incorrect.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Clause wordings are paraphrases (the decision quotes no policy wording, only the statement-of-fact questions). E2 effectiveFrom is set to March 2024 (month only; 1st used), when the endorsement was actually added; the insurer stated it applied from the July 2023 renewal. July 2023 renewal date month-only, 1st used. Event date not stated: set to March 2024 (month of the subsidence enquiry). periodEnd assumed as day before next July renewal. 'other' evidence = statement of fact answers. Claim value not stated."
+}

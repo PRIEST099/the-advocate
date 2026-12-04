@@ -1,0 +1,62 @@
+{
+  "drn": "DRN-5817070",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5817070.pdf",
+  "product": "home buildings",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2024-01-01",
+      "label": "buildings policy wording in force in 2024 (inception/renewal date not stated)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Cover 10) Water escaping",
+          "text": "10) Water escaping from any: fixed water tank; water pipe; fixed central-heating system, or domestic appliance"
+        },
+        {
+          "ref": "1.2",
+          "title": "Water escaping - exclusion for external pipes",
+          "text": "water escaping from external pipes that are above ground"
+        },
+        {
+          "ref": "1.3",
+          "title": "Storm and flood cover",
+          "text": "Damage caused by storm or flood."
+        },
+        {
+          "ref": "2.1",
+          "title": "General exclusions - gradual causes",
+          "text": "We will not pay for loss or damage caused gradually rather than by a single event."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5817070",
+    "termsKey": "fos-DRN-5817070",
+    "agreedOn": "2024-01-01",
+    "eventOn": "2024-12-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The damage was caused by rising damp, and this is not covered under the policy (surveyor observed the damage was caused by rising/penetrating damp).",
+    "category": "escape-of-water",
+    "assertedFacts": [],
+    "evidenceKinds": ["plumber-report", "surveyor-report", "photo", "other"],
+    "vulnerable": false,
+    "amountMinor": 1020000,
+    "currency": "GBP"
+  },
+  "notes": [
+    { "field": "editions[0].clauses[0].text", "source": "10) Water escaping from any: • fixed water tank • water pipe • fixed central-heating system, or • domestic appliance", "where": "reasons section (cover quoted verbatim; bullets joined with semicolons)" },
+    { "field": "editions[0].clauses[1].text", "source": "The policy also specifically excludes \"water escaping from external pipes that are above ground\".", "where": "reasons section (verbatim)" },
+    { "field": "editions[0].clauses[2].text", "source": "I've checked the storm and flood provisions in the policy ... The policy doesn't define what a \"flood\" is", "where": "reasons section; storm/flood wording not quoted, so clause text is a paraphrase; the decision records that 'flood' is not defined in the policy" },
+    { "field": "editions[0].clauses[3].text", "source": "There's a further exclusion in the policy relating to gradual causes", "where": "reasons section; exclusion wording not quoted, so clause text is a paraphrase" },
+    { "field": "facts.declineReason", "source": "Admiral declined the claim on the grounds that the damage was caused by rising damp, and this wasn't covered under the policy Mr M held.", "where": "What happened" },
+    { "field": "facts.declineReason", "source": "Admiral's report in January 2025 said: \"When the surveyor inspected the wall he observed that the damage was caused by Rising/Penetrating damp\".", "where": "reasons section" },
+    { "field": "facts.amountMinor", "source": "a repair quote which totalled £10,200", "where": "What happened" },
+    { "field": "facts.evidenceKinds", "source": "He submitted, as part of his claim, a professional leak detection report, photo evidence of the water damage, and a repair quote", "where": "What happened; leak detection report mapped to plumber-report, repair quote to other" },
+    { "field": "facts.eventOn", "source": "The leak inspection checklist dated 21 December 2024 confirms, \"No repair works required as the hot and cold pipes inside property are all fine including the water supply pipe.", "where": "reasons section; claim made 'In 2024', month inferred from the December 2024 leak inspection, encoded as 2024-12-01" }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Inception/renewal date not stated (placeholder 2024-01-01). Event month inferred from the December 2024 leak inspection. Only the water-escaping cover and external-pipes exclusion are quoted; the storm/flood cover and gradual-cause exclusion are paraphrased. The decline as recorded gives 'rising damp, not covered' without naming a clause, so the cited clause is the water-escaping cover (1.1) the claim was made under; it could instead be read as the gradual-cause exclusion (2.1). Rising damp is not a leak, so no assertedFacts key fits. The customer's own surveyor report (failed render from a weakened gutter bracket) may have arrived after the decline and is not counted; surveyor-report refers to Admiral's January 2025 report."
+}
