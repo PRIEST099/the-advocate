@@ -1,0 +1,86 @@
+{
+  "drn": "DRN-4324280",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4324280.pdf",
+  "product": "Legal expenses (small business, broker Xbridge/Simply Business)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2020-07-01",
+      "label": "Legal expenses wording held before the 2021 renewal (previous insurer; no lease/tenancy exclusion)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Reasonable prospects of success",
+          "text": "Paraphrase: claims are covered only where they have reasonable prospects of success."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2021-07-01",
+      "label": "Wording from the 2021 renewal (new insurer and terms) with lease/licence/tenancy exclusion",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Reasonable prospects of success",
+          "text": "Paraphrase: claims are covered only where they have reasonable prospects of success."
+        },
+        {
+          "ref": "2.1",
+          "title": "Exclusion - sale, purchase or terms of a lease, licence or tenancy",
+          "text": "Claims relating to the sale, purchase, terms of a lease, licence, or tenancy of land or buildings. (Quoted phrase verbatim; surrounding exclusion lead-in paraphrased.)"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4324280",
+    "termsKey": "fos-DRN-4324280",
+    "agreedOn": "2021-07-01",
+    "coverSince": "2020-07-01",
+    "eventOn": "2022-07-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "2.1",
+    "declineReason": "The insurer turned down the claim as it thought the exclusion for claims relating to the sale, purchase, terms of a lease, licence, or tenancy of land or buildings applied.",
+    "category": "legal-expenses",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions.E2",
+      "source": "At renewal in 2021 the insurer and policy terms changed. In particular the renewed policy contained an exclusion for claims relating to \"the sale, purchase, terms of a lease, licence, or tenancy of land or buildings.\"",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E1",
+      "source": "It's made successful claims on that policy.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.1.1",
+      "source": "assessing whether it had reasonable prospects of success - a requirement of both this and E's previous policy",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "the landlord of the property issued a notice on 1 July 2022 seeking to terminate E's lease of the property.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "declineReason",
+      "source": "The insurer turned down the claim as it thought the above exclusion applied.",
+      "where": "What happened"
+    },
+    {
+      "field": "coverSince",
+      "source": "(placeholder) \"It's made successful claims on that policy. At renewal in 2021 the insurer and policy terms changed.\" Cover therefore pre-dates the 2021 renewal; start date not stated, so coverSince is set to the start of the prior annual term (E1 effectiveFrom).",
+      "where": "What I've decided / What happened (added by verifier 1)"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "The 2021 renewal month is not stated: E2 effectiveFrom/agreedOn 2021-07-01 and E1 2020-07-01 are placeholders. If the policy renewed again in 2022 before the claim, agreedOn would be that 2022 renewal (still E2 wording). The date E first took out cover with Xbridge is not stated (only that earlier claims succeeded), so coverSince is omitted. eventOn uses the landlord's 1 July 2022 termination notice (landlord changed locks 14 August 2022). Policyholder is a limited company (vulnerable=false). Claim value not stated; £1,920 legal fees are costs incurred, not the claim amount. Respondent is the broker; the decline was by the insurer."
+}

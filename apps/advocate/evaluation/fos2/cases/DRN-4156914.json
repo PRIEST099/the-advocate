@@ -1,0 +1,100 @@
+{
+  "drn": "DRN-4156914",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4156914.pdf",
+  "product": "Home insurance (Admiral)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-06-01",
+      "label": "Admiral home policy wording, schedule and proposal confirmation issued June 2022",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Section 1: Buildings - 10) Water escaping, What is not covered",
+          "text": "Loss or damage caused while your home is unfurnished or unoccupied."
+        },
+        {
+          "ref": "1.2",
+          "title": "Section 1: Buildings (cont.) - What is not covered",
+          "text": "Unfurnished or unoccupied"
+        },
+        {
+          "ref": "2.1",
+          "title": "Definition - Unoccupied",
+          "text": "When your home has not been lived in by you or any member of your family for longer that the 'Days unoccupied limit' shown in your Home Policy Schedule... Important: if you know that the home is going to be unoccupied for longer than the 'Days unoccupied limit' you must tell us beforehand so you are not left without cover."
+        },
+        {
+          "ref": "3.1",
+          "title": "Home Policy Schedule - Days unoccupied limit",
+          "text": "Paraphrase: the schedule records 60 days against 'Days unoccupied limit' (the Home Proposal Confirmation recorded 'Consecutive days unoccupied 30')."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4156914",
+    "termsKey": "fos-DRN-4156914",
+    "agreedOn": "2022-06-01",
+    "coverSince": "2022-06-01",
+    "periodEnd": "2023-06-01",
+    "eventOn": "2022-12-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "Having reviewed the policy, the property wasn't covered given the period it had been unoccupied; the policy document states the policy doesn't cover unoccupied properties.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "property-unoccupied"
+    ],
+    "evidenceKinds": [
+      "loss-adjuster-report",
+      "occupancy-record"
+    ],
+    "vulnerable": true,
+    "amountMinor": 1100000,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "agreedOn",
+      "source": "Ms R had a home insurance policy with Admiral, taken out in June 2022. Ms R paid the full annual premium, so the policy covered the period to June 2023.",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "in December 2022, there was a leak in the loft of the property which came through the ceiling causing damage to the kitchen and a bedroom.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "Admiral to say they'd reviewed the policy and the property wasn't covered, given the period the property had been unoccupied.",
+      "where": "What happened"
+    },
+    {
+      "field": "citedClauseRef",
+      "source": "Specifically, they refer to Section 1: Buildings (cont.) which states: \"What is not covered Unfurnished or unoccupied\"",
+      "where": "What I've decided"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "The assessor visited and inspected the damage later in December, telling Ms R's daughter about the next steps of the claim process, including producing a report for Admiral.",
+      "where": "What happened"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "They provided a copy of an email (in October 2022) that acknowledged Ms R's passing. It also acknowledged the policy was still in force, but that as the property was unoccupied cover would be restricted",
+      "where": "What I've decided"
+    },
+    {
+      "field": "amountMinor",
+      "source": "they offered £11,000 in settlement of the claim",
+      "where": "What happened"
+    },
+    {
+      "field": "vulnerable",
+      "source": "Ms R moved to a care home for a period of respite care from August 2022 and Admiral were told about the move by her daughter.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Days of month unknown (June 2022 inception, December 2022 leak); periodEnd June 2023 per record. Insurer cited 'Section 1: Buildings (cont.) What is not covered - Unfurnished or unoccupied'; the escape-of-water-specific exclusion (S1-10-NC) is also in the wording. Days unoccupied limit differs between proposal (30) and schedule (60). Vulnerable=true because Admiral had been told of the policyholder's move to care, her death and that the estate (her daughter) was handling the property; the claimant is the estate, so this is a judgement call. amountMinor uses Admiral's withdrawn £11,000 settlement offer as the claim value. A plumber attended but no plumber report is mentioned."
+}

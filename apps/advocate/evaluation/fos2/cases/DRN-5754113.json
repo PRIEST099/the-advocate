@@ -1,0 +1,92 @@
+{
+  "drn": "DRN-5754113",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5754113.pdf",
+  "product": "Travel, annual multi-trip cruise (Holiday Extras)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-01-01",
+      "label": "Older (2022) Silver Cruise policy wording with section 11(4), which the customers say they saw at purchase",
+      "clauses": [
+        {
+          "ref": "11",
+          "title": "Travel delay and abandonment",
+          "text": "Paraphrase of lead-in: the policy covers travel delay, subject to the criteria in the policy terms, if the delay is due to: '1. Adverse weather conditions (but not those defined as a Catastrophe). 2. Strike or Industrial Action. 3. Mechanical breakdown of the Public Transport on which You are booked to travel'."
+        },
+        {
+          "ref": "11.4",
+          "title": "Travel delay and abandonment - cancellation by transport provider",
+          "text": "Cancellation by the transport provider of Your scheduled pre-booked international flight, ferry, train or coach"
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2023-07-21",
+      "label": "Policy version HX-CRUISE-PW-07-21-07-2023 (no section 11(4))",
+      "clauses": [
+        {
+          "ref": "11",
+          "title": "Travel delay and abandonment",
+          "text": "Paraphrase of lead-in: the policy covers travel delay, subject to the criteria in the policy terms, if the delay is due to: '1. Adverse weather conditions (but not those defined as a Catastrophe). 2. Strike or Industrial Action. 3. Mechanical breakdown of the Public Transport on which You are booked to travel'."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5754113",
+    "termsKey": "fos-DRN-5754113",
+    "agreedOn": "2023-10-13",
+    "coverSince": "2023-10-13",
+    "periodEnd": "2024-11-03",
+    "eventOn": "2024-06-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "11",
+    "declineReason": "The insurer, through its claims handler, said the claim wasn't covered under the policy terms (flight delayed then cancelled due to air traffic control issues).",
+    "category": "travel-cancellation",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "agreedOn",
+      "source": "On 13 October 2023 Mrs and Mr N bought a 'Silver Cruise' annual multi-trip travel insurance policy online to start from 4 November 2023.",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "In June 2024 Mrs and Mr N's flight was delayed then cancelled due to air traffic control issues and they claimed on the policy.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "An insurer, through its claims handler, ... said the claim wasn't covered under the policy terms.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E2",
+      "source": "the policy version which applies to that reference is 'HX-CRUISE-PW-07-21-07-2023'.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.E2.11",
+      "source": "'1. Adverse weather conditions (but not those defined as a Catastrophe). 2. Strike or Industrial Action. 3. Mechanical breakdown of the Public Transport on which You are booked to travel'.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.E1.11.4",
+      "source": "'Cancellation by the transport provider of Your scheduled pre-booked international flight, ferry, train or coach' which Mrs and Mr N have seen in older versions of the policy.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.E1",
+      "source": "they recalled seeing that the policy covered flight cancellation by the transport provider under the 'Travel delay and abandonment' section 11(4).",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "E1 is the older archived wording the customers say they saw (links were to 2022 versions); the record does not show they held it under a prior policy, and its exact effective date is unknown (2022-01-01 placeholder). E2 effectiveFrom is the version date 21 July 2023. coverSince = purchase date since the decision describes a purchase, not a renewal; prior Holiday Extras policies are not mentioned. eventOn day in June 2024 unknown (placeholder 2024-06-01). periodEnd inferred from annual cover starting 4 November 2023. The insurer did not cite a section number; section 11 is the clause in dispute. The complaint is against the seller (Holiday Extras), not the insurer. Claim value not stated."
+}

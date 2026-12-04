@@ -1,0 +1,232 @@
+[
+  {
+    "drn": "DRN-5011555",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5011555.pdf",
+    "product": "Motor (Acromas)",
+    "decisionDate": "2024-10-10",
+    "summary": "Theft from the driveway declined under an overnight locked-garage endorsement added at the 12 September 2023 renewal. The customer said he was unaware of it and it was not highlighted; the ombudsman found the renewal documents highlighted it. Not upheld.",
+    "stratum": "A_wording_dispute",
+    "eligible": true
+  },
+  {
+    "drn": "DRN-5449536",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5449536.pdf",
+    "product": "Motorbike (broker BeMoto)",
+    "decisionDate": "2025-06-11",
+    "summary": "At the 2024 renewal the insurer changed and the garage endorsement changed from an extra theft excess to no cover unless the bike was in a locked building. The theft claim was declined. Complaint against the broker for not highlighting the change; not upheld.",
+    "stratum": "A_wording_dispute",
+    "eligible": true
+  },
+  {
+    "drn": "DRN-4298620",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4298620.pdf",
+    "product": "Home buildings, vacant property (broker Saga)",
+    "decisionDate": "2023-08-17",
+    "summary": "At the January 2023 renewal (new insurer) a 'Vacant property' endorsement limited cover to fire and similar perils. The escape of water claim was declined. The executor assumed the endorsements matched the 2022 policy; the ombudsman found the renewal letters made it clear. Not upheld.",
+    "stratum": "A_wording_dispute",
+    "eligible": true
+  },
+  {
+    "drn": "DRN-4324280",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4324280.pdf",
+    "product": "Legal expenses (small business, broker Xbridge/Simply Business)",
+    "decisionDate": "2023-10-10",
+    "summary": "At the 2021 renewal the insurer and terms changed, adding an exclusion for disputes about 'the sale, purchase, terms of a lease, licence, or tenancy'. A 2022 landlord dispute claim was declined. The broker admitted it had not highlighted the change. Upheld.",
+    "stratum": "A_wording_dispute",
+    "eligible": true
+  },
+  {
+    "drn": "DRN-6205438",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6205438.pdf",
+    "product": "Lifetime pet (Covea)",
+    "decisionDate": "2026-05-08",
+    "summary": "An umbilical hernia exclusion was introduced at the 2023 renewal of a lifetime policy. The claim was declined under it. The renewal change notice was clear, but the change was unfair for a lifetime promise. Upheld (PDF says upheld; the database tag says not upheld).",
+    "stratum": "A_wording_dispute",
+    "eligible": true
+  },
+  {
+    "drn": "DRN-5754113",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5754113.pdf",
+    "product": "Travel, annual multi-trip cruise (Holiday Extras)",
+    "decisionDate": "2025-08-29",
+    "summary": "A flight delay/cancellation claim was declined under section 11(4). The customers said the wording was changed after purchase and older versions were online. The ombudsman found policy version HX-CRUISE-PW-07-21-07-2023 applied. Not upheld.",
+    "stratum": "A_wording_dispute",
+    "eligible": true
+  },
+  {
+    "drn": "DRN-4741680",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4741680.pdf",
+    "product": "Travel via packaged bank account (Aviva)",
+    "decisionDate": "2024-04-15",
+    "summary": "A missed connection after an immigration delay was declined under Section H (Missed International Departure). The customer relied on a 04/18 version of the terms; the ombudsman found no cover under either version. Not upheld.",
+    "stratum": "A_wording_dispute",
+    "eligible": true
+  },
+  {
+    "drn": "DRN-3179652",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3179652.pdf",
+    "product": "Travel, annual (Great Lakes)",
+    "decisionDate": "2021-11-24",
+    "summary": "A Covid cancellation claim was declined under the 'prohibitive regulations' exclusion. The ombudsman confirmed that the September 2018 terms version was the one in force for the June 2019 policy. Not upheld.",
+    "stratum": "A_wording_dispute",
+    "eligible": true
+  },
+  {
+    "drn": "DRN-6384699",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6384699.pdf",
+    "product": "Motorbike (Tradex)",
+    "decisionDate": "2026-10-16",
+    "summary": "Theft claim declined because the storage/garaging endorsement set at inception was not met (bike kept in a communal area). The endorsement was found clear and highlighted. Upheld only to the extent of Tradex's existing £314 offer.",
+    "stratum": "B_control_term_applied",
+    "eligible": true,
+    "whyNot": "Meets criteria but is stratum B (endorsement in place since inception, applied as written)."
+  },
+  {
+    "drn": "DRN-5755399",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5755399.pdf",
+    "product": "Legal expenses add-on to buildings policy (RSA)",
+    "decisionDate": "2025-08-15",
+    "summary": "An employment claim against the policyholder's employer was refused under an exclusion present since the 2021 sale. The customer said it should have been highlighted at sale and at renewals. The 2021 policy was a new policy, not a renewal of earlier cover. Not upheld.",
+    "stratum": "B_control_term_applied",
+    "eligible": true,
+    "whyNot": "Meets criteria but is stratum B (exclusion unchanged since sale; the dispute is about highlighting)."
+  },
+  {
+    "drn": "DRN-3185346",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3185346.pdf",
+    "product": "Second home (broker BHIB)",
+    "decisionDate": "2021-12-09",
+    "summary": "An escape of water claim was declined under an unoccupancy exclusion present since the 2016 sale; complaint of mis-sale. Not upheld.",
+    "stratum": "B_control_term_applied",
+    "eligible": true,
+    "whyNot": "Stratum B (term unchanged since sale)."
+  },
+  {
+    "drn": "DRN-4156914",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4156914.pdf",
+    "product": "Home (Admiral)",
+    "decisionDate": "2023-06-27",
+    "summary": "An escape of water claim was declined because the home was unoccupied while the policyholder was in respite care. Upheld only for £300 compensation.",
+    "stratum": "B_control_term_applied",
+    "eligible": true,
+    "whyNot": "Stratum B (unoccupancy term applied as written)."
+  },
+  {
+    "drn": "DRN-3948169",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3948169.pdf",
+    "product": "Motor (Chubb)",
+    "decisionDate": "2023-03-20",
+    "summary": "Theft of two cars declined under tracking-device endorsements. Upheld in part.",
+    "stratum": "B_control_term_applied",
+    "eligible": true,
+    "whyNot": "Stratum B."
+  },
+  {
+    "drn": "DRN-4290275",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4290275.pdf",
+    "product": "Motor (UKI)",
+    "decisionDate": "2023-09-26",
+    "summary": "A car theft claim was declined because the tracker subscription had lapsed, breaching the tracker endorsement in place since the car was added. Not upheld.",
+    "stratum": "B_control_term_applied",
+    "eligible": true,
+    "whyNot": "Stratum B."
+  },
+  {
+    "drn": "DRN-6228885",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6228885.pdf",
+    "product": "Home contents (Admiral)",
+    "decisionDate": "2026-04-01",
+    "summary": "A stolen watch settlement was capped at its specified sum insured. Not upheld.",
+    "stratum": "B_control_term_applied",
+    "eligible": true,
+    "whyNot": "Stratum B."
+  },
+  {
+    "drn": "DRN-4585283",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4585283.pdf",
+    "product": "Home buildings (escape of water, leaking toilet)",
+    "decisionDate": "2024-04-08 (reply-by date)",
+    "stratum": "B_control_term_applied",
+    "eligible": true,
+    "summary": "Tesco Underwriting declined the leaking-toilet claim under the escape-of-water exclusion for loss that 'happens gradually over a period of time' and the general exclusion for failing to deal with damage. The ombudsman found the decline fair. The decision only endorses Tesco's existing £200 service offer, so the decline stands."
+  },
+  {
+    "drn": "DRN-4887722",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4887722.pdf",
+    "product": "Unoccupied property buildings (Lloyd's syndicate)",
+    "decisionDate": "2024-07-03",
+    "summary": "Subsidence claim declined after a CIDRA misrepresentation finding; the insurer retrospectively applied the ORW0023 tree damage exclusion endorsement. Not upheld.",
+    "stratum": "C_other_reason",
+    "eligible": true,
+    "whyNot": "Meets criteria (1)-(5) but is stratum C (misrepresentation), not a wording-edition dispute."
+  },
+  {
+    "drn": "DRN1904494",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN1904494.pdf",
+    "product": "Home buildings/contents (Ageas)",
+    "decisionDate": "2019-06-25",
+    "summary": "Chimney fire claim reduced by a gradual deterioration/maintenance exclusion, and the policy was not renewed mid-claim. Upheld in part.",
+    "stratum": "C_other_reason",
+    "eligible": true,
+    "whyNot": "Stratum C (claim handling and wear and tear), not a wording dispute."
+  },
+  {
+    "drn": "DRN-3102300",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3102300.pdf",
+    "product": "Pet (Pinnacle)",
+    "decisionDate": "2021-12-20",
+    "summary": "A retrospective hind-leg exclusion was added for undisclosed history and the claim was declined. Not upheld.",
+    "stratum": "C_other_reason",
+    "eligible": true,
+    "whyNot": "Stratum C (misrepresentation and retrospective exclusion)."
+  },
+  {
+    "drn": "DRN-5266576",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5266576.pdf",
+    "product": "Home (AXA)",
+    "decisionDate": "2025-02-12",
+    "summary": "An escape of water claim was declined after a renewal misrepresentation about renovation works; retrospective endorsements were applied. Upheld.",
+    "stratum": "C_other_reason",
+    "eligible": true,
+    "whyNot": "Stratum C (misrepresentation)."
+  },
+  {
+    "drn": "DRN-2690918",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-2690918.pdf",
+    "product": "Home (Aviva)",
+    "decisionDate": "2021-04-22",
+    "summary": "A subsidence claim was declined because the cracks were historic. Upheld.",
+    "stratum": "C_other_reason",
+    "eligible": true,
+    "whyNot": "Stratum C (cause dispute)."
+  },
+  {
+    "drn": "DRN-4383981",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4383981.pdf",
+    "product": "Buildings, flat block (SAGIC)",
+    "decisionDate": "2023-10-06",
+    "summary": "A subsidence claim was declined for late notification and alleged misrepresentation, and renewal was refused or offered on different terms. Upheld.",
+    "stratum": "C_other_reason",
+    "eligible": true,
+    "whyNot": "Stratum C."
+  },
+  {
+    "drn": "DRN-2903472",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-2903472.pdf",
+    "product": "Home contents (Ageas)",
+    "decisionDate": "2021-06-30",
+    "summary": "A jewellery theft claim was refused for non-disclosure of changed circumstances at the 2018 renewal. Upheld in part.",
+    "stratum": "C_other_reason",
+    "eligible": true,
+    "whyNot": "Stratum C (misrepresentation)."
+  },
+  {
+    "drn": "DRN-5036502",
+    "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5036502.pdf",
+    "product": "Home buildings (HDI Global Specialty SE)",
+    "decisionDate": "2024-11-15",
+    "summary": "Escape of water from a failed bath washer led to rot in the joists. HDI declined under the gradual damage and wet/dry rot exclusions. The ombudsman upheld: the customer could not have known about the hidden damage and had made no earlier joist repairs, so it was unfair to apply the rot or gradual exclusion. HDI must reconsider the claim without them and pay £350.",
+    "stratum": "C_other_reason",
+    "eligible": true
+  }
+]

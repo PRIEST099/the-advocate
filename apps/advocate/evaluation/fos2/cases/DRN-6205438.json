@@ -1,0 +1,81 @@
+{
+  "drn": "DRN-6205438",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6205438.pdf",
+  "product": "Lifetime pet (Covea)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-06-01",
+      "label": "Lifetime pet policy wording held before the 2023 renewal (no umbilical hernia exclusion)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Lifetime cover",
+          "text": "Paraphrase: lifetime policy offering cover for the pet's conditions provided the policy is renewed each year."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2023-06-01",
+      "label": "Wording from the 2023 renewal (Notice to Policyholder table of changes) adding umbilical hernia exclusion",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Lifetime cover",
+          "text": "Paraphrase: lifetime policy offering cover for the pet's conditions provided the policy is renewed each year."
+        },
+        {
+          "ref": "2.1",
+          "title": "Umbilical hernia exclusion",
+          "text": "Any treatment or complementary treatment for an umbilical hernia and/or any complications associated with an umbilical hernia"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-6205438",
+    "termsKey": "fos-DRN-6205438",
+    "agreedOn": "2023-06-01",
+    "coverSince": "2022-06-01",
+    "eventOn": "2023-12-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "2.1",
+    "declineReason": "Claim turned down under the policy exclusion for any treatment or complementary treatment for an umbilical hernia and/or any complications associated with an umbilical hernia.",
+    "category": "pet",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions.E2",
+      "source": "Miss M is unhappy about the changes made to her Covea lifetime policy during her 2023 renewal.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.E2.2.1",
+      "source": "Covea also added a new exclusion to Miss M's cover for: \"Any treatment or complementary treatment for an umbilical hernia and/or any complications associated with an umbilical hernia\".",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.1.1",
+      "source": "Miss M's policy is a lifetime policy which means that Covea offered her the promise of cover for her pet's conditions provided she renews each year.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "declineReason",
+      "source": "her claim was turned down as a result of the application of the policy exclusion.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "coverSince",
+      "source": "(placeholder) \"the changes made to her Covea lifetime policy during her 2023 renewal\" and \"at the time she first purchased the policy\": cover pre-dates the 2023 renewal; purchase date not stated, so coverSince is set to the start of the prior annual term (E1 effectiveFrom).",
+      "where": "What I've decided / What happened (added by verifier 1)"
+    }
+  ],
+  "encodingConfidence": "low",
+  "ambiguities": "The decision omits the factual background: renewal month, first purchase date, claim date and amount are all unknown. E1 2022-06-01, E2/agreedOn 2023-06-01 and eventOn 2023-12-01 are placeholders; the claim may have fallen in a later policy year (still E2 wording). The record says she first bought the policy before 2023 but gives no date, so coverSince is omitted. A pre-existing/congenital argument was raised by Covea only later, not at decline time, so it is not encoded. No clinical notes or vet evidence were in the record, so evidenceKinds is empty."
+}

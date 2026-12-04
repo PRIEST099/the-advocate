@@ -1,0 +1,81 @@
+{
+  "drn": "DRN-5449536",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5449536.pdf",
+  "product": "Motorbike (broker BeMoto)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-05-01",
+      "label": "Previous insurer's wording held before the May 2024 renewal ('Garaged Over Night' extra-excess endorsement)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Garaged Over Night",
+          "text": "Your Motorcycle must be kept in a locked building between the hours of 1pm and 6am whilst at Your normal place of residence. lf, at the time of any claim under Section 2, Your Motorcycle is not kept in a locked building when at Your normal place of residence between the hours stated, You will pay the first £250 towards each claim caused by fire, explosion, theft or attempted theft. This £250 applies on top of any other amount that You may have to pay towards each claim."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2024-05-01",
+      "label": "New insurer's wording from the May 2024 renewal ('CMC - Garaging Requirement (Loss/Damage Excluded)')",
+      "clauses": [
+        {
+          "ref": "2.1",
+          "title": "CMC - Garaging Requirement (Loss/Damage Excluded)",
+          "text": "Notwithstanding anything herein to the contrary it is agreed that the insurer will not pay for any claim for loss of or damage to your motorcycle when it is parked at the lnsured's place of residence and/or the declared garaging address unless your motorcycle is kept in a properly constructed and locked building as detailed to and agreed by the insurer"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5449536",
+    "termsKey": "fos-DRN-5449536",
+    "agreedOn": "2024-05-01",
+    "coverSince": "2020-05-01",
+    "eventOn": "2024-06-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "2.1",
+    "declineReason": "The insurer rejected Mr L's claim as it applied a garage endorsement.",
+    "category": "motor",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "coverSince",
+      "source": "Mr L bought a motorbike insurance policy in 2020 through a broker BeMoto which he renewed in subsequent years.",
+      "where": "What happened"
+    },
+    {
+      "field": "agreedOn",
+      "source": "There's no dispute that there was a change in insurer at the time of Mr L's renewal in May 2024. And there was a change to the garage endorsement.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.E1.1.1",
+      "source": "The previous insurer's garage endorsement read: \"Garaged Over Night ...\"",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.E2.2.1",
+      "source": "At renewal in 2024, the garage endorsement under a different insurer read: \"CMC - Garaging Requirement (Loss/Damage Excluded) ...\"",
+      "where": "What I've decided"
+    },
+    {
+      "field": "eventOn",
+      "source": "In 2024, Mr L reported the theft of his motorbike from his driveway in the early morning.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "The insurer rejected Mr L's claim as it applied a garage endorsement.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Exact dates are not given: renewal is 'May 2024' (day unknown, encoded 2024-05-01); coverSince is 'in 2020' through the broker (encoded 2020-05-01, assuming the May anniversary), and that was with the broker, not the new 2024 insurer; the theft date is only 'in 2024' after the renewal (eventOn 2024-06-01 is a placeholder). E1 effectiveFrom 2023-05-01 is the prior annual term; how long the previous insurer's wording applied is unknown. E1 text says '1pm' (verbatim, probably a typo for 11pm). The respondent is the broker, not the insurer; the decline itself was by the insurer. Category could be 'theft'. Claim value not stated."
+}

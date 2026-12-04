@@ -1,0 +1,74 @@
+{
+  "drn": "DRN-3179652",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3179652.pdf",
+  "product": "Annual travel insurance (Great Lakes Insurance SE)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2018-09-01",
+      "label": "Policy terms and conditions dated September 2018",
+      "clauses": [
+        {
+          "ref": "1.2",
+          "title": "Section A - Cancellation or Curtailment, What is not covered (p)",
+          "text": "prohibitive regulations by the government of any country, or delay or amendment of the booked Trip due to government action..."
+        },
+        {
+          "ref": "1.1",
+          "title": "Section A - Cancellation or Curtailment, insured reasons",
+          "text": "Paraphrase: pays non-refundable costs not used because of inability to travel due to listed reasons only: unforeseen illness, injury or death of the insured, a close relative or travelling/staying companion; abandoning the trip after cancellation or 12+ hour delay of the outward international departure due to strike, adverse weather or mechanical breakdown/accident; jury service or witness summons; redundancy; home made uninhabitable or business premises unusable up to 7 days before the trip; compulsory quarantine; cancellation of agreed leave for emergency services or armed forces."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-3179652",
+    "termsKey": "fos-DRN-3179652",
+    "agreedOn": "2019-06-01",
+    "coverSince": "2019-06-01",
+    "eventOn": "2020-03-23",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "The reason for the cancellation wasn't covered under the policy terms, and the policy excluded claims arising from 'prohibitive regulations by the government of any country' (initially declined because the FCDO hadn't advised against travel to the destination at the departure date).",
+    "category": "travel-cancellation",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "agreedOn",
+      "source": "The policy started in June 2019",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E1",
+      "source": "Great Lakes has provided policy terms and conditions dated September 2018, which it says are the ones applicable to Mrs E's claim.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "declineReason",
+      "source": "Great Lakes considered the claim again and said the reason for the cancellation of Mrs E's holiday wasn't covered under the terms and conditions of her policy. Great Lakes said Mrs E's policy also excluded claims arising from 'prohibitive regulations by the government of any country'.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "Great Lakes initially said Mrs E's claim wasn't covered under her policy because the FCDO hadn't advised against travel to P at the time Mrs E was due to depart on her trip.",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "On 23 March 2020, the FCDO advised all British tourists who were abroad to return to the UK and the UK government announced wide-ranging restrictions on movement",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E1.1.2",
+      "source": "p) prohibitive regulations by the government of any country, or delay or amendment of the booked Trip due to government action",
+      "where": "Provisional decision extract"
+    }
+  ],
+  "encodingConfidence": "high",
+  "ambiguities": "Day of June 2019 start unknown (used 01). eventOn chosen as the 23 March 2020 lockdown announcement, which the insurer said caused the cancellation; alternatives are 18 March 2020 (accommodation closed) or 24 March 2020 (flight cancelled); trip due 1 April 2020. Final response with the relied-on exclusion dated 5 June 2020. The customer questioned whether the exclusion was added later; the record shows only the September 2018 terms, which pre-date purchase, so one edition. Claim amount (non-refundable management fees) not stated. periodEnd omitted (annual, presumably June 2020)."
+}

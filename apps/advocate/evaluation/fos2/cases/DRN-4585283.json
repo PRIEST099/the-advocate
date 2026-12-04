@@ -1,0 +1,86 @@
+{
+  "drn": "DRN-4585283",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4585283.pdf",
+  "product": "Home buildings (Tesco Underwriting Limited), escape of water from leaking toilet",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-01-01",
+      "label": "Home insurance terms and conditions in force at the mid-2023 claim",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water or oil - insured peril and gradual-loss exclusion",
+          "text": "Water or oil escaping from any fixed domestic water or heating installation, including underground drains and pipes or from any domestic appliance. [Not covered:] loss or damage that happens gradually over a period of time."
+        },
+        {
+          "ref": "1.2",
+          "title": "General exclusion - failure to deal with existing damage",
+          "text": "loss or damage that would not have arisen if there had not been a failure to deal with existing damage that would have been noticeable, you were aware of and/or where there has been an unreasonable delay in starting to deal with the damage."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4585283",
+    "termsKey": "fos-DRN-4585283",
+    "agreedOn": "2023-01-01",
+    "eventOn": "2023-06-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The surveyor advised the damage to the property was consistent with gradual loss that had happened over a period of time, which is excluded under the policy; Tesco also referred to the general exclusion for failure to deal with existing noticeable damage.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "leak-gradual",
+      "poor-maintenance"
+    ],
+    "evidenceKinds": [
+      "plumber-report",
+      "photo",
+      "surveyor-report",
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[0]",
+      "source": "excludes loss or damage “that happens gradually over a period of time”. This wording is found next to the insured peril of “Water or oil escaping from any fixed domestic water or heating installation",
+      "where": "What I've decided; peril and exclusion phrase verbatim, joined by the encoder"
+    },
+    {
+      "field": "editions[0].clauses[1]",
+      "source": "“loss or damage that would not have arisen if there had not been a failure to deal with existing damage that would have been noticeable",
+      "where": "What I've decided; verbatim"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "It said the surveyor had advised that the damage to their property was consistent with gradual loss that had happened over a period of time, and this was excluded under the terms of the policy.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.assertedFacts",
+      "source": "“The damage at your property is consistent with age related wear and tear and gradual deterioration as such is declined under the general exclusions page of your policy documents.”",
+      "where": "surveyor's report as quoted"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "Mr and Mrs S provided confirmation of the cause from a plumber, an estimate of the cost of repairs and some photographs of the damage.",
+      "where": "What happened; repair estimate encoded as 'other'"
+    },
+    {
+      "field": "facts.eventOn",
+      "source": "In mid-2023, Mr and Mrs S made a claim under their home insurance policy for damage caused by a leaking toilet.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): EOW-1->1.1, GE-1->1.2. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "high",
+  "ambiguities": "Policy start/renewal date not stated (agreedOn 2023-01-01 placeholder); claim date 'mid-2023' encoded 2023-06-01. The peril and its gradual-loss exclusion are quoted as fragments, joined in one clause. The surveyor also cited 'age related wear and tear', and Tesco relied on the failure-to-deal-with-damage exclusion, encoded as 'poor-maintenance' alongside 'leak-gradual'. The customers were away on a week's holiday when the damage became apparent, but unoccupancy is not asserted by the insurer. Repair estimate amount not stated (amountMinor 0)."
+}

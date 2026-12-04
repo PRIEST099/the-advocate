@@ -1,0 +1,115 @@
+{
+  "drn": "DRN-4383981",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4383981.pdf",
+  "product": "Buildings, flat block (SAGIC)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2021-07-08",
+      "label": "SAGIC buildings policy for the block (policyholder: right-to-manage company), 2021 renewal",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Insured Event 4 - Subsidence",
+          "text": "Subsidence or heave of the site beneath the buildings or Landslip causing the buildings or part of it to collapse"
+        },
+        {
+          "ref": "1.2",
+          "title": "Claims Procedures paragraph 2 - notification",
+          "text": "[The claim must be reported to us] as soon as practicable and in any event within 31 days of the occurrence"
+        },
+        {
+          "ref": "1.3",
+          "title": "Claims Procedures paragraph 5 - supporting evidence",
+          "text": "At your expense provide us with estimates, proof of ownership and/or value to support your claim"
+        },
+        {
+          "ref": "1.4",
+          "title": "General Exclusion 8 - Existing damage",
+          "text": "EXISTING DAMAGE Any loss or damage occurring before the cover by this Policy commences"
+        },
+        {
+          "ref": "1.5",
+          "title": "General Condition 3 - Claims",
+          "text": "In the event of a claim you must follow as far as is practicable the CLAIMS PROCEDURES set out on page 14. Failure to do so may result in your claim being rejected or reduced or we may cancel your Policy from the start of the current period of insurance"
+        },
+        {
+          "ref": "1.6",
+          "title": "General Condition 5 - Duty of Care",
+          "text": "You must (a) do all that is reasonably possible to: (i) protect the property insured; (ii) prevent, or reduce the extent of, damage; (iii) prevent accidents or bodily injury; (b) keep any property insured under this Policy in good condition; (c) carry out internal and external inspections of the buildings at least every 3 months and maintain a log of those inspection and retain that log for at least 24 months."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4383981",
+    "termsKey": "fos-DRN-4383981",
+    "agreedOn": "2021-07-08",
+    "eventOn": "2021-09-23",
+    "periodEnd": "2022-07-07",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "The damage has been visible since the pre-purchase survey (2012), especially the flooring, and pre-dates the inception of the policy; the deterioration had been occurring over a significant period of time known to the owner and her tenant; the claim was not reported as soon as possible / within 31 days; the property was not kept in good condition; and a misrepresentation was suggested.",
+    "category": "subsidence",
+    "assertedFacts": [
+      "poor-maintenance"
+    ],
+    "evidenceKinds": [
+      "surveyor-report",
+      "loss-adjuster-report",
+      "photo"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "declineReason",
+      "source": "the information it had gathered demonstrated that the damage has been visible since the pre-purchase survey, especially in relation to the flooring",
+      "where": "What happened (final response letter)"
+    },
+    {
+      "field": "citedClauseRef",
+      "source": "The FRL also quoted the policy wording requiring a claim to be reported as soon as possible, and the related exclusions",
+      "where": "What happened"
+    },
+    {
+      "field": "citedClauseRef",
+      "source": "SAGIC has relied on paragraphs 2 and 5 of the Claims Procedures, General Exclusion 8 and General Conditions 3, and 5",
+      "where": "What I've provisionally decided"
+    },
+    {
+      "field": "assertedFacts",
+      "source": "SAGIC says Miss S didn't prevent or reduce the extent of the damage or keep the property in good condition.",
+      "where": "General Conditions 3 and 5"
+    },
+    {
+      "field": "eventOn",
+      "source": "The builder came to the property on 23 September 2021",
+      "where": "Claims Procedures paragraph 2"
+    },
+    {
+      "field": "agreedOn",
+      "source": "SAGIC also said it would extend the policy for 60 days beyond renewal to 6 September 2022.",
+      "where": "What happened (renewal derived as about 8 July; DERIVED)"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "S issued their report on 11 February 2022 ... C issued a report to SAGIC in early April 2022",
+      "where": "Is the damage covered (photos included in structural report)"
+    },
+    {
+      "field": "notification",
+      "source": "it was in fact notified to SAGIC in early January 2022",
+      "where": "Date of notification of the claim"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): IE4->1.1, CP2->1.2, CP5->1.3, GE8->1.4, GC3->1.5, GC5->1.6. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Multiple grounds cited (CP2, CP5, GE8, GC3, GC5 plus misrepresentation); CP2 chosen as primary since the FRL quoted the notification wording, but GE8 (existing damage) is equally central. Renewal date derived from '60 days beyond renewal to 6 September 2022' (approx 8 July); inception date unknown so coverSince omitted. eventOn is the builder visit that flagged subsidence (gradual damage, sunken floors noticed summer 2021); claim notified 9 January 2022, declined 2 September 2022. Renewal later offered without subsidence cover - post-claim, not an edition the claim was agreed under. Policyholder is a right-to-manage company though complainants are flat owners. Amount not stated."
+}

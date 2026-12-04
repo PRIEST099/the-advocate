@@ -1,0 +1,86 @@
+{
+  "drn": "DRN-6228885",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6228885.pdf",
+  "product": "Home contents with specified item (Admiral Insurance (Gibraltar) Limited)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-01-01",
+      "label": "Home policy book and Home Policy Schedule (watch specified at £21,900), same wording on renewal documentation",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "High-risk items",
+          "text": "Any high-risk item or collection valued at more than the ‘Unspecified item limit’ must be shown on your Home Policy Schedule as a specified item. We will not pay more than the ‘Unspecified item limit’ for any single high-risk item or collection not shown on your Home Policy Schedule. Please contact us if you need to add a specified item to your Home Policy Schedule."
+        },
+        {
+          "ref": "1.2",
+          "title": "Home Policy Schedule - specified items (watch £21,900)",
+          "text": "…Any value shown here is the maximum amount that we will pay for a claim. Please ensure that you check the value of each specified item as we do not automatically increase it in line with inflation."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-6228885",
+    "termsKey": "fos-DRN-6228885",
+    "agreedOn": "2025-01-01",
+    "coverSince": "2023-01-01",
+    "eventOn": "2025-07-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "Admiral would not pay more than the amount specified in the schedule (£21,900, less excess) although it valued the watch at £26,400; it did not automatically increase valuations each year with inflation and the responsibility to ensure the value was accurate was with the policyholder.",
+    "category": "theft",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "other"
+    ],
+    "amountMinor": 2640000,
+    "vulnerable": false,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[0]",
+      "source": "Under the heading “High-risk items” the policy says:",
+      "where": "Admiral's settlement; clause quoted verbatim"
+    },
+    {
+      "field": "editions[0].clauses[1]",
+      "source": "Any value shown here is the maximum amount that we will pay for a claim.",
+      "where": "Admiral's settlement; schedule wording quoted verbatim"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "But it said it would not pay more than the amount specified in the schedule – £21,900 (minus the excess).",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.coverSince",
+      "source": "He’d relied upon expert opinion when setting up the policy in 2023.",
+      "where": "What happened; month not stated"
+    },
+    {
+      "field": "facts.agreedOn",
+      "source": "Admiral had failed to prompt him to review or update his valuation at renewal.",
+      "where": "What happened; renewal date not stated"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "I’ve also been given evidence from September 2025 that shows that Admiral’s valuation specialist considered the watch to be valued at £26,400.",
+      "where": "Company A's valuation; valuations encoded as 'other'"
+    },
+    {
+      "field": "facts.amountMinor",
+      "source": "Admiral accepted a claim and valued the watch at £26,400.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): HR-1->1.1, SCH-SI->1.2. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "This is a settlement cap, not an outright decline: the claim was accepted but limited to the £21,900 specified sum (plus a later £2,000 for the bezel as a separate unspecified item). Dates: policy set up in 2023 (month unknown), Company A valuation January 2024, at least one renewal; the theft date is not stated (Admiral's valuation is from September 2025, retraction late October 2025), so agreedOn 2025-01-01 and eventOn 2025-07-01 are placeholders. Nothing indicates the wording changed at renewal, so one edition. amountMinor uses Admiral's own £26,400 valuation; the shortfall Mr J sought was £4,500. No police report is mentioned."
+}

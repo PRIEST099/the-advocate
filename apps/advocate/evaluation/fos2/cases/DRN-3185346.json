@@ -1,0 +1,87 @@
+{
+  "drn": "DRN-3185346",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3185346.pdf",
+  "product": "Second home insurance arranged via broker BHIB",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2016-10-01",
+      "label": "Second home policy wording sold October 2016 (renewed October 2017 on same basis)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water - unoccupancy exclusion",
+          "text": "Paraphrase: loss or damage to the property by escape of water isn't covered when the home hasn't been lived in for more than 60 consecutive days."
+        },
+        {
+          "ref": "1.2",
+          "title": "Definition - Unoccupied",
+          "text": "not lived in by you or your family and friends for more than 60 consecutive days"
+        },
+        {
+          "ref": "2.1",
+          "title": "Statement of Fact - statement 9",
+          "text": "Your home is not left unoccupied for more than 60 consecutive days"
+        },
+        {
+          "ref": "1.3",
+          "title": "Minimum temperature condition",
+          "text": "Paraphrase: the property must be maintained at a temperature of 13 degrees centigrade if unoccupied for 14 consecutive days or more between October and March inclusive."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-3185346",
+    "termsKey": "fos-DRN-3185346",
+    "agreedOn": "2017-10-01",
+    "coverSince": "2016-10-01",
+    "periodEnd": "2018-09-30",
+    "eventOn": "2018-03-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "Loss or damage to the property isn't covered when the home hasn't been lived in for more than 60 consecutive days (unoccupancy exclusion); the second home was unoccupied at the time of the escape of water.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "property-unoccupied"
+    ],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "coverSince",
+      "source": "In October 2016 Mr and Mrs S arranged a home insurance policy for their second home through their broker BHIB.",
+      "where": "What happened"
+    },
+    {
+      "field": "agreedOn",
+      "source": "The policy renewed in October 2017 with the renewal pack being sent to Mr and Mrs S about a month before.",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "In March 2018 there was an escape of water at Mr and Mrs S's second home whilst it was unoccupied.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "the insurer declined it by relying on the unoccupancy exclusion it contained (that loss or damage to the property isn't covered when the home hasn't been lived in for more than 60 consecutive days)",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E1.1.2",
+      "source": "The policy does define what it means by 'unoccupied', namely 'not lived in by you or your family and friends for more than 60 consecutive days'.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.E1.2.1",
+      "source": "statement 9: \"Your home is not left unoccupied for more than 60 consecutive days\".",
+      "where": "What I've decided"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "The complaint is against the broker (mis-sale), not the insurer who declined; the decline facts are taken from the narrative. Exclusion clause text is paraphrased from the decision; only the definition and Statement of Fact item are quoted. Days of month unknown (October 2016 sale, October 2017 renewal, March 2018 loss); periodEnd approximated. The record says the documentation at sale and renewal was the same pack, so one edition. Customers said the property was regularly checked by them and friends/neighbours; the insurer's position is that it was unoccupied. No evidence types or amount stated."
+}

@@ -1,0 +1,92 @@
+{
+  "drn": "DRN-3102300",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3102300.pdf",
+  "product": "Pet (Pinnacle)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2020-06-01",
+      "label": "Pet policy as taken out (no hind-leg exclusion)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Important - Please Read (declaration of no prior signs/symptoms)",
+          "text": "At application you confirmed that [the dog] has not had any sign or symptom of injury or illness, or been unwell, either now or at any time in the past. If this changes before the actual start date please contact us ... so that we can review your policy and let you know as soon as possible if there are any conditions for which [the dog] will not be covered."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2021-04-01",
+      "label": "Policy after Pinnacle retrospectively added a hind-leg exclusion at claim stage (insurer treats it as applying from inception under CIDRA)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Important - Please Read (declaration of no prior signs/symptoms)",
+          "text": "At application you confirmed that [the dog] has not had any sign or symptom of injury or illness, or been unwell, either now or at any time in the past. If this changes before the actual start date please contact us ... so that we can review your policy and let you know as soon as possible if there are any conditions for which [the dog] will not be covered."
+        },
+        {
+          "ref": "1.2",
+          "title": "Retrospective exclusion - hind leg conditions",
+          "text": "Paraphrase: no cover for any condition affecting the dog's hind legs (exclusion applied retrospectively because previous hind leg issues were not declared at inception)."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-3102300",
+    "termsKey": "fos-DRN-3102300",
+    "agreedOn": "2020-06-01",
+    "eventOn": "2021-03-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "1.2",
+    "declineReason": "Pinnacle applied a retrospective exclusion for hind leg conditions because the dog's previous hind leg issues hadn't been declared when the policy was taken out; it wouldn't have provided cover for that condition had it known about the medical history, so the claim fell under the exclusion.",
+    "category": "pet",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "citedClauseRef",
+      "source": "So, Pinnacle applied a retrospective exclusion for hind leg conditions and declined the claim.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "Pinnacle said it had correctly added the exclusion because it wouldn't have provided cover for that condition had it known about the medical history.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions",
+      "source": "Pinnacle has said it would have applied an exclusion from the outset had it known about the previous hind leg issues.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "When Mrs P made a claim for her dog's hind leg issue, Pinnacle checked the dog's medical records and this showed two previous issues with his hind legs.",
+      "where": "What I've decided (vet medical records -> other)"
+    },
+    {
+      "field": "agreedOn/eventOn/E2.effectiveFrom",
+      "source": "ESTIMATED - the decision gives no dates; final decision response deadline 17 January 2022",
+      "where": "My final decision"
+    },
+    {
+      "field": "END-HL.text",
+      "source": "paraphrase - exclusion wording not quoted in the decision",
+      "where": "n/a"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): IMP-1->1.1, END-HL->1.2. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "low",
+  "ambiguities": "No dates in the decision: inception, claim and the date the exclusion was added are all estimates (claim assumed 2021, decision Dec 2021). E2 is a retrospective CIDRA endorsement added at claim stage, not a renewal change; the insurer treats it as effective from inception. Exclusion wording paraphrased. Claim amount not stated."
+}

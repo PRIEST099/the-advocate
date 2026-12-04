@@ -1,0 +1,83 @@
+{
+  "drn": "DRN-2690918",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-2690918.pdf",
+  "product": "Home (Aviva)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2016-05-01",
+      "label": "Aviva home policy (renewed annually since May 2016, increased subsidence excess)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Subsidence (insured event)",
+          "text": "Paraphrase: the policy covers damage to the buildings caused by subsidence, subject to an increased subsidence excess (wording not quoted)."
+        },
+        {
+          "ref": "1.2",
+          "title": "Damage occurring before the policy started",
+          "text": "Paraphrase: no cover for damage that occurred before the start of the policy (Aviva said the damage had 'all occurred long before the inception of the Policy'; clause wording not quoted)."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-2690918",
+    "termsKey": "fos-DRN-2690918",
+    "agreedOn": "2019-05-01",
+    "coverSince": "2016-05-01",
+    "eventOn": "2020-01-15",
+    "periodEnd": "2020-04-30",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "The cracking damage was not the result of either recent or progressive subsidence movement; the cracks were historic and had been monitored previously, the damage had all occurred long before the inception of the policy, and no other insured event was found.",
+    "category": "subsidence",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "loss-adjuster-report",
+      "surveyor-report"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "coverSince",
+      "source": "The policy has been in force and renewed annually since May 2016.",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "In January 2020, they notified Aviva of some damage to their property caused by cracking to the walls and tiles.",
+      "where": "What happened (day estimated)"
+    },
+    {
+      "field": "declineReason",
+      "source": "It said the cracks were historic and had been monitored previously.",
+      "where": "What happened"
+    },
+    {
+      "field": "citedClauseRef",
+      "source": "Aviva's position is that the damage being claimed for has \"all occurred long before the inception of the Policy\".",
+      "where": "What I've decided"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "Aviva considered M's report alongside previous site reports done in 2014 and 2016",
+      "where": "What happened (2014/2016 site reports -> surveyor-report)"
+    },
+    {
+      "field": "E1",
+      "source": "This is evidenced by an increased subsidence excess on the policy",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): SUB->1.1, EX-PRE->1.2. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Clause wording not quoted; exclusion paraphrased. Renewal day in May unknown (agreedOn set 1 May 2019, the last renewal before the January 2020 notification). The 2014/2016 site reports were weighed when Aviva maintained its decline after the customer's engineer report (June 2020); the first decline rested on the loss adjuster's report. Claim value not stated."
+}

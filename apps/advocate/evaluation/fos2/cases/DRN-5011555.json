@@ -1,0 +1,112 @@
+{
+  "drn": "DRN-5011555",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5011555.pdf",
+  "product": "Motor (Acromas)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-09-12",
+      "label": "Motor policy wording/schedule held before the 12 September 2023 renewal (no overnight garaging endorsement)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Changes you must tell us about",
+          "text": "It is most important that you tell us as quickly as possible of any changes that occur since the insurance started or since the last renewal date. If you do not it is possible that a claim will not be covered, please see 'General Conditions'... Some examples of changes are given below; if you are in doubt whether a change needs to be advised, please contact Customer Services..."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2023-09-12",
+      "label": "Policy as renewed 12 September 2023, schedule adding 'Overnight Garaging' endorsement",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Changes you must tell us about",
+          "text": "It is most important that you tell us as quickly as possible of any changes that occur since the insurance started or since the last renewal date. If you do not it is possible that a claim will not be covered, please see 'General Conditions'... Some examples of changes are given below; if you are in doubt whether a change needs to be advised, please contact Customer Services..."
+        },
+        {
+          "ref": "2.1",
+          "title": "Special conditions that apply to your policy",
+          "text": "The following endorsements will be added to your policy and form part of the terms, conditions, and exceptions."
+        },
+        {
+          "ref": "2.2",
+          "title": "Overnight Garaging",
+          "text": "YOUR VEHICLE must be kept within a locked garage between the hours of 11pm and 7am when not in use and at YOUR home address."
+        },
+        {
+          "ref": "3.1",
+          "title": "Are there any restrictions on cover?",
+          "text": "Restrictions apply for: Any endorsements shown on your schedule."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5011555",
+    "termsKey": "fos-DRN-5011555",
+    "agreedOn": "2023-09-12",
+    "coverSince": "2022-09-12",
+    "periodEnd": "2024-09-11",
+    "eventOn": "2024-04-08",
+    "citedEditionId": "E2",
+    "citedClauseRef": "2.2",
+    "declineReason": "Acromas declined the claim referring to a policy endorsement which required Mr C to keep the vehicle in a locked garage between 11pm and 7am when not in use and at his home address.",
+    "category": "motor",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions.E2",
+      "source": "An overnight garaging endorsement was added to the policy during the 12 September 2023 policy renewal.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.E2.2.2",
+      "source": "YOUR VEHICLE must be kept within a locked garage between the hours of 11pm and 7am when not in use and at YOUR home address.",
+      "where": "What I've decided (policy schedule quote)"
+    },
+    {
+      "field": "editions.1.1",
+      "source": "The policy terms on page five set out: It is most important that you tell us as quickly as possible of any changes...",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.3.1",
+      "source": "there would be restrictions for \"Any endorsements shown on your schedule.\"",
+      "where": "What I've decided (IPID); clause text is a faithful paraphrase built around the quoted phrase"
+    },
+    {
+      "field": "agreedOn",
+      "source": "the 12 September 2023 policy renewal information",
+      "where": "What I've decided"
+    },
+    {
+      "field": "eventOn",
+      "source": "He reported his vehicle was stolen off his driveway at around 03:20am, on 8 April 2024.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "Acromas declined the claim referring to a policy endorsement which required Mr C to keep the vehicle in a locked garage between 11pm and 7am when not in use and at his home address.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E1.effectiveFrom",
+      "source": "(inferred) annual motor renewal on 12 September implies a prior term from 12 September 2022; not stated",
+      "where": "n/a"
+    },
+    {
+      "field": "coverSince",
+      "source": "(placeholder) the 12 September 2023 date is described as a 'policy renewal', so cover began before it; first inception date not stated, so coverSince is set to the start of the prior annual term (E1 effectiveFrom).",
+      "where": "What I've decided / What happened (added by verifier 1)"
+    }
+  ],
+  "encodingConfidence": "high",
+  "ambiguities": "E1 effectiveFrom (2022-09-12) and periodEnd (2024-09-11) are inferred from an annual 12 September renewal cycle; the date Mr C first took out the policy is not stated so coverSince is omitted. E1 clause list is only the general changes condition because the earlier wording is not quoted; the record only says the endorsement was added at the 2023 renewal. Mr C told the service about his health and the financial impact (vehicle on finance) but no vulnerability was flagged at decline time, so vulnerable=false. A garage-door repair invoice dated 13 April 2024 exists but it is unclear whether it was on file before the decline, so evidenceKinds is empty. Category could be 'theft' (vehicle stolen from driveway) rather than 'motor'. Claim value not stated."
+}

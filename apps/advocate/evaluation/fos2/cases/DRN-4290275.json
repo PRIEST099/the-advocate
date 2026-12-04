@@ -1,0 +1,81 @@
+{
+  "drn": "DRN-4290275",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4290275.pdf",
+  "product": "Motor (U K Insurance Limited)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2019-01-01",
+      "label": "Motor policy booklet plus schedule tracker endorsement, in place from when the car was added and at each of the three subsequent policies",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Loss of car - exclusion: security or tracking device not set / not working",
+          "text": "loss or damage caused by theft, or attempted theft, if any security or tracking device, we insist is fitted to your car, has not been set or is not in full working order"
+        },
+        {
+          "ref": "1.2",
+          "title": "Loss of car - exclusion: tracking subscription not current",
+          "text": "loss or damage caused by theft, or attempted theft, if the network subscription for any tracking device which we insist is fitted to your car, is not current and operable."
+        },
+        {
+          "ref": "1.3",
+          "title": "Schedule of Insurance - Endorsements applicable to this vehicle (tracking device)",
+          "text": "We will not provide cover for theft or attempted theft unless your vehicle has been fitted with an approved, pro-active vehicle tracking device. The device must be activated and working efficiently at all times and all subscriptions must be paid and up to date. Any driver recognition device for the tracking system must be removed from the vehicle when left unattended. A copy of the installation certificate must be sent to us when requested."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4290275",
+    "termsKey": "fos-DRN-4290275",
+    "agreedOn": "2022-01-01",
+    "coverSince": "2019-01-01",
+    "eventOn": "2022-06-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.3",
+    "declineReason": "The car didn't have an active tracker at the time of the theft; the endorsement on the policy requires the car to be fitted with an active and working tracking device, and as the endorsement hadn't been met the claim was declined.",
+    "category": "theft",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "other"
+    ],
+    "amountMinor": 3599000,
+    "vulnerable": false,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses",
+      "source": "We will not provide cover for theft or attempted theft unless your vehicle has been fitted with an approved, pro-active vehicle tracking device.",
+      "where": "What I've decided; booklet exclusions and schedule endorsement quoted verbatim"
+    },
+    {
+      "field": "editions (single) / coverSince",
+      "source": "I can see the endorsement was in place when Mr C first added his car to the policy as well as the three subsequent policies.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "UKI declined the claim on the basis Mr C’s car didn’t have an active tracker at the time of the theft.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "Mr C explained no tracker had ever been fitted to his car and it only had the ‘InControl’ app, but this was disabled.",
+      "where": "What I've decided; claim notes, Statement of Fact and tracker enquiries encoded as 'other'"
+    },
+    {
+      "field": "facts.amountMinor",
+      "source": "arrived at a settlement amount of £35,990.",
+      "where": "What I've decided; engineer's without-prejudice valuation of the car"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): LOC-EX1->1.1, LOC-EX2->1.2, END-TRK->1.3. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "No dates are given. The car was added and then three subsequent policies followed, so coverSince (2019-01-01, car added) and agreedOn (2022-01-01, latest of the three renewals) are year-spaced placeholders; eventOn (2022-06-01) is a placeholder before the late-2023 decision. Mr C held UKI cover for an earlier car too (tracker requirement waived), so his relationship with UKI predates coverSince; coverSince is the date this car's cover began. The insurer's final response relied on the schedule endorsement; the booklet exclusions are also quoted. Tracker not fitted / app subscription lapsed; no forced-entry issue asserted."
+}

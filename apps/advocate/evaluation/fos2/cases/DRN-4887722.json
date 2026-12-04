@@ -1,0 +1,114 @@
+{
+  "drn": "DRN-4887722",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4887722.pdf",
+  "product": "Unoccupied property buildings insurance (Lloyd's syndicate)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-01-01",
+      "label": "Unoccupied property policy as issued at the 2022 renewal (no tree exclusion); same on earlier renewals",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Insured peril - subsidence",
+          "text": "Paraphrase: subsidence is one of the listed perils covered under the policy."
+        },
+        {
+          "ref": "1.2",
+          "title": "Important notice - disclosure",
+          "text": "You must take reasonable care to provide complete and accurate answers to the questions we ask when you take out, make changes to, or renew your policy."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2023-01-01",
+      "label": "Policy terms as retrospectively amended by the insurer after the claim (CIDRA misrepresentation remedy; SoL did not say which category) to add endorsement ORW0023",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Insured peril - subsidence",
+          "text": "Paraphrase: subsidence is one of the listed perils covered under the policy."
+        },
+        {
+          "ref": "1.2",
+          "title": "Important notice - disclosure",
+          "text": "You must take reasonable care to provide complete and accurate answers to the questions we ask when you take out, make changes to, or renew your policy."
+        },
+        {
+          "ref": "1.3",
+          "title": "Tree damage exclusion endorsement",
+          "text": "It is hereby noted and agreed that this insurance EXCLUDES any loss or damage resulting from trees including damage caused by roots."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4887722",
+    "termsKey": "fos-DRN-4887722",
+    "agreedOn": "2022-01-01",
+    "coverSince": "2019-01-01",
+    "eventOn": "2022-09-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "1.3",
+    "declineReason": "When taking out and renewing the policy Mr D and Mrs T hadn't declared that the property was suffering cracking or that it had tall trees in close proximity; had this been disclosed the insurer would have added an endorsement excluding damage caused by roots and trees, so it retrospectively added that endorsement and declined the subsidence claim.",
+    "category": "subsidence",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "loss-adjuster-report",
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[1].clauses[2]",
+      "source": "“ORW0023 - TREE DAMAGE EXCLUSION ENDORSEMENT It is hereby noted and agreed that this insurance EXCLUDES any loss or damage resulting from trees including damage caused by roots.”",
+      "where": "Trees; verbatim"
+    },
+    {
+      "field": "editions[1]",
+      "source": "so they retrospectively added this and declined the claim.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions[0].clauses[0]",
+      "source": "Subsidence was one of the listed ‘perils’ under the insurance policy.",
+      "where": "What I've decided; paraphrase, wording not quoted"
+    },
+    {
+      "field": "facts.agreedOn",
+      "source": "In any event, this answer was still noted as “no” in the 2022 renewal, which was closest to the claim.",
+      "where": "Trees; month not stated"
+    },
+    {
+      "field": "facts.coverSince",
+      "source": "The policy has been renewed several times.",
+      "where": "What happened; inception date not stated"
+    },
+    {
+      "field": "facts.eventOn",
+      "source": "In September 2022 Mr D and Mrs T reported cracking to the property to SoL.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "SoL said when taking out and renewing the policy, Mr D and Mrs T hadn’t declared the property was suffering cracking, or that it had tall trees in close proximity.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "When investigations were completed into the cause of the subsidence, it was noted in the loss adjuster report:",
+      "where": "Cracking; site investigations and senior underwriter confirmation encoded as 'other'"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): PER-SUB->1.1, DISC-1->1.2, ORW0023->1.3. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "The cited endorsement was never in the wording the customers held; the insurer applied it retrospectively after the claim as a CIDRA misrepresentation remedy (SoL did not state the category). E2.effectiveFrom (2023-01-01) is a placeholder for when it was added after the September 2022 claim report (decline date not stated); an alternative reading treats E2 as effective from the 2022 renewal date because the remedy deems the contract made on those terms. The proposal answers relied on ('Is the insured property free from cracking? Yes'; trees within 7m over 5m tall? 'No') are facts, not clauses. 2022 renewal month unknown (2022-01-01 placeholder, before September 2022 per the customers' account); inception unknown, coverSince 2019-01-01 is a placeholder for 'renewed several times'. Unoccupied-property policy, but unoccupancy is the insured risk, not an asserted decline fact."
+}

@@ -1,0 +1,69 @@
+{
+  "drn": "DRN-5755399",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5755399.pdf",
+  "product": "Legal expenses add-on to buildings insurance (RSA)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2021-04-01",
+      "label": "Buildings policy with optional legal expenses cover, sold 2021 and renewed annually",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Legal Cover - not liable for (iv) disputes with the provider, insurer or N",
+          "text": "Under Legal Cover we are also not liable for any of the following: ...iv) Any dispute with the provider, us or N (anonymised); and its subsidiary companies, overseas branches and any limited liability partnership of which it is a member"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5755399",
+    "termsKey": "fos-DRN-5755399",
+    "agreedOn": "2023-04-01",
+    "coverSince": "2021-04-01",
+    "eventOn": "2023-10-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The policy terms excluded cover for any dispute against N (the policyholder's employer); RSA could not provide cover due to there being a conflict of interest.",
+    "category": "legal-expenses",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "coverSince",
+      "source": "I note that the policy was taken out around April/May 2021.",
+      "where": "Provisional decision extract"
+    },
+    {
+      "field": "agreedOn",
+      "source": "The policy was initially sold over the phone and then renewed annually.",
+      "where": "Provisional decision extract"
+    },
+    {
+      "field": "eventOn",
+      "source": "In October 2023 Mrs J wanted to bring an employment claim against N for, among other things, discrimination, harassment and victimisation.",
+      "where": "Provisional decision extract"
+    },
+    {
+      "field": "declineReason",
+      "source": "she was told that the policy terms excluded cover for any dispute against N.",
+      "where": "Provisional decision extract"
+    },
+    {
+      "field": "citedClauseRef",
+      "source": "this was the exclusion it quoted when it rejected the claim in January 2024",
+      "where": "What I've decided"
+    },
+    {
+      "field": "coverSince",
+      "source": "the policy taken out in 2021 was new/separate to those previous policies and not a renewal",
+      "where": "What I've decided"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "agreedOn approximated as the April 2023 annual renewal (sale 'around April/May 2021', renewed annually; exact renewal date not given). eventOn set to the October 2023 claim enquiry; the dispute with the employer reportedly started December 2021, and the claim was rejected January 2024. Customer says she held legal cover continuously 2013-2018 and that the 2021 cover was a transfer; insurer says 2021 was a new policy, so coverSince is 2021. Exclusion present since the 2021 sale (single edition). Vulnerability (financial strain, stress-related health problems) was raised by the customer in the complaint; the record does not show it was known to RSA at decline, so vulnerable=false. No amount stated."
+}

@@ -1,0 +1,110 @@
+{
+  "drn": "DRN-5266576",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5266576.pdf",
+  "product": "Home (AXA)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-06-01",
+      "label": "Home policy as taken out and renewed (no renovation endorsements)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water (insured event)",
+          "text": "Paraphrase: the policy covers damage caused by an escape of water (wording not quoted in the decision)."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2024-02-01",
+      "label": "Policy with endorsements AXA applied retrospectively after the claim for renovation-works misrepresentation",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water (insured event)",
+          "text": "Paraphrase: the policy covers damage caused by an escape of water (wording not quoted in the decision)."
+        },
+        {
+          "ref": "1.2",
+          "title": "Proportionate settlement endorsement (retrospective)",
+          "text": "As You have only paid a portion of the required risk premium all claims made under this policy will be dealt with on a proportional basis. You have paid 90% of the required risk premium which means that in the event of a valid claim We will only be liable for 90% of the claim value. This amount will be subject to the Excesses as detailed on Your Policy Document. The remaining 10% of the claim value will fall to You to pay."
+        },
+        {
+          "ref": "1.3",
+          "title": "Unattended during renovations endorsement (retrospective)",
+          "text": "If your Home is left unattended by you for more than 72 consecutive hours during the Repairs, Alterations, Extensions or Renovations, we'll cover you for the following Insured Losses only..."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5266576",
+    "termsKey": "fos-DRN-5266576",
+    "agreedOn": "2023-06-01",
+    "eventOn": "2024-01-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "1.3",
+    "declineReason": "Ms W had not made AXA aware of the extent of renovation works at policy inception and the works were still being undertaken at renewal; had AXA known, it would have offered cover on different terms, so it retrospectively applied endorsements and said she left the property unoccupied for more than 72 hours during renovation works, breaching the 72-hour endorsement.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "property-unoccupied"
+    ],
+    "evidenceKinds": [
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP",
+    "coverSince": "2022-06-01"
+  },
+  "notes": [
+    {
+      "field": "declineReason",
+      "source": "They ultimately declined the claim as they said she'd not made them aware of the extent of renovation works at policy inception and that the renovation works were still being undertaken at policy renewal.",
+      "where": "What happened"
+    },
+    {
+      "field": "assertedFacts",
+      "source": "AXA have said Ms W left her property unoccupied for more than 72 hours during renovation works and therefore breached the retrospectively applied endorsement.",
+      "where": "The declined claim"
+    },
+    {
+      "field": "editions",
+      "source": "In summary, the relevant endorsements AXA added and that are relevant to the claim were:",
+      "where": "My key findings; source replaced by verifier 2 (was a finding)"
+    },
+    {
+      "field": "eventOn",
+      "source": "On 1 January 2024, Ms W's friend let her know that there'd been a leak at her property. Ms W raised a claim with AXA on 2 January.",
+      "where": "What happened"
+    },
+    {
+      "field": "agreedOn",
+      "source": "ESTIMATED - renewal date not given; the decision says the renewal was the relevant contract and the first policy year preceded it",
+      "where": "The scope of my decision"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "AXA say that Ms W didn’t provide accurate information at renewal about the nature of the renovation, that contractors would be carrying it out, the completion date, the value and the impact on the size of the property.",
+      "where": "My key findings (renewal/statement information -> other); source replaced by verifier 2 (was a finding)"
+    },
+    {
+      "field": "E2.effectiveFrom",
+      "source": "ESTIMATED - endorsements applied retrospectively at claim stage in 2024; exact date not given",
+      "where": "n/a"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): EOW->1.1, END-PROP->1.2, END-72H->1.3. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    },
+    {
+      "field": "facts.coverSince / editions[0].effectiveFrom",
+      "source": "Ms W’s defence is that the majority of the works were completed in the first policy year, prior to the policy renewing.",
+      "where": "My key findings; inception one policy year before the renewal (ESTIMATED 2022-06-01), added by verifier 2"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Renewal and inception dates not given (agreedOn estimated mid-2023; coverSince estimated one policy year earlier, 2022-06-01). E2 is a retrospective CIDRA endorsement set applied after the claim, not a wording change at renewal; insurer treats it as applying from renewal. AXA also earlier referred to an 'unoccupancy decline'. Claim value not stated (GBP 300 offer was compensation only)."
+}

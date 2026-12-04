@@ -1,0 +1,75 @@
+{
+  "drn": "DRN-3948169",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-3948169.pdf",
+  "product": "Motor (Chubb European Group SE), two cars",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-01-01",
+      "label": "Motor policy with 'Tracker fitted' endorsement shown on the policy schedule (in force for the policy period of the theft)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Tracker fitted (endorsement added to Policy Conditions)",
+          "text": "The following condition is added to the Policy Conditions part of Your Policy. Anti-theft vehicle tracking system - You… must ensure that an anti-theft vehicle tracking system with Pro-Active Automatic Driver Recognition is securely fitted and… must maintain the vehicle tracking subscription on Your… Vehicle (s)…throughout the Policy Period. The anti-theft vehicle tracking system must be in full working order at the time of the theft."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-3948169",
+    "termsKey": "fos-DRN-3948169",
+    "agreedOn": "2022-01-01",
+    "eventOn": "2022-06-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "The cars didn't have the correct activated anti-theft tracking systems required by the policy (the correct GPS tracker wasn't fitted and it didn't have automatic driver recognition); Mr T was in breach of the policy condition at the time of the theft, entitling Chubb to suspend cover, and had these been activated the chances of locating and recovering the cars would have increased.",
+    "category": "theft",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses[0]",
+      "source": "Chubb relied on the following condition to decline the claim: “Tracker fitted The following condition is added to the Policy Conditions part of Your Policy.",
+      "where": "What I've decided; clause quoted verbatim incl. ellipses"
+    },
+    {
+      "field": "editions (single)",
+      "source": "I can see that the requirement is ... stated on the policy schedule.",
+      "where": "What I've decided; trimmed by verifier 2 to the record fact (where the requirement appears)"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "Chubb declined the claims as it said the cars didn’t have the correct activated anti-theft tracking systems that were required by the policy.",
+      "where": "What happened"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "Chubb said the correct GPS tracker wasn’t fitted on Mr T’s car at the time of the theft and it didn’t have automatic driver recognition.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "No signal had been received by the tracking company as the device was no longer activated.",
+      "where": "What I've decided; tracking-company information encoded as 'other'"
+    },
+    {
+      "field": "facts.agreedOn/eventOn",
+      "source": "I’m required to ask Mr T to accept or reject my decision before 17 April 2023.",
+      "where": "Final decision; no dates in the record, policy start and theft dates are placeholders before the decision"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): END-TRK->1.1. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "The decision gives no dates at all: agreedOn (2022-01-01) and eventOn (2022-06-01) are placeholders chosen only to sit before the March/April 2023 decision. Nothing indicates the endorsement changed at a renewal, so one edition; it appears on the schedule. Two cars were stolen; Chubb later offered goodwill cover for the cheaper car on payment of extra premium, so the encoded decline is the other car's. The car's value is not stated (amountMinor 0). Thieves took the keys in a house break-in, so 'no-forced-entry' is not asserted. Police involvement is not described, so no police-report evidence is encoded; the tracking-company signal information is 'other'."
+}

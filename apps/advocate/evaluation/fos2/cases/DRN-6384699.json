@@ -1,0 +1,70 @@
+{
+  "drn": "DRN-6384699",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-6384699.pdf",
+  "product": "Multi-vehicle motorbike insurance (Tradex)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2024-04-01",
+      "label": "Policy with endorsement E434 attached at inception (April 2024)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "E434 - Excluding theft when not in private garage at home or declared garaging address",
+          "text": "You have agreed that you will keep your vehicle in your private locked garage or building, at your home and/or declared garaging address, to which only you and anyone with your permission have access. If a theft or attempted theft of your vehicle happens at any time and within a 500 metre radius of your home and/or declared garaging address when the vehicle is not locked in this garage or building we will not pay the claim. This restriction does not apply to any loss or damage occurring whilst your motorcycle is parked away from your home during the course of a journey."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-6384699",
+    "termsKey": "fos-DRN-6384699",
+    "agreedOn": "2024-04-01",
+    "coverSince": "2024-04-01",
+    "periodEnd": "2025-03-31",
+    "eventOn": "2025-03-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.1",
+    "declineReason": "A policy endorsement (E434) hadn't been met: the motorbike was kept in a communal gated garage area shared by other residents rather than a private locked garage.",
+    "category": "theft",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "agreedOn",
+      "source": "In April 2024, Mr T arranged a multi-vehicle motorbike insurance policy underwritten by Tradex.",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "In March 2025, one of Mr T's motorbikes was stolen and so he raised a claim under his policy.",
+      "where": "What happened"
+    },
+    {
+      "field": "periodEnd",
+      "source": "In April 2025, and while the claim investigation was ongoing, Mr T's multi-vehicle policy renewed",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "In May 2025, Tradex declined Mr T's claim as it determined a policy endorsement hadn't been met.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "Tradex said Mr T's claim doesn't adhere to the endorsement as his motorbike was kept in a communal gated garage area which was shared by other residents.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.E1",
+      "source": "When Mr T's policy was arranged in 2024, it was done so with the following endorsement attached to the policy",
+      "where": "What I've decided"
+    }
+  ],
+  "encodingConfidence": "high",
+  "ambiguities": "Days of month unknown (April 2024 inception, March 2025 theft, renewal April 2025); periodEnd approximated as end of March 2025. The April 2025 renewal happened after the theft so does not govern the claim. Claim value not stated (only a £314.36 premium-refund offer, which is not the claim amount). Category could be 'motor'; encoded as 'theft' since the peril is theft. No-forced-entry not asserted."
+}

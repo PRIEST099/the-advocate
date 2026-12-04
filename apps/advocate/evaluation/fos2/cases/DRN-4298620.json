@@ -1,0 +1,94 @@
+{
+  "drn": "DRN-4298620",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4298620.pdf",
+  "product": "Home buildings, vacant property (broker Saga)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2022-01-01",
+      "label": "January 2022 home policy (previous insurer) - covered water leaks, no 'Vacant property' endorsement",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water (water leaks)",
+          "text": "Paraphrase: the January 2022 policy covered claims for damage caused by water leaks (escape of water) to the buildings."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2023-01-01",
+      "label": "January 2023 renewal (new administrator/insurer) - Statement of Insurance with 'Vacant property' endorsement",
+      "clauses": [
+        {
+          "ref": "2.1",
+          "title": "Vacant property",
+          "text": "We will only cover damage caused by fire or smoke not arising from a gradually operating cause, explosion, lightning or earthquake, impact by aircraft or other aerial devices or anything dropped from them and liability to the public only"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4298620",
+    "termsKey": "fos-DRN-4298620",
+    "agreedOn": "2023-01-01",
+    "coverSince": "2022-01-01",
+    "periodEnd": "2023-12-31",
+    "eventOn": "2023-01-25",
+    "citedEditionId": "E2",
+    "citedClauseRef": "2.1",
+    "declineReason": "An endorsement had been applied to the policy excluding any claim for water damage (the 'Vacant property' endorsement limits cover to fire, smoke, explosion, lightning, earthquake, aircraft impact and public liability).",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "property-unoccupied"
+    ],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "coverSince",
+      "source": "Mrs S arranged a renewal of the relevant home insurance in January 2022, and again in January 2023, through Saga",
+      "where": "What happened"
+    },
+    {
+      "field": "agreedOn",
+      "source": "The most recent home insurance policy was incepted in early January 2023.",
+      "where": "What happened"
+    },
+    {
+      "field": "eventOn",
+      "source": "a few weeks later, Mrs S discovered a pipe in the property's loft had burst, causing extensive water damage to the property.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "she discovered an endorsement had been applied to the policy excluding any claim for water damage.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E1",
+      "source": "she assumed the endorsements on the policy would be the same as those found in the January 2022 policy, which covered claims for water leaks.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions.E2",
+      "source": "they did accept the endorsement included in January 2023 wasn't included in the policy she had in January 2022.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E2.2.1",
+      "source": "a \"Vacant property\" endorsement that states \"We will only cover damage caused by fire or smoke not arising from a gradually operating cause, ...\"",
+      "where": "What I've decided"
+    },
+    {
+      "field": "assertedFacts",
+      "source": "This included ensuring his property remained insured while it was vacant.",
+      "where": "What happened"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Dates approximate: 'early January 2023' (agreedOn/E2 encoded 2023-01-01), 'January 2022' (E1/coverSince encoded 2022-01-01; that was itself a renewal, so true first inception is earlier and unknown), event 'a few weeks later' (encoded 2023-01-25), periodEnd inferred. The E1 escape-of-water clause is a paraphrase; the 2022 wording is not quoted. 'property-unoccupied' is encoded because the decline rests on a Vacant property endorsement for a property the record says was vacant; the decline does not separately assert it. The policyholder is a deceased person's estate represented by an executor; no vulnerability flagged. Respondent is the broker; the decline was the insurer's. Repair cost not stated."
+}

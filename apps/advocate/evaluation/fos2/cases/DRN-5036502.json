@@ -1,0 +1,83 @@
+{
+  "drn": "DRN-5036502",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-5036502.pdf",
+  "product": "Home buildings (HDI Global Specialty SE)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2023-01-01",
+      "label": "HDI home insurance policy (wording not quoted)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Escape of water (insured event)",
+          "text": "Paraphrase: covers damage caused by an escape of water (wording not quoted)."
+        },
+        {
+          "ref": "1.2",
+          "title": "Gradual damage exclusion",
+          "text": "Paraphrase: the policy does not cover gradual damage (wording not quoted)."
+        },
+        {
+          "ref": "1.3",
+          "title": "Wet and dry rot exclusion",
+          "text": "Paraphrase: the policy excludes cover for wet and dry rot (wording not quoted)."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-5036502",
+    "termsKey": "fos-DRN-5036502",
+    "agreedOn": "2023-01-01",
+    "eventOn": "2023-09-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.2",
+    "declineReason": "Joists were suffering from wet and dry rot; the affected joists had been replaced in recent years, indicating a past problem that had been addressed but had reoccurred; the damage to the joist was gradual and so wasn't covered, and the policy also excluded wet and dry rot. The small leak later found wasn't the cause of the rot - there was a pre-existing issue with rot.",
+    "category": "escape-of-water",
+    "assertedFacts": [
+      "leak-gradual"
+    ],
+    "evidenceKinds": [
+      "surveyor-report",
+      "plumber-report"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "declineReason",
+      "source": "It said the damage to the joist was gradual and so wasn't covered by the policy. The policy also excluded cover for wet and dry rot.",
+      "where": "What happened"
+    },
+    {
+      "field": "declineReason",
+      "source": "it declined the claim because there was a pre-existing issue with rot. It said the small leak that was later found wasn't the cause of the rot.",
+      "where": "What happened (complaint response)"
+    },
+    {
+      "field": "assertedFacts",
+      "source": "HDI declined the claim because it said there was evidence of rot that had been \"ongoing for some time\".",
+      "where": "What I've decided"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "HDI sent a surveyor to inspect the damage. ... Mr M's plumber also provided a cause of damage report.",
+      "where": "What I've decided"
+    },
+    {
+      "field": "agreedOn/eventOn",
+      "source": "ESTIMATED - only the decline date is given: the date on which it initially declined the claim, 18 October 2023",
+      "where": "What I've decided"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): EOW->1.1, EX-GRAD->1.2, EX-ROT->1.3. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Policy inception/renewal and claim dates not given; agreedOn and eventOn are estimates before the 18 October 2023 decline. Exclusion wordings paraphrased. Two exclusions cited (gradual damage and wet/dry rot); gradual damage chosen as primary, rot equally relied on. Timing of plumber report relative to decline uncertain (HDI accepted it in its complaint response). HDI's surveyor noted previous joist repairs, which may imply a poor-maintenance/pre-existing assertion, but it is framed as pre-existing rot rather than maintenance. Claim value not stated."
+}

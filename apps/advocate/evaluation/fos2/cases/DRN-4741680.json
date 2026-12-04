@@ -1,0 +1,80 @@
+{
+  "drn": "DRN-4741680",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-4741680.pdf",
+  "product": "Travel insurance via packaged bank account (Aviva)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2018-04-01",
+      "label": "Terms and conditions dated 04/18 (version the customer sent and relied on)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Section H - Missed International Departure",
+          "text": "Paraphrase: this section only applies if the missed departure results from delays to scheduled transport or connecting flights and/or accidental damage to or breakdown of a vehicle, and only applies to missed international flights departing from the UK."
+        },
+        {
+          "ref": "2.1",
+          "title": "General exclusion - losses not described elsewhere",
+          "text": "Paraphrase: the policy excludes claims for losses which aren't described elsewhere in the terms and conditions."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2021-05-01",
+      "label": "Terms and conditions dated 05/21 (in force at the time of travel per the record)",
+      "clauses": [
+        {
+          "ref": "2.1",
+          "title": "General exclusion - losses not described elsewhere",
+          "text": "Paraphrase: the policy excludes claims for losses which aren't described elsewhere in the terms and conditions."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-4741680",
+    "termsKey": "fos-DRN-4741680",
+    "agreedOn": "2021-05-01",
+    "eventOn": "2023-01-01",
+    "citedEditionId": "E2",
+    "citedClauseRef": "2.1",
+    "declineReason": "The claim for additional transport costs after missing a flight due to an immigration delay wasn't covered under the wording set out in the travel insurance policy.",
+    "category": "travel-cancellation",
+    "assertedFacts": [],
+    "evidenceKinds": [],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "declineReason",
+      "source": "Aviva said Mr P and Mrs M's claim wasn't covered under the wording set out in Mr P's travel insurance policy.",
+      "where": "What happened"
+    },
+    {
+      "field": "editions.E2",
+      "source": "the policy wording which was in force at the time Mr P and Mrs M travelled abroad (the terms and conditions dated 05/21)",
+      "where": "Findings"
+    },
+    {
+      "field": "editions.E1",
+      "source": "the policy wording which Mr P has sent us (the terms and conditions dated 04/18)",
+      "where": "Findings"
+    },
+    {
+      "field": "editions.E1.1.1",
+      "source": "this section of the policy only applies if the missed departure results from delays to scheduled transport or connecting flights and/or accidental damage to or breakdown of a vehicle",
+      "where": "Findings (paraphrase of clause, not a verbatim clause quote)"
+    },
+    {
+      "field": "editions.2.1",
+      "source": "Both versions of the policies which I've mentioned specifically exclude claims for losses which aren't described elsewhere in the terms and conditions.",
+      "where": "Findings"
+    }
+  ],
+  "encodingConfidence": "low",
+  "ambiguities": "No dates for travel, claim or decline are given; eventOn (2023-01-01) is a placeholder estimate (decision issued c. April 2024). agreedOn set to the 05/21 wording date as the earliest date it could apply; the actual account/terms agreement date is unknown. Edition effective dates use the first of the month from '04/18' and '05/21'. Insurer did not name a specific clause; cited GEN-EXCL (the 'losses not described elsewhere' exclusion the record says is in both versions). Whether Section H exists in the 05/21 wording is not stated. coverSince omitted: customer holding 04/18 terms hints at earlier cover but the record does not say so. Category is a missed-connection travel claim (no exact category); amount not stated."
+}

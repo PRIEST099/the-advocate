@@ -1,0 +1,89 @@
+{
+  "drn": "DRN1904494",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN1904494.pdf",
+  "product": "Home buildings and contents (Ageas Insurance Limited), chimney fire",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2016-07-01",
+      "label": "Ageas home policy for the July 2016 - July 2017 policy year",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Buildings - insured peril: fire and smoke",
+          "text": "Fire, smoke (not arising from things that happen gradually), explosion, lightning or earthquake."
+        },
+        {
+          "ref": "1.2",
+          "title": "Condition 4 - Precautions",
+          "text": "You must take care: to keep Your home in a good state of repair; and to avoid or limit any loss, damage, Accident or injury."
+        },
+        {
+          "ref": "1.3",
+          "title": "General Exceptions b) Gradual deterioration/maintenance",
+          "text": "Gradual deterioration/maintenance. Any loss or damage caused by wear and tear, depreciation, the effects of light or the atmosphere, mould, dry or wet rot or fungus and costs that arise from the normal use, maintenance and upkeep or Your Buildings and its Contents."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN1904494",
+    "termsKey": "fos-DRN1904494",
+    "agreedOn": "2016-07-01",
+    "eventOn": "2016-12-01",
+    "periodEnd": "2017-07-01",
+    "citedEditionId": "E1",
+    "citedClauseRef": "1.3",
+    "declineReason": "Ageas's representative concluded the fire in the chimney was caused by blockages in the chimney which were a direct result of poor maintenance and lack of use for long periods (a build-up of twigs and tree debris causing a back-draught), so the chimney damage was declined; only smoke damage to the sitting room wall and flooring was offered, with a deduction for pre-existing plaster defects.",
+    "category": "fire",
+    "assertedFacts": [
+      "poor-maintenance"
+    ],
+    "evidenceKinds": [
+      "loss-adjuster-report",
+      "photo"
+    ],
+    "vulnerable": false,
+    "amountMinor": 0,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "editions[0].clauses",
+      "source": "General Exceptions b) Gradual deterioration/maintenance. Any loss or damage caused by wear and tear",
+      "where": "policy terms section; all three clauses verbatim"
+    },
+    {
+      "field": "facts.declineReason",
+      "source": "These blockages were a direct result of poor maintenance and lack of use for long periods.",
+      "where": "background"
+    },
+    {
+      "field": "facts.citedClauseRef",
+      "source": "Ageas then highlighted the exclusion in the policy for gradual deterioration/maintenance.",
+      "where": "responses to the provisional decision"
+    },
+    {
+      "field": "facts.eventOn",
+      "source": "In December 2016 the chimney at Mr K’s home caught light and the fire brigade had to be called to put it out.",
+      "where": "background; day not stated"
+    },
+    {
+      "field": "facts.agreedOn/periodEnd",
+      "source": "In July 2017 Mr K’s policy was due for renewal.",
+      "where": "background; day not stated"
+    },
+    {
+      "field": "facts.evidenceKinds",
+      "source": "It commented that there had been a build-up of debris – twigs and tree remnants – which was visible at the time of inspection.",
+      "where": "background; representative's report (Aug 2017) and photographs of debris"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): B-1->1.1, C-4->1.2, GE-b->1.3. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "high",
+  "ambiguities": "Renewal and fire days not stated (2016-07-01, 2016-12-01, periodEnd 2017-07-01). The August 2017 decline letter's own clause citation is not quoted; Ageas named the gradual deterioration/maintenance exception when it responded to the provisional decision, and the precautions condition is also relevant. The fire brigade report was obtained later by the ombudsman, so it is not counted as decline-time evidence. Ageas refused renewal in July 2017 while the claim was open; that is not a wording edition change. Claim value for the chimney not stated (amountMinor 0); separate offer for smoke damage was £1,806.95 less 10% fees."
+}

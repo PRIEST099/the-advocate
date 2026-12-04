@@ -1,0 +1,129 @@
+{
+  "drn": "DRN-2903472",
+  "url": "https://www.financial-ombudsman.org.uk/decision/DRN-2903472.pdf",
+  "product": "Home contents (Ageas)",
+  "editions": [
+    {
+      "editionId": "E1",
+      "effectiveFrom": "2018-09-18",
+      "label": "September 2018 renewal schedule and statement of facts as issued",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Statement of Facts - contents sums insured",
+          "text": "Based on the information you have provided to us the unspecified contents sum insured as shown on the schedule, under Section 2 - Contents, includes: Contents (general) £98,026; Fine Art, Antiques & Collectables £0; Jewellery & Watches £2,000 (subject to a single article limit £5,000). To ensure that your cover will continue to accurately reflect the value of your possessions it is important that you make us aware of any changes to the above amounts."
+        },
+        {
+          "ref": "1.2",
+          "title": "Statement of Facts - check information",
+          "text": "It is very important that you check that all of this information is complete and accurate. If any of the information is not complete and/or accurate: we may cancel your policy and refuse to pay any claim, and/or we may not pay any claim in full, and/or we may revise the premium and/or change any excess, or the extent of the cover may be affected."
+        },
+        {
+          "ref": "1.3",
+          "title": "Fine art, antiques and collectables limit",
+          "text": "Paraphrase: the most Ageas will pay for fine art, antiques and collectables (defined to include coins) is the amount declared as shown on the policy schedule (shown as £0)."
+        },
+        {
+          "ref": "1.4",
+          "title": "Sums insured basis",
+          "text": "The amount you insure contents for must be sufficient to pay for the cost of replacing them as new. ... The amount you insure fine art, antiques and collectibles for should be the current market value."
+        }
+      ]
+    },
+    {
+      "editionId": "E2",
+      "effectiveFrom": "2019-10-18",
+      "label": "Terms Ageas applied retrospectively at claim stage (safe requirement / jewellery theft exclusion)",
+      "clauses": [
+        {
+          "ref": "1.1",
+          "title": "Statement of Facts - contents sums insured",
+          "text": "Based on the information you have provided to us the unspecified contents sum insured as shown on the schedule, under Section 2 - Contents, includes: Contents (general) £98,026; Fine Art, Antiques & Collectables £0; Jewellery & Watches £2,000 (subject to a single article limit £5,000). To ensure that your cover will continue to accurately reflect the value of your possessions it is important that you make us aware of any changes to the above amounts."
+        },
+        {
+          "ref": "1.2",
+          "title": "Statement of Facts - check information",
+          "text": "It is very important that you check that all of this information is complete and accurate. If any of the information is not complete and/or accurate: we may cancel your policy and refuse to pay any claim, and/or we may not pay any claim in full, and/or we may revise the premium and/or change any excess, or the extent of the cover may be affected."
+        },
+        {
+          "ref": "1.3",
+          "title": "Fine art, antiques and collectables limit",
+          "text": "Paraphrase: the most Ageas will pay for fine art, antiques and collectables (defined to include coins) is the amount declared as shown on the policy schedule (shown as £0)."
+        },
+        {
+          "ref": "1.4",
+          "title": "Sums insured basis",
+          "text": "The amount you insure contents for must be sufficient to pay for the cost of replacing them as new. ... The amount you insure fine art, antiques and collectibles for should be the current market value."
+        },
+        {
+          "ref": "1.5",
+          "title": "Safe requirement / theft of jewellery exclusion (retrospective)",
+          "text": "Paraphrase: a home safe must be installed for jewellery and watches; if not installed, theft and attempted theft of jewellery and watches is excluded (wording not quoted)."
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "issueKey": "DRN-2903472",
+    "termsKey": "fos-DRN-2903472",
+    "agreedOn": "2018-09-18",
+    "eventOn": "2019-07-15",
+    "periodEnd": "2019-09-17",
+    "citedEditionId": "E2",
+    "citedClauseRef": "1.5",
+    "declineReason": "Mr P made a careless misrepresentation when he didn't tell Ageas at his late-2018 renewal that from April 2018 he had begun keeping most of the jewellery, watches and coins at home rather than in a bank safety deposit box; had he done so Ageas would have adjusted the sum insured and required a home safe, and without a safe would have excluded theft of jewellery, so it retrospectively applied the jewellery theft exclusion. The coins were not covered because the fine art, antiques and collectables sum shown on the schedule was £0.",
+    "category": "theft",
+    "assertedFacts": [],
+    "evidenceKinds": [
+      "loss-adjuster-report",
+      "other"
+    ],
+    "vulnerable": false,
+    "amountMinor": 5919000,
+    "currency": "GBP"
+  },
+  "notes": [
+    {
+      "field": "declineReason",
+      "source": "Ageas said Mr P made a careless misrepresentation when he didn't tell it about this change of circumstances when he renewed his policy in late 2018.",
+      "where": "What happened"
+    },
+    {
+      "field": "citedClauseRef",
+      "source": "Ageas said its claim decision was correct, as it was entitled to retrospectively apply the jewellery theft exclusion.",
+      "where": "What happened"
+    },
+    {
+      "field": "agreedOn",
+      "source": "The renewal was due on 18 September 2019",
+      "where": "Provisional decision (2018 renewal inferred as 18 September 2018)"
+    },
+    {
+      "field": "eventOn",
+      "source": "In July 2019 Mr P's home was burgled",
+      "where": "What happened (day estimated)"
+    },
+    {
+      "field": "E2.effectiveFrom",
+      "source": "Ageas declined Mr P's claim for jewellery and watches on 18 October 2019.",
+      "where": "Provisional decision"
+    },
+    {
+      "field": "amountMinor",
+      "source": "the jewellery and watches were valued at £42,640 and the coins at £16,550",
+      "where": "What happened (jeweller valuation sent September 2019)"
+    },
+    {
+      "field": "evidenceKinds",
+      "source": "Ageas appointed a loss adjuster. The loss adjuster initially estimated the value",
+      "where": "What happened (jeweller valuation -> other)"
+    },
+    {
+      "field": "editions[*].clauses[*].ref, facts.citedClauseRef",
+      "source": "Verifier 2 renumbered encoder labels to numeric refs (the engine only parses numeric clause headings): SOF->1.1, SOF-CHK->1.2, FAA->1.3, SI->1.4, END-SAFE->1.5. Text, titles and order unchanged.",
+      "where": "verify-2.md"
+    }
+  ],
+  "encodingConfidence": "medium",
+  "ambiguities": "Customer renewed annually through a broker before 2018 but first inception date not given (coverSince omitted). E2 is a retrospective CIDRA-based term applied at claim stage, not a renewal wording change; safe/exclusion wording paraphrased. Coins were refused under the existing FAA £0 limit (E1 clause FAA) - a second ground. Burglary day in July 2019 unknown. amountMinor is the jeweller valuation of the refused items (GBP 59,190); loss adjuster first estimated GBP 80,000. Phone and sunglasses (GBP 330) were paid."
+}
