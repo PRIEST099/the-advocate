@@ -51,6 +51,33 @@ function summaryOf(f: CaseFacts): string {
 
 // ---------------------------------------------------------------- step 4: project
 
+/**
+ * Jira Service Management templates to try, in order. The first is the one our long-running sites have; sites
+ * created from Dec 2026 no longer offer it (found on a fresh-site install, Dec 8), so the next ones are tried.
+ */
+export const SERVICE_TEMPLATES = [
+  'simplified-it-service-management',
+  'simplified-it-service-management-operations',
+  'simplified-internal-service-desk',
+  'simplified-external-service-desk',
+  'simplified-legal-service-desk',
+] as const;
+
+/**
+ * The issue type the demo claims use: "Service request" (the old ITSM template), else a plain "Task" (the newer
+ * ITSM operations template offers only "[System] Incident" and "Task"; measured on a fresh site, Dec 8), else the
+ * first non-subtask type.
+ */
+export function pickCaseType(types: Record<string, unknown>[]): Record<string, unknown> | undefined {
+  const name = (x: Record<string, unknown>) => String(x['name']);
+  const top = types.filter((x) => x['subtask'] !== true);
+  return top.find((x) => /service request$/i.test(name(x)) && !/approval/i.test(name(x))) ?? top.find((x) => /^task$/i.test(name(x))) ?? top[0];
+}
+
+export function isMissingTemplate(body: unknown): boolean {
+  return /template specified does not exist/i.test(JSON.stringify(body ?? ''));
+}
+
 export const claimsProjectStep: SeedStep = {
   id: 'claims-project',
   title: 'Create the "Claims" service project',
@@ -64,26 +91,33 @@ export const claimsProjectStep: SeedStep = {
     }
     let created: { id: string; key: string } | null = null;
     let last = '';
-    for (const [i, key] of ['CLM', 'CLMD', 'ADVC', 'ADVC2', 'ADVC3'].entries()) {
-      const r = await j('POST', route`/rest/api/3/project`, {
-        key,
-        name: i === 0 ? 'Claims (Advocate demo)' : `Claims (Advocate demo) ${i + 1}`,
-        projectTypeKey: 'service_desk',
-        projectTemplateKey: 'com.atlassian.servicedesk:simplified-it-service-management',
-        leadAccountId: ctx.actorAccountId,
-        assigneeType: 'UNASSIGNED',
-      });
-      if (ok(r.status)) {
-        created = { id: String(obj(r.body)['id']), key: String(obj(r.body)['key']) };
-        break;
+    let templates = [...SERVICE_TEMPLATES];
+    keys: for (const [i, key] of ['CLM', 'CLMD', 'ADVC', 'ADVC2', 'ADVC3'].entries()) {
+      while (templates.length > 0) {
+        const r = await j('POST', route`/rest/api/3/project`, {
+          key,
+          name: i === 0 ? 'Claims (Advocate demo)' : `Claims (Advocate demo) ${i + 1}`,
+          projectTypeKey: 'service_desk',
+          projectTemplateKey: `com.atlassian.servicedesk:${templates[0]}`,
+          leadAccountId: ctx.actorAccountId,
+          assigneeType: 'UNASSIGNED',
+        });
+        if (ok(r.status)) {
+          created = { id: String(obj(r.body)['id']), key: String(obj(r.body)['key']) };
+          break keys;
+        }
+        last = JSON.stringify(r.body).slice(0, 200);
+        if (r.status !== 400) throw new StepError(r.status, `Creating the claims project: ${last}`);
+        // Newer sites do not offer every template: drop this one and retry the same key with the next.
+        if (isMissingTemplate(r.body)) { templates = templates.slice(1); continue; }
+        continue keys; // any other 400 (key taken): try the next key with the same template
       }
-      last = JSON.stringify(r.body).slice(0, 200);
-      if (r.status !== 400) throw new StepError(r.status, `Creating the claims project: ${last}`);
+      throw new StepError(400, `No Jira Service Management project template is available on this site (tried ${SERVICE_TEMPLATES.join(', ')}). Is Jira Service Management installed? ${last}`);
     }
     if (!created) throw new StepError(400, `No free project key for the claims project: ${last}`);
     const p = await j('GET', route`/rest/api/3/project/${created.key}`);
     const types = arr(obj(p.body)['issueTypes']).map(obj);
-    const t = types.find((x) => /service request$/i.test(String(x['name'])) && !/approval/i.test(String(x['name']))) ?? types.find((x) => x['subtask'] !== true);
+    const t = pickCaseType(types);
     if (!t) throw new StepError(500, `Project ${created.key} has no issue type`);
     await ports.kv.set(CLAIMS_KEY, { ...created, issueTypeId: String(t['id']) } satisfies ClaimsProject);
     await ports.ledger.record({ kind: 'project', ref: created.key, payload: JSON.stringify(created) }, ports.clock.now());
