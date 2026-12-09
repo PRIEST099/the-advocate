@@ -300,6 +300,7 @@ const PATHS: Record<IconName, string> = {
   check: 'M4 12l5 5L20 6',
   x: 'M6 6l12 12M18 6L6 18',
   block: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8',
+  pause: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6',
   doc: 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
   lock: 'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',

@@ -10,6 +10,7 @@ import { ADV_SCENES } from './adv/scenes';
 import { ACCENT } from './lib/theme';
 import { FPS, type Narration } from './lib/timing';
 import { GalleryImage } from './Gallery';
+import { Thumbnail } from './Thumbnail';
 
 import { ADV_EXTRA, ADV_LIVES, SR_EXTRA, SR_LIVES } from './config';
 
@@ -30,5 +31,6 @@ export const Root: React.FC = () => (
     <Composition id="Advocate" component={Advocate} durationInFrames={totalFrames(advNarration as Narration, ADV_EXTRA, ADV_LIVES)} fps={FPS} width={1920} height={1080} />
     <Composition id="FreshInstall" component={FreshInstall} durationInFrames={totalFrames(freshNarration as Narration)} fps={FPS} width={1920} height={1080} />
     <Composition id="Gallery" component={GalleryImage} durationInFrames={1} fps={FPS} width={1600} height={900} defaultProps={{ i: 0 }} />
+    <Composition id="Thumbnail" component={Thumbnail} durationInFrames={1} fps={FPS} width={1500} height={1000} defaultProps={{ v: 'a' as const }} />
   </>
 );

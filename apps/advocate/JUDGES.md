@@ -75,6 +75,26 @@ A number from 0 to 99 that combines the hand-set weights of the arguments not ye
 | `write:object:jira`, `read:object:jira`, `delete:object:jira` | Writing, checking the index status of, and deleting case review Documents through the connector | Teamwork Graph, only once connected |
 | `read:graph:user:atlassian`, `read:graph:team:atlassian` | The teams of the people on a case, read as the person viewing, for the independence check | Teamwork Graph read |
 
+## Claims → code → test
+
+| Claim | Code | Test |
+|---|---|---|
+| The binding edition is the one in force at inception or last renewal | `src/core/terms/resolveEdition.ts` | `test/traps/traps.test.ts` (loss-date-lure, renewal-on-effective-day, renewal-day-before), `test/property/terms.property.test.ts` |
+| Editions and silent edits come from Confluence page history | `src/core/terms/parseEditionPage.ts`, `src/core/terms/buildTermsIndex.ts`, `src/usecases/indexTerms.ts` | `test/core/terms/*`, `test/seed/seed.test.ts` |
+| CLM-1: E3 agreed, E4 cited, 3 arguments, score 78 | `src/core/review/runReview.ts`, `src/core/rules/*`, `src/core/review/risk.ts` | `test/golden/heroReviews.test.ts`, `test/usecases/caseReview.test.ts` |
+| Jira refuses "Declined" while an argument is unanswered or a decisive one is conceded | `src/core/state/gate.ts`, `src/triggers/gate.ts` (`validateDecline`) | `test/core/state/gate.test.ts`, `test/triggers/gate.test.ts`, `test/property/state.property.test.ts` |
+| Settling is never blocked; the customer letter cites only conceded arguments | `src/usecases/caseReview.ts` (`settle`), `src/core/report/customerParagraph.ts` | `test/golden/judgePath.test.ts`, `test/core/report/*` |
+| Independence: proposer or shared team flagged, recorded, blocking only by setting, never on graph errors | `src/graph/independence.ts`, `src/usecases/caseReview.ts` (`refreshIndependence`, `independenceRefusal`) | `test/graph/independence.test.ts` |
+| Replay resets only the three open claims; decided claims and seeded precedents untouched; the trigger runs no review meanwhile | `src/seed/replay.ts`, `src/jira/workflow.ts` (`ensureReturnTransition`), `src/triggers/gate.ts` | `test/seed/replay.test.ts` |
+| Backtest re-runs each decided case against the wording in force that day, without seeing later precedents | `src/core/report/backtest.ts`, `src/usecases/fairOutcomes.ts` | `test/core/report/backtest.test.ts`, `test/golden/backtest.test.ts` |
+| Graph Documents carry no facts, amounts, names or vulnerability, and only the people on the case see them | `src/graph/reviewDoc.ts`, `src/graph/connector.ts` | `test/graph/graph.test.ts` |
+| Reading a decline letter: cited clause and which edition the quoted words come from | `src/core/letter/readLetter.ts`, `src/resolvers/panel.ts` (`readLetter`), `src/rovo/actions.ts` (`checkLetterAction`) | `test/core/letter/readLetter.test.ts`, `test/resolvers/panel.test.ts`, `test/rovo/actions.test.ts` |
+| The agent's write action answers an argument as the signed-in user, under the panel's rules, and the gate still decides | `src/rovo/actions.ts` (`answerArgumentAction`), `manifest/base.yml` (`answer-argument`, UPDATE) | `test/rovo/actions.test.ts` |
+| A clause that came in or changed at the last renewal is raised (engine 1.1) | `src/core/rules/renewalChange.ts` | `test/core/rules/renewalChange.test.ts` |
+| Engine 1.2, from round 2's named gaps: misrepresentation remedy, exclusion not shown to apply, renewal notice answers the renewal argument | `src/core/rules/clauseAbsent.ts`, `src/core/rules/exclusionUnproven.ts`, `src/core/rules/renewalChange.ts` | `test/core/rules/engine12.test.ts`; judged only on round 3, sealed after the change |
+| Blind tests on real ombudsman decisions, sealed before the engine ran (three rounds, 72 decisions) | `evaluation/fos*/predict.ts`, `score.ts`, `engine-fingerprint.ts` | `evaluation/fos/`, `evaluation/fos2/` and `evaluation/fos3/`: `PROTOCOL.md`, `SEAL.json`, `RESULTS.md` (git history shows seal, then predictions, then score, for each; in round 3 the labels follow the predictions) |
+| The risk is called a score, never a chance or a percentage | `src/frontend/*.jsx`, `src/core/report/boardPack.ts`, `src/rovo/actions.ts`, `prompts/agent-prompt.txt` | `test/core/report/boardPack.test.ts`, `test/rovo/actions.test.ts`, `test/graph/graph.test.ts` |
+
 ## Honest limits
 
 - **Seeded demo data.** The 30 claims, the 6 precedents and the backtest's outcome labels ("overturned" or "stood") are seeded by the app. "8 of 9 flagged" shows the mechanism on labels the author wrote, not accuracy; the page says so.
