@@ -45,17 +45,23 @@ Policy wording changes over time, and each version is an edition. What binds a c
 
 Every source, with its link and the quoted line: [SOURCES.md](SOURCES.md).
 
+## Where it fits the rules
+- The decline gate and its arguments give a firm a record it can use as evidence under **ICOBS 8.1.1R** (handle claims fairly; do not unreasonably reject a claim). A person still decides whether a rejection is reasonable.
+- Outcomes by clause and the board pack can feed **Consumer Duty** outcome monitoring and the board report (PRIN 2A.9.8R, PRIN 2A.8.3R). The four-eyes check supports impartial complaint handling (DISP 1.4.1R) on the complaints side only.
+- Not legal advice and not a compliance tool, and no regulator has reviewed it. Each quoted rule, and what the app does not do for it: [REGULATORY-FIT.md](REGULATORY-FIT.md).
+
 ## Proof from outside
 **Tested on 72 real UK Financial Ombudsman decisions in three sealed rounds** of 24, a fresh set each time, each sealed in a commit before the engine ran:
 - **On wording disputes, the cases it is built for: 5 of 7 overturns flagged, with 3 false alarms in 17**, across three engine versions (3 of the 5 hits sit exactly at the threshold).
 - **0 false alarms in 13 upheld declines** (2 of 11 overturns flagged) in the strictest round, where the outcome labels stayed private until our predictions were public. **Across all 72:** 7 of 24 overturns flagged, 5 false alarms in 48 upheld declines.
 - **24 of 24 controls stayed quiet** (partly by design: a control has one edition).
 - **Misses and false alarms published too.** Overturns that turn on fairness, medical evidence, the burden of proof, whether a misrepresentation qualifies or whether an unusual term was highlighted at sale are outside what it judges.
+- **What the edition history adds** (a post-hoc check on the same 72 cases, not blind, small numbers): reading only today's wording, the same engine flags none of them; all 12 of its flags come from the edition history. Working out which edition the customer agreed to, on its own, adds 2 hits and 2 false alarms on this sample: an even trade, not a clear gain. [Ablation results](evaluation/ablation/RESULTS.md).
 
 **The outcome labels were made by AI agents** reading the published decisions (so were the case encodings), not by people; every brief and disclosure is published. The rounds are small, so treat every rate as rough. Round-by-round caveats, leaks found after scoring, and the commands to reproduce each round from its seal tag: [JUDGES.md](JUDGES.md); every case with the engine's answer: [round 1](evaluation/fos/RESULTS.md), [round 2](evaluation/fos2/RESULTS.md), [round 3](evaluation/fos3/RESULTS.md).
 
 ## How we built it
-Atlassian Forge only: a UI Kit issue panel, admin page and project page; Forge SQL and KVS; async jobs; a function workflow validator and an issue-updated trigger; issue properties with JQL aliases (`advocateRisk`, `advocateUnanswered`, `advocateState`); a read-only "Overturn risk" custom field; Confluence page history as the source of truth; a Rovo agent, actions and MCP; a Teamwork Graph connector and a graph read. No external services (eligible for Runs on Atlassian). The engine is deterministic TypeScript; the app has 1,135 automated tests, including a 20-trap suite that also runs inside Forge as the admin self-test. Every headline claim is mapped to its code and its test in [JUDGES.md](JUDGES.md) ("Claims → code → test").
+Atlassian Forge only: a UI Kit issue panel, admin page and project page; Forge SQL and KVS; async jobs; a function workflow validator and an issue-updated trigger; issue properties with JQL aliases (`advocateRisk`, `advocateUnanswered`, `advocateState`); a read-only "Overturn risk" custom field; Confluence page history as the source of truth; a Rovo agent, actions and MCP; a Teamwork Graph connector and a graph read. No external services (eligible for Runs on Atlassian). The engine is deterministic TypeScript; the app has 1,140 automated tests, including a 20-trap suite that also runs inside Forge as the admin self-test. A public GitHub Actions check (`npm run verify`) reruns them on every push, re-checks the three seals' hashes, and rebuilds each round's predictions from its seal tag. Every headline claim is mapped to its code and its test in [JUDGES.md](JUDGES.md) ("Claims → code → test").
 
 ## Challenges
 - Turning page history into editions with effective dates, and telling a new edition from a silent edit.

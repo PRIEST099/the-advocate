@@ -15,7 +15,9 @@
     "demo:cli": "tsx scripts/demo-cli.ts",
     "manifest": "tsx scripts/compose-manifest.ts --variant core",
     "manifest:check": "tsx scripts/check-manifest.ts",
-    "bundle:check": "node scripts/bundle-check.mjs"
+    "bundle:check": "node scripts/bundle-check.mjs",
+    "verify": "node scripts/verify.mjs",
+    "verify:tags": "node scripts/verify.mjs --tags"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

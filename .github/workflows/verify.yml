@@ -1,0 +1,50 @@
+# Re-proves, on every push and pull request, what a reader can check without an Atlassian login:
+#   verify        typecheck, the full test suite and its coverage gate, the offline manifest check, the hashes each
+#                 sealed round's SEAL.json commits to, score.ts reproducing each RESULTS.json, and the HEAD engine
+#                 fingerprint equal to the round 3 seal;
+#   verify:tags   each seal tag (fos1-seal, fos2-seal, fos3-seal) checked out into its own worktree, installed from
+#                 its own lock file, and its sealed engine re-making that round's committed predictions.json.
+# It does not test the live Forge app, Jira or Confluence, or Rovo; those need a site and a login.
+# No schedule on purpose: it runs only when the code changes. Standard GitHub-hosted runners are free for public repos.
+name: verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/advocate
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history and the seal tags
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # matches the root package.json's pinned Node 24
+          cache: npm
+          cache-dependency-path: apps/advocate/package-lock.json
+
+      # The app has its own lock file. The root lock only pins the Forge CLI and a Node binary for deploying, which
+      # nothing here needs, so it is not installed.
+      - name: Install (apps/advocate, from its lock file)
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify (tests, coverage gate, manifest, seals, scores, fingerprint)
+        run: npm run verify
+
+      - name: Verify seal tags (each tag's own engine re-makes its predictions)
+        if: ${{ !cancelled() }}
+        run: npm run verify:tags
