@@ -1,14 +1,16 @@
 # The Advocate (Codegeist 2026, Apps for Specialized Industries)
 
+![The Advocate in one image. Left: demo claim CLM-1, where the customer agreed to edition E3 and the decline quotes clause 4.7, the gradual-leakage exclusion first added in E4. Middle: Jira's own Transition failed message refusing the decline while 3 arguments are unanswered. Right: 72 real UK ombudsman decisions in 3 sealed rounds; 5 of 7 wording-dispute overturns flagged; 0 false alarms in 13 upheld declines in the strictest round; 24 of 24 controls quiet (partly by design: a control has one edition, so the edition rules cannot fire); all 72: 7 of 24 overturns flagged, 5 false alarms in 48. Small samples; outcome labels by AI agents.](docs/advocate-proof-poster.png)
+
 An Atlassian Forge app for insurance claims: before a claim is declined, it builds the customer's side of the case from the policy wording they actually agreed to (read from Confluence page history), and Jira will not let the decline go out until every argument is answered. It runs entirely on Atlassian (no outside services).
 
 - **Video (4:54):** https://youtu.be/uBxFgm87JLk
-- **Try it:** [apps/advocate/JUDGES.md](apps/advocate/JUDGES.md) (install link and a 6-step solo path with Replay). Measured on a brand-new site: 12 min 15 s from install link to board pack (allow 15 to 20).
+- **Try it:** [apps/advocate/JUDGES.md](apps/advocate/JUDGES.md) (install link and a 6-step solo path with Replay). Measured on a brand-new site: 12 min 15 s from install link to board pack (allow 15 to 20 minutes).
 - **The write-up:** [apps/advocate/SUBMISSION.md](apps/advocate/SUBMISSION.md).
 - **How it is built:** [ARCHITECTURE.md](apps/advocate/ARCHITECTURE.md), [DECISIONS.md](apps/advocate/DECISIONS.md), live run log [M2-LIVE.md](apps/advocate/M2-LIVE.md).
 - **Code and tests:** `apps/advocate` (TypeScript, UI Kit; `npm test`). Deploy with `../../forge deploy` (the `forge` wrapper runs the pinned Forge CLI).
 - **Demo video source:** `videos/` (Remotion and Kokoro narration). `videos/recorder` records the live screen of the judge path.
-- **Sources** for the figures in the write-up: [13-external-evidence.md](13-external-evidence.md).
+- **Sources** for the figures in the write-up: [apps/advocate/SOURCES.md](apps/advocate/SOURCES.md).
 
 ## Proof from outside, in one box
 

@@ -2,9 +2,9 @@
 
 A gate for adverse decisions made against versioned terms: before a claim or complaint is declined, a deterministic engine builds the customer's case, and Jira refuses the decline until a human rebuts or concedes every argument. Design: `ARCHITECTURE.md`; decisions taken while building: `DECISIONS.md`.
 
-**Judges: start with [JUDGES.md](JUDGES.md)** (install, the solo-judge path with Replay, why each permission, honest limits). Live evidence for M2 to M5 and the Rovo agent is in `M2-LIVE.md`.
+**Judges: start with [JUDGES.md](JUDGES.md)** (install, the solo-judge path with Replay, why each permission, honest limits). Video (4:54): https://youtu.be/uBxFgm87JLk. The live run log (installs, timed walks and the Rovo agent checks) is in [M2-LIVE.md](M2-LIVE.md); outside sources are in [SOURCES.md](SOURCES.md).
 
-## M2: Forge app (Admin Preflight and Terms)
+## Forge app: build and check
 
 ```sh
 npm run manifest        # compose manifest.yml (variant core) from manifest/base.yml + manifest/apps.json
@@ -15,9 +15,9 @@ npm run bundle:check    # bundle with the Forge CLI's webpack config and load th
 
 `src/index.ts` re-exports the handlers (`resolver`, `worker`, `onLifecycle`, `hourly`); adapters in `src/adapters` implement `src/core/ports.ts` over Forge SQL, KVS, the `jobs` queue and Jira/Confluence REST. `package.json` has no `"type": "module"` (it breaks deployed Forge functions). See `DECISIONS.md` M2-001 to M2-013.
 
-## M1: the pure core engine
+## The core engine
 
-M1 is `src/core` only: plain TypeScript with no Forge imports, no clock, no randomness and no I/O. It needs no Atlassian login and no network after `npm ci`. Any Node from 22.12 up works (vitest 5 needs 22.12; the Forge CLI, used from M2, needs Node 24). `engines` says `>=22.12` and is not strict.
+The engine is `src/core` only: plain TypeScript with no Forge imports, no clock, no randomness and no I/O. It needs no Atlassian login and no network after `npm ci`. Any Node from 22.12 up works (vitest 5 needs 22.12; the Forge CLI, needed only for the Forge app, needs Node 24). `engines` says `>=22.12` and is not strict.
 
 ```sh
 npm ci                 # install dev dependencies

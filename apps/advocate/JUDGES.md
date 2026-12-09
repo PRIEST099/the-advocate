@@ -2,9 +2,9 @@
 
 **In one sentence:** before an insurance claim or a complaint is declined, The Advocate builds the strongest honest case *for the customer*, from the edition of the policy wording the customer actually agreed to (read from Confluence page history), and Jira will not let the decline go out until a person has rebutted or conceded every argument.
 
-**Why it matters:** many wrongful declines come from quoting the wrong version of the terms: the wording live today instead of the edition the customer actually agreed to. They get overturned months later by an ombudsman, at real cost to the customer and the firm. The terms already live in Confluence, with full page history, and the cases live in Jira. The Advocate reads both and puts a gate in the workflow.
+**Why it matters:** many wrongful declines come from quoting the wrong version of the terms: the wording live today instead of the edition the customer actually agreed to. They get overturned months later by an ombudsman, at real cost to the customer and the firm. The terms already live in Confluence, with full page history, and the cases live in Jira. The Advocate reads both and puts a gate in the workflow. Every outside figure the submission uses, with its link and the quoted line: [SOURCES.md](SOURCES.md).
 
-**Video (4:54):** https://youtu.be/uBxFgm87JLk · **Install:** see Install below (Jira with JSM, Confluence, an organization admin; measured 12 min 15 s from install link to board pack on a brand-new site, allow 15 to 20).
+**Video (4:54):** https://youtu.be/uBxFgm87JLk · **Install:** see Install below (Jira with JSM, Confluence, an organization admin; measured 12 min 15 s from install link to board pack on a brand-new site, allow 15 to 20 minutes).
 
 ## Proof from outside
 
@@ -21,6 +21,15 @@
 - **Who did the work.** The finders, encoders, labeller and verifiers were AI agents. The finders were briefed by group (the control and other-reason groups are defined by the outcome); the encoders and verifiers were briefed outcome-blind; a separate labeller read the outcome. All briefs are published (`evaluation/fos*/agent-briefs.js`), and so is every disclosure.
 - **How to read the numbers.** The labels come from outside decisions, not a test set we wrote, and in round 3 they stayed private until our answers were public. Scores on test sets a team writes itself are usually higher; ours are harder to earn and harder to fake. The rounds are small, so treat every rate as rough.
 - **Reproduce** at the round's seal, because the engine has moved on since: `git checkout fos3-seal`, then in `apps/advocate`: `npx tsx evaluation/fos3/engine-fingerprint.ts && npx tsx evaluation/fos3/predict.ts`, and after checking out the latest commit (which adds the labels), `npx tsx evaluation/fos3/score.ts`. Use `fos2-seal` with `evaluation/fos2` and `fos1-seal` with `evaluation/fos` for the earlier rounds.
+
+### Round by round
+
+Each line is backed by the round's `PROTOCOL.md` and `RESULTS.md`.
+- **How each round was kept honest:** 24 decisions per round, a fresh set every time, chosen by a fixed rule (the first eligible decisions per group, in the finders' order); one set of agents encoded the facts on file at decline time; a separate agent labelled the outcomes; the cases, their hashes and an engine fingerprint were committed before the engine ran, and the predictions before scoring.
+- **Round 1 (engine 1.0):** 0 false alarms in 19 upheld declines; 1 of 5 overturns caught. One miss was a real gap (cover reduced at renewal without the change made clear), so we wrote the renewal rule in engine 1.1 and did **not** re-score the 24.
+- **Round 2 (engine 1.1, fresh 24; the search aimed at renewal changes, disclosed):** both renewal-change overturns caught; 4 of 8 overturns flagged, 5 false alarms in 16. Its two new gaps went into engine 1.2, not re-scored.
+- **Round 3 (engine 1.2, fresh 24, the strictest):** 0 false alarms in 13; 2 of 11 overturns flagged, both wording disputes (2 of 3). Ombudsman reasoning got into 5 case backgrounds (three disclosed before the run, two found after scoring). Without them: 1 of 10 overturns flagged, 0 false alarms in 9, and that hit rests on placeholder dates added by a verifier who had read the investigator's view, so no round 3 hit is fully clean. Strong evidence for staying quiet; weak evidence for catching overturns.
+- **The in-app backtest is not outside evidence:** the demo data is seeded, so it proves only the mechanism (see Honest limits).
 
 ## Install
 

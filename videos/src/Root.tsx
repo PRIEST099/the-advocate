@@ -1,5 +1,5 @@
 import React from 'react';
-import { Composition } from 'remotion';
+import { Composition, Still } from 'remotion';
 import srNarration from './generated/sr.json';
 import advNarration from './generated/adv.json';
 import freshNarration from './generated/fresh.json';
@@ -11,6 +11,7 @@ import { ACCENT } from './lib/theme';
 import { FPS, type Narration } from './lib/timing';
 import { GalleryImage } from './Gallery';
 import { Thumbnail } from './Thumbnail';
+import { Poster } from './Poster';
 
 import { ADV_EXTRA, ADV_LIVES, SR_EXTRA, SR_LIVES } from './config';
 
@@ -31,6 +32,7 @@ export const Root: React.FC = () => (
     <Composition id="Advocate" component={Advocate} durationInFrames={totalFrames(advNarration as Narration, ADV_EXTRA, ADV_LIVES)} fps={FPS} width={1920} height={1080} />
     <Composition id="FreshInstall" component={FreshInstall} durationInFrames={totalFrames(freshNarration as Narration)} fps={FPS} width={1920} height={1080} />
     <Composition id="Gallery" component={GalleryImage} durationInFrames={1} fps={FPS} width={1600} height={900} defaultProps={{ i: 0 }} />
+    <Still id="Poster" component={Poster} width={1600} height={900} />
     <Composition id="Thumbnail" component={Thumbnail} durationInFrames={1} fps={FPS} width={1500} height={1000} defaultProps={{ v: 'a' as const }} />
   </>
 );
