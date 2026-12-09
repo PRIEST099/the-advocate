@@ -1,7 +1,9 @@
 // Rovo actions (GET), shared by the rovo:agent `advocate-agent` and the rovo:mcp server `advocate-mcp`
 // (ARCHITECTURE.md section 5, "Actions and MCP"). Each one reads the work item asUser first and refuses when the
-// caller cannot see it; the issue key comes from the agent's Jira context when present, else from the input, and
-// the caller from context.principal, never from an LLM-supplied input. Output is plain data for the agent to word.
+// caller cannot see it. Reads use the key the user named (the input) when there is one, else the agent's Jira
+// context, so asking about CLM-1 while CLM-3 is open answers for CLM-1 (M6-11). The one write, answer-argument, stays
+// on the work item in view and refuses a different named key. The caller comes from context.principal, never from an
+// LLM-supplied input. Output is plain data for the agent to word.
 import { route } from '@forge/api';
 import type { CaseDeps, IssueRef } from '../usecases/caseReview';
 import { answer, caseView, diffView, type AnswerInput } from '../usecases/caseReview';
@@ -34,10 +36,21 @@ const TYPE_LABEL: Record<string, string> = {
   EXCLUSION_UNPROVEN: 'Exclusion relied on, nothing on file shows it applies',
 };
 
-async function resolveIssue(payload: ActionPayload, read: UserRead): Promise<IssueRef | string> {
-  const fromContext = payload?.context?.jira?.issueKey;
-  const raw = typeof fromContext === 'string' && fromContext ? fromContext : typeof payload?.issueKey === 'string' ? payload.issueKey : '';
-  const key = raw.trim().toUpperCase();
+async function resolveIssue(payload: ActionPayload, read: UserRead, mode: 'read' | 'write' = 'read'): Promise<IssueRef | string> {
+  const norm = (v: unknown) => (typeof v === 'string' ? v.trim().toUpperCase() : '');
+  const fromContext = norm(payload?.context?.jira?.issueKey);
+  const fromInput = norm(payload?.issueKey);
+  let key: string;
+  if (mode === 'write') {
+    // A write stays on the work item in view: never record an answer on another item than the one the user is looking at.
+    if (fromContext && KEY_RE.test(fromInput) && fromInput !== fromContext) {
+      return `You are viewing ${fromContext}. Open ${fromInput} to record an answer on it; nothing was recorded.`;
+    }
+    key = fromContext || fromInput;
+  } else {
+    // A read answers for the work item the user named; the item in view is only the default. Jira still checks access.
+    key = KEY_RE.test(fromInput) ? fromInput : fromContext || fromInput;
+  }
   if (!KEY_RE.test(key)) return 'Give the key of a claim or complaint work item, for example CLM-1.';
   const r = await read(route`/rest/api/3/issue/${key}?fields=project`);
   if (r.status < 200 || r.status >= 300) return `You cannot see ${key}, or it does not exist.`;
@@ -55,7 +68,15 @@ export async function explainDecision(payload: ActionPayload, deps: CaseDeps, re
   if (typeof issue === 'string') return issue;
   const v = await caseView(deps, issue);
   if (!v.facts) return `${issue.issueKey} has no case facts yet, so The Advocate has not reviewed it.`;
-  if (!v.review) return { issueKey: issue.issueKey, reviewed: false, note: 'Facts are saved but no decline has been proposed yet.' };
+  if (!v.review) {
+    return {
+      issueKey: issue.issueKey,
+      reviewed: false,
+      arguments: [],
+      overturnRiskScore: null,
+      note: `Facts are saved on ${issue.issueKey} but no decline has been proposed yet, so there are no arguments and no overturn risk score yet. Use resolve-wording for the edition that applies.`,
+    };
+  }
   const r = v.review;
   return {
     issueKey: issue.issueKey,
@@ -170,7 +191,7 @@ export async function answerArgumentAction(
   accountId: string | undefined,
 ): Promise<unknown> {
   if (!accountId || !/^[A-Za-z0-9:_-]{6,128}$/.test(accountId)) return 'I could not tell who is answering, so nothing was recorded.';
-  const issue = await resolveIssue(payload, read);
+  const issue = await resolveIssue(payload, read, 'write');
   if (typeof issue === 'string') return issue;
   const cfg = await deps.kv.get<{ enabled?: boolean }>(`cfg:project:${issue.projectId}`);
   if (!cfg?.enabled) return 'The Advocate is not enabled for this project.';

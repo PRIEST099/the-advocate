@@ -36,9 +36,34 @@ describe('Rovo actions', () => {
     expect(r.gate).toContain('3 arguments unanswered (1, 2, 3)');
   });
 
-  it('prefers the agent\'s Jira context over the LLM-supplied key', async () => {
-    const r = (await explainDecision({ issueKey: 'CLM-999', context: { jira: { issueKey: 'CLM-1' } } }, deps, canSee)) as Record<string, unknown>;
-    expect(r.issueKey).toBe('CLM-1');
+  it('reads answer for the work item the user named, not the one in view (M6-11); the item in view is the default', async () => {
+    // Asked about CLM-1 while CLM-3 is open: the answer is CLM-1's, never CLM-3's labelled as CLM-1.
+    const named = (await explainDecision({ issueKey: 'CLM-1', context: { jira: { issueKey: 'CLM-3' } } }, deps, canSee)) as Record<string, unknown>;
+    expect(named).toMatchObject({ issueKey: 'CLM-1', agreedEdition: 'E3' });
+    expect(await resolveWording({ issueKey: 'clm-1', context: { jira: { issueKey: 'CLM-3' } } }, deps, canSee)).toMatchObject({ issueKey: 'CLM-1', applicableEdition: 'E3' });
+    const fromView = (await explainDecision({ context: { jira: { issueKey: 'CLM-1' } } }, deps, canSee)) as Record<string, unknown>;
+    expect(fromView.issueKey).toBe('CLM-1');
+    // A malformed input falls back to the item in view; Jira still decides what the caller may see.
+    expect(await explainDecision({ issueKey: 'the claim', context: { jira: { issueKey: 'CLM-1' } } }, deps, canSee)).toMatchObject({ issueKey: 'CLM-1' });
+    expect(await explainDecision({ issueKey: 'CLM-2', context: { jira: { issueKey: 'CLM-1' } } }, deps, canSee)).toMatch(/cannot see CLM-2/);
+  });
+
+  it('answer-argument stays on the work item in view and refuses a different named key, recording nothing', async () => {
+    const reason = 'The renewal schedule shows the customer moved to edition E4 in 2024.';
+    const r = await answerArgumentAction({ issueKey: 'CLM-1', argumentNumber: 2, answer: 'rebut', reason, context: { jira: { issueKey: 'CLM-3' } } }, deps, canSee, 'acc-handler-1');
+    expect(r).toBe('You are viewing CLM-3. Open CLM-1 to record an answer on it; nothing was recorded.');
+    const v = (await explainDecision({ issueKey: 'CLM-1' }, deps, canSee)) as { arguments: { status: string }[] };
+    expect(v.arguments.every((a) => a.status === 'unanswered')).toBe(true);
+  });
+
+  it('explain-decision before a proposal: no arguments and no score, rather than a zero', async () => {
+    const ISSUE4: IssueRef = { issueId: '10044', issueKey: 'CLM-4', projectId: '10001' };
+    const { issueKey: _k, currency: _c, ...facts } = HERO_CASES[0]!;
+    await saveFacts(deps, ISSUE4, facts as FactsInput, 'acc');
+    const sees4 = async () => ({ status: 200, body: { id: '10044', key: 'CLM-4', fields: { project: { id: '10001' } } } });
+    const r = (await explainDecision({ issueKey: 'CLM-4' }, deps, sees4)) as Record<string, unknown>;
+    expect(r).toMatchObject({ issueKey: 'CLM-4', reviewed: false, arguments: [], overturnRiskScore: null });
+    expect(String(r.note)).toMatch(/no decline has been proposed yet/);
   });
 
   it('refuses a work item the caller cannot see, and a malformed key', async () => {

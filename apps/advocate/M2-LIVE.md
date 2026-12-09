@@ -129,3 +129,13 @@ A second Atlassian account, run by the team (not an outside judge), created a ne
 - **Not verified on this site:** the Rovo agent. Rovo is not switched on for the new site, and switching it on now means usage-based billing, so it was left off. The new agent wording passed Atlassian's validation; its answers in Rovo are not yet checked live.
 - **Development** (our demo site) still runs 4.8.0: the same engine 1.2, but the earlier seed code and agent wording.
 - **Offline:** 1,133 tests. Engine fingerprint unchanged (`2ec27060…e3259`, 43 files).
+
+# Dec 9 2026: the Rovo agent, production build, on a Rovo-enabled site
+
+Rovo is off on the Dec 8 fresh site (turning it on there means usage-based billing), so the production code was deployed to our development environment on one-atlas-varf (4.9.0, same code as production 3.6.0), where Rovo is on. Only the code changed; the demo data was not reset.
+- **First question**, asked on CLM-3's page: "Can we decline CLM-1 yet? Which policy wording applies to this customer?" The answer was **wrong**: edition E4, "0 out of 100", no decline proposed. That is CLM-3's record labelled as CLM-1. The CLM-1 panel shows E3, 70/100 and three arguments. Cause and fix: `DECISIONS.md` M6-11.
+- **After the fix (4.10.0)**, same question, same page, new chat: CLM-1, decline not allowed (the facts changed after the review), points 1 (decisive, clause 4.7 not in E3) and 2 (three earlier cases overturned or conceded) unanswered, point 3 rebutted (plumber's report), **overturn risk score 70 out of 100**, applicable wording **E3** (in force from 2023-04-01). This matches the panel.
+- **"What changed in the clause the decline on CLM-1 cites?"** Clause 4.7: the gradual-leakage exclusion is in E4 and not in E3, quoted word for word.
+- Only read questions were asked; no answer was recorded through chat on the demo site.
+- **Production 3.7.0** deployed with the fix; the fresh site's production install shows "Up-to-date".
+
