@@ -29,7 +29,7 @@ Claims handlers and complaints teams at UK insurers, and the managers who answer
 - **Reads the draft decline letter:** paste it, and The Advocate finds the clause it cites and, by matching the quoted words in order, which edition the quoted wording comes from. If the words are not in the customer's edition, it says so before the letter goes out. No AI: clause numbers and quoted words are matched against the indexed editions.
 - **Checks that rebuttals are independent:** a rebuttal by the person who proposed the decline, or by someone in one of their Atlassian teams (read from the Teamwork Graph), is flagged and recorded in the audit trail. A project can make this block "Declined". A graph error never blocks.
 - **Fair Outcomes:** outcomes by state and by clause, a backtest that re-runs past decisions against the wording in force at the time, and a one-click board pack published to Confluence.
-- **Rovo agent and MCP server:** ask "Can we decline this claim yet?" or "Check this decline letter". Four read actions (also the MCP server's tools) and one write: rebut or concede an argument from chat, which Rovo asks the user to confirm. Jira still decides. (Checked live on Dec 9 with the production build on our Rovo-enabled development site. That check found and fixed one bug: asked about CLM-1 from CLM-3's page, the agent had answered with CLM-3's record.)
+- **Rovo agent and MCP server:** ask "Can we decline this claim yet?" or "Check this decline letter". Four read actions (also the MCP server's tools) and one write: rebut or concede an argument from chat, which Rovo asks the user to confirm. Jira still decides. (Checked live on Dec 9 with the same code as production 3.7.0, deployed to our Rovo-enabled development site. That check found and fixed one bug: asked about CLM-1 from CLM-3's page, the agent had answered with CLM-3's record.)
 - **Teamwork Graph connector:** once an organization admin connects it, each case review is written as a Document linked to its work item, with no facts, amounts or names, visible only to the people on the case. On our development site, Rovo Search then found "Case review: CLM-1".
 
 ## Why it matters
@@ -67,7 +67,7 @@ Every case, with the engine's answer: [round 1](evaluation/fos/RESULTS.md), [rou
 - Letting a judge replay the demo without the replay's own status changes starting a review.
 
 ## Accomplishments
-Live on Jira Cloud and Confluence: CLM-1 reviewed at a score of 78 with three arguments, Jira refusing the decline word for word, concede, settle and the customer letter; CLM-2 rebutted and declined; Fair Outcomes and the board pack; the Rovo agent answering from the case; case reviews in the Teamwork Graph, found by Rovo Search (all on our development site). On Dec 8 the production install link (3.6.0, after one setup fix) gave the same figures for the 6-step judge path on a brand-new site.
+Live on Jira Cloud and Confluence: CLM-1 reviewed at a score of 78 with three arguments, Jira refusing the decline word for word, concede, settle and the customer letter; CLM-2 rebutted and declined; Fair Outcomes and the board pack; the Rovo agent answering from the case; case reviews in the Teamwork Graph, found by Rovo Search (all on our development site). On Dec 9 the production install link (3.7.0) went from install to board pack in 12 min 15 s on a brand-new site, with every figure as JUDGES.md states.
 
 ## What we learned
 Fairness is easier to enforce than to promise: putting the gate in the workflow means nobody has to remember to be fair.
