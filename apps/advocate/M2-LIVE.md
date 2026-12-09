@@ -139,3 +139,26 @@ Rovo is off on the Dec 8 fresh site (turning it on there means usage-based billi
 - Only read questions were asked; no answer was recorded through chat on the demo site.
 - **Production 3.7.0** deployed with the fix; the fresh site's production install shows "Up-to-date".
 
+# Dec 9 2026: a timed walk of the production link on a brand-new site
+
+A second new free site, `advocate-walk-dec9`, created by our second account (the team's, not an outside judge's): Jira, then Confluence, then Jira Service Management, 11 minutes from the signup page (including a pause to accept the JSM terms). The walk then followed `JUDGES.md` literally, on production 3.7.0, driven by a script in a real browser. Times are UTC, from a log written as it ran.
+
+| Stage | From → to | Time |
+|---|---|---|
+| Open the install link, pick the site, tick Confluence, press Install | 07:18:06 → 07:20:08 | 2:02 (includes about a minute of our script retrying the site picker) |
+| Install finishes (Jira and Confluence connected) | 07:20:08 → by 07:22:08 | under 2:00 |
+| Step 1: admin page → Terms → Set up demo terms, all seven steps done | 07:23:15 → 07:24:23 (log "job seed: done") | 1:08 |
+| Steps 2 to 6: CLM-1 proposed, refused, conceded, settled; CLM-2 proposed, three rebuttals, declined; Fair Outcomes, backtest, board pack | 07:25:46 → 07:30:21 | 4:35 |
+| **Install link to board pack** | 07:18:06 → 07:30:21 | **12:15** |
+
+A person reading each screen will be slower than a script; our estimate is 15 to 20 minutes.
+
+**Figures, all as `JUDGES.md` states them:**
+- Setup: "Project CLM, cases use "Task"", 30 claims (CLM-1 to CLM-3 open), terms read from Confluence page 327681 (5 versions, 4 editions, hashes match), gate attached. No setup failure this time.
+- CLM-1: 78/100, E3 agreed, E4 cited, weights 60, 25, 25. Declined refused with "3 arguments unanswered (1, 2, 3)". After conceding 1: "1 decisive argument conceded (1)". Settle gave Settled and the letter ("…(edition E3). We have decided to settle your claim for £12,845.00…").
+- CLM-2: 75/100 (60, 30 for four earlier cases, 10). After three rebuttals: 0/100, "A decline would be allowed", three "Not an independent review" notices. Declined went through.
+- Fair Outcomes: open 1, declined 14, settled 15, £165,698. Backtest "8 of 9 overturned flagged, 2 false alarms (seeded labels)". Board pack published to Confluence.
+- Production logs: no errors or warnings.
+
+**One thing for judges:** on a new site the panel does not open by itself the first time. Press the **Case for the customer** button under the work item's title. `JUDGES.md` now says so.
+
