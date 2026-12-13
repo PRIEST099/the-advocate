@@ -68,6 +68,21 @@ describe('runPreflight (SHARED.md section 7)', () => {
     expect(await w.kv.get(QUEUE_HEALTH_KEY)).toMatchObject({ pingAt: w.clock.now() });
   });
 
+  it('reports the gate and project that demo setup attached when no mode is chosen', async () => {
+    const w = fakeWorld();
+    let r = await runPreflight(w.ports);
+    expect(r.checks.find((c) => c.id === 'gate-mode')?.status).toBe('warn');
+    expect(r.checks.find((c) => c.id === 'status-map')?.status).toBe('warn');
+    await w.kv.set('demo:claims', { id: '10001', key: 'CLM', gate: { validatorAttached: true, statuses: { declined: { name: 'Declined' } } } });
+    r = await runPreflight(w.ports);
+    expect(r.checks.find((c) => c.id === 'gate-mode')?.status).toBe('warn'); // validator recorded, but no status map yet
+    await w.kv.set('cfg:status:10001', { transitions: { declined: '31' } });
+    await w.kv.set('cfg:project:10001', { enabled: true });
+    r = await runPreflight(w.ports);
+    expect(r.checks.find((c) => c.id === 'gate-mode')).toMatchObject({ status: 'ok', detail: 'Attached by setup to "Declined" on CLM: Jira refuses it while an argument is unanswered or a decisive one is conceded.' });
+    expect(r.checks.find((c) => c.id === 'status-map')).toMatchObject({ status: 'ok', detail: 'Enabled on CLM.' });
+  });
+
   it('names the gate mode honestly', async () => {
     const w = fakeWorld();
     await w.kv.set('gate:mode', 'panel-only');

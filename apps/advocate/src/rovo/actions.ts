@@ -2,8 +2,9 @@
 // (ARCHITECTURE.md section 5, "Actions and MCP"). Each one reads the work item asUser first and refuses when the
 // caller cannot see it. Reads use the key the user named (the input) when there is one, else the agent's Jira
 // context, so asking about CLM-1 while CLM-3 is open answers for CLM-1 (M6-11). The one write, answer-argument, stays
-// on the work item in view and refuses a different named key. The caller comes from context.principal, never from an
-// LLM-supplied input. Output is plain data for the agent to word.
+// on the work item in view and refuses a different named key, and it needs Edit issues on that item, checked asUser
+// and failing closed (M6-12). The caller comes from context.principal, never from an LLM-supplied input. Output is
+// plain data for the agent to word.
 import { route } from '@forge/api';
 import type { CaseDeps, IssueRef } from '../usecases/caseReview';
 import { answer, caseView, diffView, type AnswerInput } from '../usecases/caseReview';
@@ -11,6 +12,7 @@ import { letterFindings, readLetter } from '../core/letter/readLetter';
 import { buildTermsIndex } from '../core/terms/buildTermsIndex';
 import { resolveEdition } from '../core/terms/resolveEdition';
 import { isISODate } from '../core/dates';
+import { checkEditIssue, editRefusal } from '../adapters/permissions';
 
 export interface ActionPayload {
   issueKey?: unknown;
@@ -181,18 +183,22 @@ export async function checkLetterAction(payload: ActionPayload & { letterText?: 
 /**
  * answer-argument (UPDATE, agent only): rebut or concede one argument on the caller's behalf, under exactly the
  * panel's rules (a rebuttal needs a reason of at least 30 characters; argument 1 may need an evidence reference).
- * Rovo asks the user to confirm before it runs. The actor is the Forge principal, never an LLM-supplied value, and
- * the caller must be able to see the work item. Jira's validator still decides whether a decline may go out.
+ * Rovo asks the user to confirm before it runs. The actor is the Forge principal, never an LLM-supplied value; the
+ * caller must be able to see the work item and hold Edit issues on it (M6-12; a failed check refuses). Jira's
+ * validator still decides whether a decline may go out.
  */
 export async function answerArgumentAction(
   payload: ActionPayload & { argumentNumber?: unknown; answer?: unknown; reason?: unknown; evidenceRef?: unknown },
   deps: CaseDeps,
   read: UserRead,
   accountId: string | undefined,
+  opts: { editCheckTimeoutMs?: number } = {},
 ): Promise<unknown> {
   if (!accountId || !/^[A-Za-z0-9:_-]{6,128}$/.test(accountId)) return 'I could not tell who is answering, so nothing was recorded.';
   const issue = await resolveIssue(payload, read, 'write');
   if (typeof issue === 'string') return issue;
+  const edit = await checkEditIssue(read, issue.issueKey, opts.editCheckTimeoutMs);
+  if (!edit.allowed) return editRefusal(issue.issueKey, edit);
   const cfg = await deps.kv.get<{ enabled?: boolean }>(`cfg:project:${issue.projectId}`);
   if (!cfg?.enabled) return 'The Advocate is not enabled for this project.';
   const n = typeof payload.argumentNumber === 'number' ? payload.argumentNumber : Number(payload.argumentNumber);

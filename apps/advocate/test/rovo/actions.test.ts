@@ -9,7 +9,12 @@ import { fakeWorld } from '../support/fakes';
 import { MemCaseStore } from '../support/memCaseStore';
 
 const ISSUE: IssueRef = { issueId: '10042', issueKey: 'CLM-1', projectId: '10001' };
-const canSee = async (path: unknown) => (String(path).includes('CLM-1') ? { status: 200, body: { id: '10042', key: 'CLM-1', fields: { project: { id: '10001' } } } } : { status: 404, body: {} });
+// The caller can see and edit CLM-1 only; Jira answers the Edit issues check (M6-12) as it does live.
+const canSee = async (path: unknown) => {
+  const p = String(path);
+  if (p.startsWith('/rest/api/3/mypermissions')) return { status: 200, body: { permissions: { EDIT_ISSUES: { havePermission: p.includes('issueKey=CLM-1&') } } } };
+  return p.includes('CLM-1') ? { status: 200, body: { id: '10042', key: 'CLM-1', fields: { project: { id: '10001' } } } } : { status: 404, body: {} };
+};
 
 describe('Rovo actions', () => {
   let deps: CaseDeps;
@@ -54,6 +59,23 @@ describe('Rovo actions', () => {
     expect(r).toBe('You are viewing CLM-3. Open CLM-1 to record an answer on it; nothing was recorded.');
     const v = (await explainDecision({ issueKey: 'CLM-1' }, deps, canSee)) as { arguments: { status: string }[] };
     expect(v.arguments.every((a) => a.status === 'unanswered')).toBe(true);
+  });
+
+  it('answer-argument needs Edit issues on the work item in view (M6-12); reads do not ask for it', async () => {
+    const reason = 'The renewal schedule shows the customer moved to edition E4 in 2024.';
+    const paths: string[] = [];
+    const browseOnly = async (path: unknown) => {
+      paths.push(String(path));
+      if (String(path).startsWith('/rest/api/3/mypermissions')) return { status: 200, body: { permissions: { EDIT_ISSUES: { havePermission: false } } } };
+      return canSee(path);
+    };
+    expect(await explainDecision({ issueKey: 'CLM-1' }, deps, browseOnly)).toMatchObject({ issueKey: 'CLM-1', overturnRiskScore: 78 });
+    expect(paths.some((p) => p.includes('mypermissions'))).toBe(false);
+    const r = await answerArgumentAction({ argumentNumber: 2, answer: 'rebut', reason, context: { jira: { issueKey: 'CLM-1' } } }, deps, browseOnly, 'acc-handler-1');
+    expect(r).toBe('You need permission to edit CLM-1 to record this. Nothing was recorded.');
+    expect(paths.at(-1)).toBe('/rest/api/3/mypermissions?issueKey=CLM-1&permissions=EDIT_ISSUES');
+    const v = (await explainDecision({ issueKey: 'CLM-1' }, deps, canSee)) as { arguments: { status: string }[] };
+    expect(v.arguments.every((x) => x.status === 'unanswered')).toBe(true);
   });
 
   it('explain-decision before a proposal: no arguments and no score, rather than a zero', async () => {

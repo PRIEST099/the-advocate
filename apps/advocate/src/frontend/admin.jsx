@@ -1,5 +1,6 @@
 // Admin page (jira:adminPage `advocate-admin`, UI Kit): Preflight and Terms tabs (M2), Teamwork Graph tab (M5-2),
-// Replay the demo (Terms tab) and the Projects tab with the independence setting (M6).
+// Replay the demo (Terms tab) and the Projects tab with the independence setting (M6). Roadmap step 10 adds the
+// "Start here" tab, first: the six judge steps in short form and three read-only checks (resolver `startHere`).
 // Every surface has loading (Spinner), error (SectionMessage with retry and a reference) and empty states.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ForgeReconciler, {
@@ -10,6 +11,9 @@ import ForgeReconciler, {
   Heading,
   Inline,
   Label,
+  Link,
+  List,
+  ListItem,
   Lozenge,
   SectionMessage,
   Select,
@@ -49,9 +53,131 @@ function ErrorBox({ result, onRetry }) {
   );
 }
 
-function when(ms) {
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** "2023-04-01" -> "1 Apr 2023"; anything else is shown as given. */
+export function readableDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m || !MONTHS[Number(m[2]) - 1]) return iso || '';
+  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
+/** Epoch ms -> "9 Dec 2026, 14:05 UTC". */
+export function when(ms) {
   if (!ms) return 'never';
-  return new Date(ms).toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+  const iso = new Date(ms).toISOString();
+  return `${readableDate(iso.slice(0, 10))}, ${iso.slice(11, 16)} UTC`;
+}
+
+// ---------------------------------------------------------------- Start here
+
+/** Amber, never red: a probe reports what it found, it does not block anything. */
+const PROBE_LOZENGE = { ok: ['success', 'Ready'], warn: ['moved', 'Not yet'] };
+
+/** The six judge steps (JUDGES.md, "Solo-judge path"), short. `k` holds the real keys of the three open claims. */
+export function judgeSteps(k) {
+  return [
+    `Set up the demo: Terms tab, Set up demo terms (about a minute). Already ran on this site? Press Replay the demo from the start on the same tab instead. Optional, before step 2: open ${k[0]}, press Edit facts in its panel, paste a draft decline letter into Decline letter and press Read the letter.`,
+    `Open ${k[0]} and move it to Decline proposed with Jira's own status button. Expect: agreed E3, cited E4, overturn risk score 78/100, three arguments.`,
+    `Move ${k[0]} to Declined: Jira refuses, "3 arguments unanswered (1, 2, 3)".`,
+    `Concede argument 1 and try Declined again: still refused. Press Settle in the customer's favour: status Settled and a draft letter for the customer.`,
+    `${k[1]}: move it to Decline proposed (score 75/100), rebut all three arguments (30 or more characters each; argument 1 needs an evidence reference such as RENEWAL-SCHEDULE-2024). The panel says "A decline would be allowed", and Declined goes through.`,
+    `Project sidebar, Fair Outcomes: 1 open, 14 declined, 15 settled; the Backtest tab; Generate board pack. When you are done, Replay the demo from the start leaves the site ready for the next person.`,
+  ];
+}
+
+const DEFAULT_KEYS = ['CLM-1', 'CLM-2', 'CLM-3'];
+
+/** "3 of 3 checks ready" / "1 of 3 checks ready: Demo project present, Workflow gate attached not yet". */
+export function probeSummary(probes) {
+  const ready = probes.filter((p) => p.status === 'ok').length;
+  const notYet = probes.filter((p) => p.status !== 'ok').map((p) => p.title);
+  return `${ready} of ${probes.length} checks ready${notYet.length ? `: ${notYet.join(', ')} not yet` : ''}.`;
+}
+
+function StartHereTab({ onOpenTerms }) {
+  const [state, setState] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setState(await call('startHere'));
+    setLoading(false);
+  }, []);
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const d = state && state.ok ? state.data : null;
+  const keys = d && d.heroKeys.length === 3 ? d.heroKeys : DEFAULT_KEYS;
+  const allReady = d && d.probes.every((p) => p.status === 'ok');
+  return (
+    <Stack space="space.300">
+      <Stack space="space.100">
+        <Heading size="small">Start here</Heading>
+        <Text>
+          Demo walkthrough: six steps on the demo claims, about 15 to 20 minutes reading as you go. Nothing on this tab changes your site: the checks
+          below only read what setup recorded.
+        </Text>
+      </Stack>
+
+      <Stack space="space.100">
+        <Inline space="space.100" alignBlock="center" shouldWrap>
+          <Heading size="xsmall">Checks</Heading>
+          {d ? <Text weight="medium">{probeSummary(d.probes)}</Text> : null}
+          {loading ? <Spinner size="small" label="Checking" /> : null}
+        </Inline>
+        {state && !state.ok ? <ErrorBox result={state} onRetry={load} /> : null}
+        {d
+          ? d.probes.map((p) => (
+              <Inline key={p.id} space="space.100" alignBlock="start" shouldWrap>
+                <Lozenge appearance={PROBE_LOZENGE[p.status][0]}>{PROBE_LOZENGE[p.status][1]}</Lozenge>
+                <Stack space="space.025">
+                  <Text weight="medium">{p.title}</Text>
+                  <Text color="color.text.subtle">{p.detail}</Text>
+                </Stack>
+              </Inline>
+            ))
+          : null}
+        <Inline space="space.100" alignBlock="center" shouldWrap>
+          {d && !allReady ? (
+            <Button appearance="primary" onClick={onOpenTerms}>
+              Open the Terms tab to set up the demo
+            </Button>
+          ) : null}
+          <Button isDisabled={loading} onClick={load}>
+            Check again
+          </Button>
+          {d ? <Text color="color.text.subtle">Checked {when(d.at)}</Text> : null}
+        </Inline>
+      </Stack>
+
+      <SectionMessage appearance="information" title="New site: open the panel once by hand">
+        <Text>
+          The first time on a new site, the Case for the customer panel may not open on its own. Press the Case for the customer button under the
+          work item's title; after that it opens with the work item.
+        </Text>
+      </SectionMessage>
+
+      <Stack space="space.100">
+        <Heading size="xsmall">The six steps</Heading>
+        <List type="ordered">
+          {judgeSteps(keys).map((t, i) => (
+            <ListItem key={i}>
+              <Text>{t}</Text>
+            </ListItem>
+          ))}
+        </List>
+        <Inline space="space.200" alignBlock="center" shouldWrap>
+          <Text>
+            <Link href={`/browse/${keys[0]}`}>Open {keys[0]}</Link>
+          </Text>
+          <Text>
+            <Link href={`/browse/${keys[1]}`}>Open {keys[1]}</Link>
+          </Text>
+          <Text color="color.text.subtle">Fair Outcomes is in the claims project's sidebar.</Text>
+        </Inline>
+      </Stack>
+    </Stack>
+  );
 }
 
 // ---------------------------------------------------------------- Preflight
@@ -248,8 +374,8 @@ function ReplayDemo({ ready, onChanged }) {
       <Heading size="small">Replay the demo</Heading>
       <Text>
         Puts the three open demo claims back where setup left them: open in Jira, seeded facts, no review, no answers, no audit trail, and no
-        precedent from settling them (the six seeded precedents and the 27 decided claims are not touched). Use it before a fresh run of the judge
-        path.
+        precedent from settling them (the six seeded precedents and the 27 decided claims are not touched). Use it before a fresh walkthrough of the
+        demo.
       </Text>
       <Inline space="space.100" alignBlock="center">
         <Button onClick={replay} isDisabled={busy || !ready}>
@@ -312,7 +438,7 @@ function TermsTable({ rows, onIndex, busyKey }) {
           },
           {
             key: 'editions',
-            content: <Text>{report ? report.editions.map((e) => `${e.editionId} from ${e.effectiveFrom}`).join(', ') : '-'}</Text>,
+            content: <Text>{report ? report.editions.map((e) => `${e.editionId} from ${readableDate(e.effectiveFrom)}`).join(', ') : '-'}</Text>,
           },
           {
             key: 'indexed',
@@ -551,7 +677,7 @@ function GraphTab() {
               <Lozenge appearance={r.push.ok ? 'success' : 'removed'}>{r.push.ok ? 'Pushed' : 'Refused'}</Lozenge>
               {r.index ? <Lozenge appearance={(INDEX_LABEL[r.index] || ['', 'default'])[1]}>{(INDEX_LABEL[r.index] || [r.index])[0]}</Lozenge> : null}
               <Text size="small" color="color.text.subtle">
-                {r.push.pushedAt.slice(0, 16).replace('T', ' ')} UTC{r.push.ok ? '' : `: ${r.push.message}`}
+                {Number.isFinite(Date.parse(r.push.pushedAt)) ? when(Date.parse(r.push.pushedAt)) : r.push.pushedAt}{r.push.ok ? '' : `: ${r.push.message}`}
               </Text>
             </>
           ) : (
@@ -617,7 +743,7 @@ function ProjectsTab() {
       {projects.length === 0 ? <Text color="color.text.subtle">No enabled project has cases yet.</Text> : null}
       {projects.map((p) => (
         <Inline key={p.projectId} space="space.150" alignBlock="center" shouldWrap>
-          <Text weight="bold">{p.projectKey}</Text>
+          <Label labelFor={`mode-${p.projectId}`}>{p.projectKey}</Label>
           <Text color="color.text.subtle">{p.termsKey}</Text>
           <Box xcss={modeBox}>
             <Select
@@ -661,9 +787,11 @@ function App() {
     return () => clearTimeout(t);
   }, [boot, load]);
 
+  // Tab order: Start here (0), Preflight (1), Terms (2), Teamwork Graph (3), Projects (4).
+  const TERMS_TAB = 2;
   const onAction = async (action) => {
     if (action === 'migrate') await load();
-    if (action === 'seed' || action === 'reindex') setTab(1);
+    if (action === 'seed' || action === 'reindex') setTab(TERMS_TAB);
     setNonce(nonce + 1);
   };
 
@@ -694,11 +822,17 @@ function App() {
         </Text>
         <Tabs id="advocate-admin-tabs" selected={tab} onChange={(i) => setTab(i)}>
           <TabList>
+            <Tab>Start here</Tab>
             <Tab>Preflight</Tab>
             <Tab>Terms</Tab>
             <Tab>Teamwork Graph</Tab>
             <Tab>Projects</Tab>
           </TabList>
+          <TabPanel>
+            <Box paddingBlock="space.200">
+              <StartHereTab key={`s${nonce}`} onOpenTerms={() => setTab(TERMS_TAB)} />
+            </Box>
+          </TabPanel>
           <TabPanel>
             <Box paddingBlock="space.200">
               <PreflightTab key={`p${nonce}`} onAction={onAction} />
@@ -724,6 +858,8 @@ function App() {
     </Box>
   );
 }
+
+export { App };
 
 ForgeReconciler.render(
   <React.StrictMode>

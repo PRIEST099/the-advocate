@@ -162,3 +162,25 @@ A person reading each screen will be slower than a script; our estimate is 15 to
 
 **One thing for judges:** on a new site the panel does not open by itself the first time. Press the **Case for the customer** button under the work item's title. `JUDGES.md` now says so.
 
+
+# Dec 12 2026: production 3.8.0 on the Dec 9 site, and the agent on a Codegeist demo site
+
+**Demo site.** `forge site provision` (the free, Rovo-enabled Codegeist demo site) answered that our account already has one: one-atlas-varf, active until 2027-03-03. That is the development site used throughout this log, so the agent checks on Dec 4 and Dec 9 already ran on a Codegeist demo site. A site holds one environment, and its demo data stays as it is, so production was walked on the Dec 9 test site instead.
+
+**Production 3.8.0** (the edit-permission check, the verdict-first panel, Start here, Wording changes; engine unchanged) was deployed and upgraded itself on `advocate-walk-dec9` ("Up-to-date"). Walk by our second account, scripted, following `JUDGES.md`:
+
+| Stage | From → to | Time |
+|---|---|---|
+| Admin page: Start here showed 3 of 3 checks ready; Terms → Replay the demo from the start | 06:23:27 | |
+| Optional letter check, then steps 2 to 6, ending with the board pack in Confluence | → 06:29:20 | 5:53 |
+
+**Figures, all as `JUDGES.md` states them:**
+- Start here: terms indexed (4 editions, 5 versions read from Confluence page history), project CLM with 30 of 30 claims, gate attached to "Declined".
+- Edit facts → Decline letter → Read the letter: "Cites clause 4.7", the quoted words "are in edition E4 but not in E3, the edition the customer agreed to".
+- CLM-1: panel opened on its own, verdict first ("Decline blocked: 3 of 3 arguments unanswered"), Agreed E3, Cited E4, 78/100, weights 60, 25, 25; View diff "Not in this edition." for E3. Declined refused: "3 arguments unanswered (1, 2, 3)". After conceding 1: "1 decisive argument conceded (1)". Settle: status Settled, letter "…(edition E3). We have decided to settle your claim for £12,845.00…".
+- CLM-2: 75/100 (60; 30 for four earlier cases; 10). After three rebuttals (argument 1 with evidence `RENEWAL-SCHEDULE-2024`): "A decline would be allowed", 0/100, three "Not an independent review" notices. Declined went through.
+- Fair Outcomes: open 1 (£3,121), declined 14 (£38,509), settled 15 (£124,068), all 30 (£165,698). Backtest "8 of 9 overturned flagged, 2 false alarms (seeded labels)". Wording changes: agreed E1 2, E2 5, E3 15, E4 8; E2 to E3 lists CLM-14, E3 to E4 lists CLM-2 and CLM-13, the E4 silent edit lists open CLM-3. Board pack published to Confluence with the Wording changes section.
+- Production logs (15 minutes): INFO lines only, no errors or warnings.
+- Replay afterwards put CLM-1 and CLM-2 back to Open for the next person.
+
+**The agent on 3.8.0's code.** On one-atlas-varf (development 4.11.0, the same code as production 3.8.0), from CLM-3's page, The Advocate agent was asked "Can we decline CLM-1 yet?" and answered for CLM-1, not CLM-3: decline not allowed, the gate blocked because the case facts or terms changed after the review was built, score 70 out of 100, as CLM-1's panel shows on that site. A read only; the demo data was not changed. Not checked live: the agent's write (`answer-argument`) under the new edit check; `test/adversarial/writePermission.test.ts` covers it.

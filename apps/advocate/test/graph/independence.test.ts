@@ -249,7 +249,11 @@ describe('panel: answering runs the independence check as the caller', () => {
     const calls: unknown[] = [];
     const h = panelHandlers({
       ensureSchema: async () => true,
-      userRead: async () => ({ status: 200, body: { id: ISSUE.issueId, key: ISSUE.issueKey, fields: { project: { id: ISSUE.projectId } } } }),
+      // Writes ask Jira for Edit issues first (M6-12); this caller holds it.
+      userRead: async (path) =>
+        String(path).startsWith('/rest/api/3/mypermissions')
+          ? { status: 200, body: { permissions: { EDIT_ISSUES: { havePermission: true } } } }
+          : { status: 200, body: { id: ISSUE.issueId, key: ISSUE.issueKey, fields: { project: { id: ISSUE.projectId } } } },
       permissions: () => ({ isJiraAdmin: async () => ({ ok: true as const, value: false }) }),
       deps: () => deps,
       twg: graphWith({ [PROPOSER]: [NORTH], [SAME_TEAM]: [NORTH] }, calls),

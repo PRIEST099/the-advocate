@@ -1,5 +1,5 @@
 // Fair Outcomes (jira:projectPage `fair-outcomes`, ARCHITECTURE.md sections 1 step 7 and 6): outcomes by state
-// and by clause, the backtest over the decided cases, and the board pack published to Confluence.
+// and by clause, the backtest over the decided cases, the wording changes, and the board pack published to Confluence.
 //
 // A case's state comes from Jira itself: one JQL search reads every case's status, mapped through the status ids
 // The Advocate set up (cfg:status). Risk is the latest review's current risk where a review exists.
@@ -13,7 +13,8 @@ import { backtest, backtestHeadline } from '../core/report/backtest';
 import { boardPack } from '../core/report/boardPack';
 import { outcomes } from '../core/report/outcomes';
 import { currentRisk } from '../core/review/risk';
-import type { BacktestResult, LabelledCase, OutcomeRecord, OutcomesView, TermsIndex } from '../core/types';
+import type { BacktestResult, CaseFacts, LabelledCase, OutcomeRecord, OutcomesView, TermsIndex } from '../core/types';
+import { wordingChangesSection, wordingClaimFromFacts, wordingImpact, type WordingImpact } from '../report/wordingImpact';
 import type { ConfluencePort } from '../core/ports';
 import type { CaseDeps } from './caseReview';
 import type { StatusMap } from '../triggers/gate';
@@ -31,13 +32,21 @@ export interface FairOutcomesView {
   outcomes: OutcomesView;
   records: OutcomeRecord[];
   backtest: { threshold: number; headline: string; result: BacktestResult; labelsSource: 'SEEDED' | 'REAL' } | null;
+  /** The "Wording changes" tab, one entry per terms index the cases use; null if it could not be built. */
+  wording: WordingImpact[] | null;
+}
+
+interface CaseState {
+  facts: CaseFacts;
+  state: OutcomeRecord['state'];
 }
 
 /** All cases of the project as Fair Outcomes rows, with their state read from Jira. */
-async function records(deps: CaseDeps, projectId: string, projectKey: string, search: Search): Promise<OutcomeRecord[]> {
+async function records(deps: CaseDeps, projectId: string, projectKey: string, search: Search): Promise<{ rows: OutcomeRecord[]; states: CaseState[] }> {
   const map = await deps.kv.get<StatusMap>(`cfg:status:${projectId}`);
   const statusOf = new Map((await search(`project = ${projectKey} ORDER BY key ASC`)).map((r) => [r.key, r.statusId]));
   const out: OutcomeRecord[] = [];
+  const states: CaseState[] = [];
   for (const c of await deps.cases.listCases(projectId)) {
     const statusId = statusOf.get(c.issueKey);
     const state: OutcomeRecord['state'] = map && statusId === map.declined ? 'DECLINED' : map && statusId === map.settled ? 'SETTLED' : 'OPEN';
@@ -47,8 +56,29 @@ async function records(deps: CaseDeps, projectId: string, projectKey: string, se
     if (c.facts.category) r.category = c.facts.category;
     if (latest) r.risk = currentRisk(latest.arguments);
     out.push(r);
+    states.push({ facts: c.facts, state });
   }
-  return out;
+  return { rows: out, states };
+}
+
+/**
+ * The "Wording changes" report (src/report/wordingImpact.ts) for every terms index the project's cases use. Read-only
+ * and outside the engine: it changes no score, argument or gate. A failure here never takes the rest of the page down.
+ */
+async function wordingChanges(deps: CaseDeps, states: CaseState[]): Promise<WordingImpact[] | null> {
+  try {
+    const out: WordingImpact[] = [];
+    for (const key of [...new Set(states.map((s) => s.facts.termsKey))].sort()) {
+      const versions = await deps.terms.listVersions(key);
+      if (versions.length === 0) continue;
+      const index = buildTermsIndex(key, versions);
+      out.push(wordingImpact(index, states.map((s) => wordingClaimFromFacts(s.facts, s.state, index))));
+    }
+    return out;
+  } catch (e) {
+    console.error(`[advocate] wordingChanges: ${e instanceof Error ? e.message : String(e)}`);
+    return null;
+  }
 }
 
 async function runBacktest(deps: CaseDeps, projectId: string, labels: Record<string, DemoLabel>): Promise<FairOutcomesView['backtest']> {
@@ -83,9 +113,14 @@ async function runBacktest(deps: CaseDeps, projectId: string, labels: Record<str
 }
 
 export async function fairOutcomes(deps: CaseDeps, project: { id: string; key: string }, search: Search): Promise<FairOutcomesView> {
-  const rows = await records(deps, project.id, project.key, search);
+  const { rows, states } = await records(deps, project.id, project.key, search);
   const labels = (await deps.kv.get<Record<string, DemoLabel>>('demo:labels')) ?? {};
-  return { outcomes: outcomes(rows), records: rows, backtest: await runBacktest(deps, project.id, labels) };
+  return {
+    outcomes: outcomes(rows),
+    records: rows,
+    backtest: await runBacktest(deps, project.id, labels),
+    wording: await wordingChanges(deps, states),
+  };
 }
 
 /** Publishes the board pack as a new Confluence page next to the terms page. */
@@ -101,13 +136,15 @@ export async function publishBoardPack(
   const page = await deps.confluence.getPage(doc.pageId);
   if (!page.ok || !page.value) return { ok: false, message: 'The terms page could not be read, so the space is unknown.' };
   const title = `Fair Outcomes board pack, ${project.key}, ${today} ${new Date(deps.clock.now()).toISOString().slice(11, 16)} UTC`;
-  const storage = boardPack({
+  const pack = boardPack({
     title: `Fair Outcomes: ${project.key}`,
     generatedOn: today,
     engineVersion: ENGINE_VERSION,
     outcomes: view.outcomes,
     ...(view.backtest ? { backtest: { result: view.backtest.result, threshold: view.backtest.threshold, labelsSource: view.backtest.labelsSource } } : {}),
   });
+  // The core board pack is left as it is; the short "Wording changes" section is appended after it.
+  const storage = view.wording && view.wording.length > 0 ? `${pack}\n${wordingChangesSection(view.wording)}` : pack;
   const created = await deps.confluence.createPage({ spaceId: page.value.spaceId, title, storage });
   if (!created.ok) return { ok: false, message: `Confluence refused the page: ${created.message}` };
   return { ok: true, pageId: created.value.id, title };

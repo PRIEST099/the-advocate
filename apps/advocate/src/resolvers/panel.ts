@@ -1,7 +1,8 @@
 // Issue panel "Case for the customer" (jira:issuePanel `advocate-panel`). ARCHITECTURE.md section 5,
 // "Resolver authorisation": the issue comes from context.extension.issue, never from the payload; before returning
 // case data or accepting an answer, one asUser read confirms the caller can see the issue (and gives the project id
-// we trust); `actor` is always context.accountId. Enabling a project needs Jira admin.
+// we trust); `actor` is always context.accountId. Every write (WRITES below) also needs Edit issues on the work item,
+// checked asUser and failing closed (DECISIONS.md M6-12, SECURITY.md). Enabling a project needs Jira admin.
 import { route } from '@forge/api';
 import type { PermissionPort } from '../core/ports';
 import type { CaseFacts } from '../core/types';
@@ -11,6 +12,7 @@ import { buildTermsIndex } from '../core/terms/buildTermsIndex';
 import { resolveEdition } from '../core/terms/resolveEdition';
 import { isISODate } from '../core/dates';
 import { call, isOk, type HttpResult } from '../adapters/http';
+import { checkEditIssue, editRefusal } from '../adapters/permissions';
 import { statusKey, type StatusMap } from '../triggers/gate';
 import { bestEffort, RESOLVER_PUSH_CAP_MS } from '../graph/connector';
 import { handlerTeams, peopleOnCase, type HandlerTeams, type TwgCall } from '../graph/handlerTeams';
@@ -60,6 +62,8 @@ export interface PanelDeps {
   graphPush?: (issueId: string, accountId: string) => Promise<unknown>;
   /** The Teamwork Graph read API as the caller; absent means the graph read is unavailable. */
   twg?: TwgCall;
+  /** How long the Edit issues check may take before it counts as a refusal (tests shorten it). */
+  editCheckTimeoutMs?: number;
 }
 
 /**
@@ -67,6 +71,16 @@ export interface PanelDeps {
  * is not one: it never changes the stored review, and the Document describes the review only.
  */
 const CHANGES_CASE = new Set(['propose', 'answer', 'settle', 'moveTo']);
+
+/**
+ * Calls that record something the caller did on the work item: each needs Edit issues on it (M6-12), checked asUser
+ * before the handler runs; a failed or unclear check refuses. checkIndependence is one: the forced re-check replaces
+ * the stored independence result, and in a "blocking" project that result decides whether Declined is allowed (a
+ * check that could not run never blocks), so a browse-only caller must not be able to overwrite it. Reads (getCase,
+ * diff, readLetter, graphTeams) need Browse only; getCase's own re-check runs only when the rebuttals changed since
+ * the stored check. enableProject changes project settings, not the work item: it needs Jira admin.
+ */
+export const WRITES: ReadonlySet<string> = new Set(['saveFacts', 'propose', 'answer', 'checkIndependence', 'settle', 'moveTo']);
 
 const ISSUE_ID_RE = /^[0-9]{1,18}$/;
 const KEY_RE = /^[A-Z][A-Z0-9_]+-[1-9][0-9]*$/;
@@ -284,6 +298,10 @@ export function panelHandlers(pd: PanelDeps): Record<string, (req: PanelRequest)
         if (!(await pd.ensureSchema())) return refuse('PREPARING', 'Storage is being prepared. This takes under a minute after install.');
         const a = await access(req);
         if ('ok' in a) return a;
+        if (WRITES.has(name)) {
+          const edit = await checkEditIssue(userRead, a.issue.issueKey, pd.editCheckTimeoutMs);
+          if (!edit.allowed) return refuse(edit.reason === 'DENIED' ? 'NO_EDIT' : 'EDIT_UNCONFIRMED', editRefusal(a.issue.issueKey, edit));
+        }
         const out = await handler(req, a, pd.deps());
         // The graph never changes the answer: the push is capped, and its errors are swallowed.
         if (out.ok && CHANGES_CASE.has(name) && pd.graphPush) await bestEffort(() => pd.graphPush!(a.issue.issueId, a.accountId), RESOLVER_PUSH_CAP_MS);

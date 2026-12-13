@@ -5,7 +5,10 @@ vi.mock('@forge/api', () => ({ route: (s: TemplateStringsArray, ...v: unknown[])
 
 const { panelHandlers, factsFromPayload } = await import('../../src/resolvers/panel');
 
-function handlers(opts: { status?: number; projectId?: string; admin?: boolean } = {}) {
+/** Jira's answer to GET /rest/api/3/mypermissions?issueKey=...&permissions=EDIT_ISSUES (M6-12). */
+const editAnswer = (have: boolean) => ({ status: 200, body: { permissions: { EDIT_ISSUES: { id: '12', key: 'EDIT_ISSUES', havePermission: have } } } });
+
+function handlers(opts: { status?: number; projectId?: string; admin?: boolean; canEdit?: boolean } = {}) {
   const kv = new Map<string, unknown>();
   const reads: string[] = [];
   const h = panelHandlers({
@@ -13,6 +16,7 @@ function handlers(opts: { status?: number; projectId?: string; admin?: boolean }
     errorId: () => 'ref12345',
     userRead: async (path) => {
       reads.push(String(path));
+      if (String(path).startsWith('/rest/api/3/mypermissions')) return editAnswer(opts.canEdit ?? true);
       return { status: opts.status ?? 200, body: { id: '10042', key: 'CLM-1', fields: { project: { id: opts.projectId ?? '10001' } } } };
     },
     permissions: () => ({ isJiraAdmin: async () => ({ ok: true as const, value: opts.admin ?? false }) }),
@@ -47,6 +51,27 @@ describe('panel resolver access', () => {
   it('refuses to save facts on a project that is not enabled', async () => {
     const { h } = handlers();
     expect(await h.saveFacts!({ context: ctx(), payload: { facts: { termsKey: 'home-plus' } } })).toMatchObject({ ok: false, code: 'NOT_ENABLED' });
+  });
+
+  it('checks Edit issues as the caller before a write, on the key Jira returned, after the Browse read (M6-12)', async () => {
+    const { h, reads } = handlers();
+    await h.propose!({ context: ctx(), payload: { issueKey: 'EVIL-9' } });
+    expect(reads).toEqual(['/rest/api/3/issue/10042?fields=project', '/rest/api/3/mypermissions?issueKey=CLM-1&permissions=EDIT_ISSUES']);
+  });
+
+  it('reads stay Browse only: no Edit issues check for getCase, diff, readLetter or graphTeams', async () => {
+    const { h, reads } = handlers({ canEdit: false });
+    for (const name of ['getCase', 'diff', 'readLetter', 'graphTeams'] as const) await h[name]!({ context: ctx(), payload: {} });
+    expect(reads.filter((p) => p.includes('mypermissions'))).toEqual([]);
+  });
+
+  it('refuses a browse-only caller on a write with the plain message, before the project check', async () => {
+    const { h } = handlers({ canEdit: false });
+    expect(await h.saveFacts!({ context: ctx(), payload: { facts: { termsKey: 'home-plus' } } })).toEqual({
+      ok: false,
+      code: 'NO_EDIT',
+      message: 'You need permission to edit CLM-1 to record this. Nothing was recorded.',
+    });
   });
 
   it('only Jira admins can enable a project, and the project id comes from Jira, not the payload', async () => {

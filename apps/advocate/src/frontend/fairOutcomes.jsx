@@ -1,5 +1,5 @@
-// Fair Outcomes project page (jira:projectPage `fair-outcomes`, UI Kit): outcomes, clauses, backtest and the
-// board pack. The backtest says plainly that the demo labels are seeded: it shows the mechanism, not accuracy.
+// Fair Outcomes project page (jira:projectPage `fair-outcomes`, UI Kit): outcomes, clauses, backtest, wording changes
+// and the board pack. The backtest says plainly that the demo labels are seeded: it shows the mechanism, not accuracy.
 import React, { useCallback, useEffect, useState } from 'react';
 import ForgeReconciler, { Box, Button, DynamicTable, Heading, Inline, Link, Lozenge, SectionMessage, Spinner, Stack, Tab, TabList, TabPanel, Tabs, Text, xcss } from '@forge/react';
 import { invoke } from '@forge/bridge';
@@ -109,6 +109,67 @@ function Backtest({ v }) {
   );
 }
 
+const CHANGE_WORD = { ADDED: 'added', REMOVED: 'removed', CHANGED: 'changed' };
+const claimKeys = (refs) =>
+  refs.length === 0 ? <Text color="color.text.subtle">none</Text> : (
+    <Inline space="space.050" shouldWrap>{refs.map((r) => <Link key={r.issueKey} href={`/browse/${r.issueKey}`}>{r.issueKey}</Link>)}</Inline>
+  );
+
+function WordingChanges({ v }) {
+  if (v.wording === null || v.wording === undefined) {
+    return <SectionMessage appearance="warning"><Text>The wording changes could not be worked out just now. The other tabs are not affected; try again later.</Text></SectionMessage>;
+  }
+  if (v.wording.length === 0) return <SectionMessage appearance="information"><Text>No indexed terms yet, so there are no wording changes to show.</Text></SectionMessage>;
+  return (
+    <Stack space="space.300">
+      <Text>
+        Each edition change and silent edit of the terms: the clauses it changed, the open claims relying on them, how many claims cite them by
+        the edition the customer agreed to, and the past declines that cite wording from after the edition the customer agreed to (consider for review).
+        A claim is listed when the customer agreed to wording from before the change and the decline cites wording from after it. This is a
+        list for a person to look at again, not a finding, and it changes no score or gate.
+      </Text>
+      {v.wording.map((w) => (
+        <Stack key={w.termsKey} space="space.150">
+          <Heading size="small">{`Terms ${w.termsKey}: customers by agreed edition`}</Heading>
+          <Inline space="space.150" shouldWrap>
+            {w.customersByAgreedEdition.map((c) => (
+              <Box key={c.editionId} xcss={tile}>
+                <Stack space="space.050">
+                  <Text size="small" color="color.text.subtle">{c.editionId === 'unknown' ? 'Agreed edition unknown' : `Agreed ${c.editionId}`}</Text>
+                  <Heading size="small">{c.claims}</Heading>
+                  <Text size="small">{c.claims === 1 ? 'claim' : 'claims'}</Text>
+                </Stack>
+              </Box>
+            ))}
+          </Inline>
+          <DynamicTable
+            caption={`Wording changes in ${w.termsKey}`}
+            head={{
+              cells: [
+                { key: 'c', content: 'Change' },
+                { key: 'k', content: 'Clauses changed' },
+                { key: 'o', content: 'Open claims relying on them' },
+                { key: 'e', content: 'Claims citing them, by agreed edition' },
+                { key: 'd', content: 'Past declines that cite wording from after the edition the customer agreed to (consider for review)' },
+              ],
+            }}
+            rows={w.changes.map((c) => ({
+              key: `${c.kind}:${c.fromVersionNo}:${c.toVersionNo}`,
+              cells: [
+                { key: 'c', content: <Stack space="space.050"><Lozenge appearance={c.kind === 'SILENT_EDIT' ? 'moved' : 'default'}>{c.kind === 'SILENT_EDIT' ? 'Silent edit' : 'Edition change'}</Lozenge><Text>{c.label}</Text></Stack> },
+                { key: 'k', content: c.clauses.length === 0 ? <Text color="color.text.subtle">none</Text> : <Stack space="space.050">{c.clauses.map((x) => <Text key={x.ref}>{`${x.ref} ${x.title} (${CHANGE_WORD[x.change]})`}</Text>)}</Stack> },
+                { key: 'o', content: claimKeys(c.openRelying) },
+                { key: 'e', content: c.claimsByAgreedEdition.length === 0 ? <Text color="color.text.subtle">none</Text> : c.claimsByAgreedEdition.map((x) => `${x.editionId}: ${x.claims}`).join(', ') },
+                { key: 'd', content: claimKeys(c.declinesToConsider) },
+              ],
+            }))}
+          />
+        </Stack>
+      ))}
+    </Stack>
+  );
+}
+
 function App() {
   const [view, setView] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -138,15 +199,17 @@ function App() {
           <Tab>Outcomes</Tab>
           <Tab>Clauses</Tab>
           <Tab>Backtest</Tab>
+          <Tab>Wording changes</Tab>
           <Tab>Board pack</Tab>
         </TabList>
         <TabPanel><Box padding="space.200"><Outcomes v={v} /></Box></TabPanel>
         <TabPanel><Box padding="space.200"><Clauses v={v} /></Box></TabPanel>
         <TabPanel><Box padding="space.200"><Backtest v={v} /></Box></TabPanel>
+        <TabPanel><Box padding="space.200"><WordingChanges v={v} /></Box></TabPanel>
         <TabPanel>
           <Box padding="space.200">
             <Stack space="space.150">
-              <Text>Publishes these figures as a Confluence page your board or risk committee can read: outcomes, the clauses behind declines, and the backtest.</Text>
+              <Text>Publishes these figures as a Confluence page your board or risk committee can read: outcomes, the clauses behind declines, the backtest and the wording changes.</Text>
               <Inline space="space.100" alignBlock="center">
                 <Button appearance="primary" isDisabled={busy} onClick={publish}>Generate board pack</Button>
                 {busy ? <Spinner size="small" label="Publishing" /> : null}

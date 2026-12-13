@@ -14,6 +14,121 @@ import { registerTerms } from '../usecases/registerTerms';
 import { connectionId, graphStatus, pushAllReviews, type GraphDeps } from '../graph/connector';
 import { replayHeroCases, type ReplayDeps } from '../seed/replay';
 import { getProjectConfig, independenceModeOf, setIndependenceMode } from '../usecases/caseReview';
+import { CASES_KEY, CLAIMS_KEY, type CaseMap, type ClaimsProject } from '../seed/claimsSteps';
+import { DEMO_CASES } from '../core/demo/fixtures';
+import { statusKey, type StatusMap } from '../triggers/gate';
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2023-04-01" -> "1 Apr 2023" (no locale, so the same everywhere); anything else is returned as given. */
+export function readableDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  const month = m ? MONTHS[Number(m[2]) - 1] : undefined;
+  return m && month ? `${Number(m[3])} ${month} ${m[1]}` : iso;
+}
+
+/** One "Start here" probe. Amber (`warn`) is the worst it ever shows: a probe reports, it never blocks. */
+export interface StartProbe {
+  id: 'terms' | 'demo' | 'gate';
+  title: string;
+  status: 'ok' | 'warn';
+  detail: string;
+}
+
+export interface StartHere {
+  probes: StartProbe[];
+  /** The seeded open claims as Jira numbered them (CLM-1 to CLM-3 on a site where CLM was free), in order. */
+  heroKeys: string[];
+  projectKey: string | null;
+  at: number;
+}
+
+export const START_PROBE_BUDGET_MS = 3_000;
+
+const HERO_LOGICAL_KEYS = DEMO_CASES.filter((d) => d.role === 'HERO').map((d) => d.facts.issueKey);
+
+async function probeWithin(id: StartProbe['id'], title: string, run: () => Promise<Omit<StartProbe, 'id' | 'title'>>, budgetMs: number): Promise<StartProbe> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<Omit<StartProbe, 'id' | 'title'>>((resolve) => {
+    timer = setTimeout(() => resolve({ status: 'warn', detail: `No answer within ${budgetMs / 1000} s. Press Check again.` }), budgetMs);
+  });
+  try {
+    return { id, title, ...(await Promise.race([run(), late])) };
+  } catch (e) {
+    return { id, title, status: 'warn', detail: `Could not check: ${e instanceof Error ? e.message : String(e)}` };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+/**
+ * The three "Start here" probes (roadmap step 10). Read-only by construction: KVS `get` and the terms store's
+ * list and read calls only; no job, no Jira or Confluence call, no write of any kind. What setup recorded is
+ * reported as recorded ("set up by the demo"), not re-verified against Jira.
+ */
+export async function startHereProbes(ports: AppPorts, budgetMs = START_PROBE_BUDGET_MS): Promise<StartHere> {
+  const claims = (await ports.kv.get<ClaimsProject>(CLAIMS_KEY)) ?? null;
+  const cases = (await ports.kv.get<CaseMap>(CASES_KEY)) ?? {};
+  const heroKeys = HERO_LOGICAL_KEYS.map((k) => cases[k]?.key).filter((k): k is string => typeof k === 'string');
+
+  const terms = probeWithin(
+    'terms',
+    'Terms indexed',
+    async () => {
+      if (!(await schemaReady(ports))) return { status: 'warn', detail: 'Storage is still being prepared (under a minute after install). Check again shortly.' };
+      const docs = await ports.terms.listDocs();
+      if (docs.length === 0) return { status: 'warn', detail: 'No terms yet. On the Terms tab, press Set up demo terms.' };
+      const lines: string[] = [];
+      let indexed = 0;
+      for (const doc of docs) {
+        const report = (await ports.kv.get<IndexReport>(reportKey(doc.termsKey))) ?? null;
+        if (!report || report.editions.length === 0) {
+          lines.push(`${doc.title}: not indexed yet (Terms tab, Index now).`);
+          continue;
+        }
+        indexed += 1;
+        const where = report.source === 'confluence' ? 'from Confluence page history' : 'from the bundled wording';
+        const editions = report.editions.map((e) => `${e.editionId} from ${readableDate(e.effectiveFrom)}`).join(', ');
+        lines.push(`${doc.title}: ${report.editions.length} edition${report.editions.length === 1 ? '' : 's'} found (${editions}), ${report.versionsRead} version${report.versionsRead === 1 ? '' : 's'} read ${where}.`);
+      }
+      return { status: indexed > 0 ? 'ok' : 'warn', detail: lines.join(' ') };
+    },
+    budgetMs,
+  );
+
+  const demo = probeWithin(
+    'demo',
+    'Demo project present',
+    async () => {
+      if (!claims) return { status: 'warn', detail: 'No demo claims project yet. On the Terms tab, press Set up demo terms (about a minute).' };
+      const count = Object.keys(cases).length;
+      const enabled = !!(await getProjectConfig(ports.kv, claims.id));
+      const open = heroKeys.length ? `; open: ${heroKeys.join(', ')}` : '';
+      const ok = count >= DEMO_CASES.length && heroKeys.length === HERO_LOGICAL_KEYS.length && enabled;
+      return {
+        status: ok ? 'ok' : 'warn',
+        detail: `Project ${claims.key}, set up by the demo: ${count} of ${DEMO_CASES.length} claims${open}.${enabled ? '' : ' The Advocate is not enabled on it yet: let setup finish.'}`,
+      };
+    },
+    budgetMs,
+  );
+
+  const gate = probeWithin(
+    'gate',
+    'Workflow gate attached',
+    async () => {
+      if (!claims) return { status: 'warn', detail: 'No demo project yet, so no workflow gate. The last setup step attaches it.' };
+      const map = (await ports.kv.get<StatusMap>(statusKey(claims.id))) ?? null;
+      if (claims.gate?.validatorAttached && map?.transitions?.declined) {
+        return { status: 'ok', detail: `Attached by setup to "${claims.gate.statuses.declined.name}" on ${claims.key}: Jira refuses it while an argument is unanswered or a decisive one is conceded.` };
+      }
+      return { status: 'warn', detail: `Not attached yet on ${claims.key}. The last setup step attaches it; run setup again if it stopped.` };
+    },
+    budgetMs,
+  );
+
+  return { probes: await Promise.all([terms, demo, gate]), heroKeys, projectKey: claims?.key ?? null, at: ports.clock.now() };
+}
 
 /** Extras the Admin page needs beyond the ports (wired in src/index.ts; tests pass fakes). */
 export interface AdminExtras {
@@ -158,6 +273,11 @@ export function adminHandlers(factory: PortsFactory, graph?: () => GraphDeps, ex
       const out = await replayHeroCases(extras.replay(accountId));
       if (!out.ok) return refuse('INVALID', out.message);
       return { ok: true, data: out };
+    },
+
+    /** "Start here" tab: three read-only probes (terms indexed, demo project, workflow gate). Never writes. */
+    async startHere(_req, _accountId, ports) {
+      return { ok: true, data: await startHereProbes(ports) };
     },
 
     /** Enabled projects and their independence (four-eyes) mode. */

@@ -565,6 +565,8 @@ describe('panel resolver: graph push and graphTeams', () => {
       ensureSchema: async () => true,
       errorId: () => 'ref12345',
       userRead: async (path) => {
+        // Writes ask Jira for Edit issues first (M6-12); this caller holds it. Only the Browse reads are recorded.
+        if (String(path).startsWith('/rest/api/3/mypermissions')) return { status: 200, body: { permissions: { EDIT_ISSUES: { havePermission: true } } } };
         reads.push(String(path));
         return { status: opts.status ?? 200, body: { id: CLM1.issueId, key: 'CLM-1', fields: { project: { id: CLM1.projectId } } } };
       },

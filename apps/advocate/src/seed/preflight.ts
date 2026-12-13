@@ -7,6 +7,9 @@ import type { AppPorts, TermsDoc } from '../core/ports';
 import { VARIANT } from '../generated/variant';
 import { MIGRATIONS, MIGRATION_STATUS_KEY, type MigrationStatus } from '../migrations/schema';
 import { CONNECTION_KEY } from '../graph/connector';
+import { CLAIMS_KEY, type ClaimsProject } from './claimsSteps';
+import { statusKey, type StatusMap } from '../triggers/gate';
+import { getProjectConfig } from '../usecases/caseReview';
 
 export type CheckStatus = 'ok' | 'warn' | 'fail' | 'na';
 
@@ -103,10 +106,24 @@ export async function runPreflight(ports: AppPorts, opts: { budgetMs?: number } 
         if (gateMode === 'native') return { status: 'ok', detail: "Jira's own Declined transition is refused until every argument is answered." };
         if (gateMode === 'expression') return { status: 'warn', detail: 'Expression validator (advisory: the issue property it reads is user-writable).' };
         if (gateMode === 'panel-only') return { status: 'warn', detail: "Panel-only: Jira's own transition is not blocked; bypasses are recorded." };
+        // No mode chosen here: report what demo setup attached, so this matches the Start here tab.
+        const claims = (await ports.kv.get<ClaimsProject>(CLAIMS_KEY)) ?? null;
+        const map = claims ? ((await ports.kv.get<StatusMap>(statusKey(claims.id))) ?? null) : null;
+        if (claims?.gate?.validatorAttached && map?.transitions?.declined) {
+          return { status: 'ok', detail: `Attached by setup to "${claims.gate.statuses.declined.name}" on ${claims.key}: Jira refuses it while an argument is unanswered or a decisive one is conceded.` };
+        }
         return { status: 'warn', detail: 'No validator is attached yet, so declines are not gated.' };
       },
     ],
-    ['status-map', 'Projects', async () => ({ status: 'warn', detail: 'No project is enabled yet.' })],
+    [
+      'status-map',
+      'Projects',
+      async () => {
+        const claims = (await ports.kv.get<ClaimsProject>(CLAIMS_KEY)) ?? null;
+        if (claims && (await getProjectConfig(ports.kv, claims.id))) return { status: 'ok', detail: `Enabled on ${claims.key}.` };
+        return { status: 'warn', detail: 'No project is enabled yet.' };
+      },
+    ],
     ['variant', 'Variant', async () => ({ status: 'ok', detail: `${VARIANT.name} (${VARIANT.fragments.join(', ')}).` })],
     ['environment', 'Environment', async () => ({ status: 'ok', detail: ports.env.environmentType().toLowerCase() })],
     [
