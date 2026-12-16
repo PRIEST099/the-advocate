@@ -1,7 +1,7 @@
 // One narrated video: scenes in a TransitionSeries (fade + slight slide), the voice lines placed on the global
 // timeline at each sentence's start, and the matching caption over everything.
 import React from 'react';
-import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { TransitionSeries, linearTiming } from '@remotion/transitions';
 import { fade } from '@remotion/transitions/fade';
 import { Backdrop, Caption, clamp, useSpring } from './components/motion';
@@ -27,10 +27,6 @@ export interface LiveShot {
   clip?: { from: number; to: number; rate?: number };
   /** Several trimmed parts of the recording played back to back: [from s, to s, rate]. Overrides `clip`. */
   parts?: Part[];
-  /** Where the slow zoom over a clip heads (CSS transform-origin), for example '30% 40%'. */
-  focus?: string;
-  /** Base zoom over the recording (default 1), for pages whose text is small at full width. */
-  zoom?: number;
   /** Overrides the 'LIVE ON JIRA CLOUD' tag, for footage that is not Jira (for example the public repo). */
   tag?: string;
 }
@@ -75,8 +71,8 @@ const LiveCut: React.FC<{ shot: LiveShot; from: number; accent: string }> = ({ s
         {/* The label sits above the recording, so the narration captions never cover it. */}
         <div style={{ marginBottom: 14, fontFamily, fontSize: 28, fontWeight: 700, color: C.sub }}>{shot.label}</div>
         <div style={{ transform: `translateY(${(1 - s) * 30}px)`, borderRadius: 14, overflow: 'hidden', boxShadow: `0 40px 100px rgba(0,0,0,0.6), 0 0 0 3px ${accent}66`, background: '#fff', width: 1440, height: 810 }}>
-          {/* A slow camera move over the recording, so the picture keeps moving while the real page waits on Jira. */}
-          <div style={{ width: 1440, height: 810, transformOrigin: shot.focus ?? '38% 40%', transform: `scale(${(shot.zoom ?? 1) * interpolate(frame, [from, from + dur], [1, 1.16], { ...clamp, easing: Easing.inOut(Easing.sin) })}) translateY(${interpolate(frame, [from, from + dur], [0, -10], clamp)}px)` }}>
+          {/* The whole recording, edge to edge: no camera move or zoom, so nothing on the real screen is cropped. */}
+          <div style={{ width: 1440, height: 810 }}>
             {seqs}
           </div>
         </div>
@@ -107,9 +103,9 @@ const Progress: React.FC<{ total: number; color: string }> = ({ total, color }) 
   );
 };
 
-const Brand: React.FC<{ name: string; color: string; total: number }> = ({ name, color, total }) => {
+const Brand: React.FC<{ name: string; color: string; total: number; from?: number }> = ({ name, color, total, from = 60 }) => {
   const frame = useCurrentFrame();
-  const o = interpolate(frame, [60, 90, total - 120, total - 90], [0, 0.85, 0.85, 0], clamp);
+  const o = interpolate(frame, [from, from + 30, total - 120, total - 90], [0, 0.85, 0.85, 0], clamp);
   return (
     <div style={{ position: 'absolute', top: 34, left: 44, display: 'flex', alignItems: 'center', gap: 12, opacity: o, fontFamily, fontWeight: 700, fontSize: 22, color: C.sub, letterSpacing: 1 }}>
       <div style={{ width: 12, height: 12, borderRadius: 3, background: color }} />
@@ -118,7 +114,7 @@ const Brand: React.FC<{ name: string; color: string; total: number }> = ({ name,
   );
 };
 
-export const NarratedVideo: React.FC<{ narration: Narration; scenes: Record<string, SceneComponent>; glow: string; accent: string; brand: string; extra?: Record<string, number>; lives?: Record<string, LiveShot> }> = ({ narration, scenes, glow, accent, brand, extra, lives = {} }) => {
+export const NarratedVideo: React.FC<{ narration: Narration; scenes: Record<string, SceneComponent>; glow: string; accent: string; brand: string; brandFrom?: number; extra?: Record<string, number>; lives?: Record<string, LiveShot> }> = ({ narration, scenes, glow, accent, brand, brandFrom, extra, lives = {} }) => {
   const { scenes: timed, total } = sceneTimings(narration, withLive(extra, lives));
   return (
     <AbsoluteFill style={{ backgroundColor: C.bg0 }}>
@@ -145,7 +141,7 @@ export const NarratedVideo: React.FC<{ narration: Narration; scenes: Record<stri
           </Sequence>
         )),
       )}
-      <Brand name={brand} color={accent} total={total} />
+      <Brand name={brand} color={accent} total={total} from={brandFrom} />
       <Progress total={total} color={accent} />
     </AbsoluteFill>
   );

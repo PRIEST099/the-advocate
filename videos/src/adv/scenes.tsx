@@ -38,6 +38,29 @@ const At: React.FC<{ x?: number; y: number; children: React.ReactNode; style?: R
 );
 
 /* ---------- 1. hook ---------- */
+/** What the app is and who it is for, on screen from the first second (judges want both up front). It sits above
+ * the camera, so the hook's zoom never moves or crops it, and leaves before the twist so it does not compete. */
+const Opener: React.FC<{ out: number }> = ({ out }) => {
+  const s = useSpring(4, { damping: 18 });
+  const gone = useT(out, 14);
+  const o = Math.min(1, s * 1.3) * (1 - gone);
+  return (
+    <div style={{ position: 'absolute', top: 26, left: 960, transform: `translateX(-50%) translateY(${(1 - s) * -24 - gone * 12}px)`, opacity: o, display: 'flex', alignItems: 'center', gap: 22, padding: '16px 30px 16px 18px', borderRadius: 18, background: 'rgba(14,26,54,0.86)', border: `1px solid ${C.line}`, boxShadow: '0 18px 50px rgba(0,0,0,0.45)', fontFamily, whiteSpace: 'nowrap' }}>
+      <div style={{ width: 76, height: 76, borderRadius: 20, background: `linear-gradient(135deg, ${P}, #5a49c8)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <Icon name="shield" size={48} color="#fff" stroke={1.8} />
+      </div>
+      <div>
+        <div style={{ fontSize: 34, fontWeight: 900, color: C.text, letterSpacing: -0.5 }}>
+          The Advocate <span style={{ fontWeight: 600, color: C.sub, fontSize: 26, letterSpacing: 0 }}>· a Forge app for Jira and Confluence</span>
+        </div>
+        <div style={{ fontSize: 24, color: C.sub, marginTop: 6 }}>
+          For claims and complaints teams at UK home insurers: no claim is declined until the customer's case is answered.
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const Hook: React.FC<SceneProps> = ({ cue }) => {
   const cDecl = cue(0, 'declined');
   const cLetter = cue(0, 'The letter says');
@@ -58,6 +81,7 @@ export const Hook: React.FC<SceneProps> = ({ cue }) => {
   const gone = useT(cExist + 4, 10);
   const frame = useCurrentFrame();
   return (
+    <>
     <CamStage keys={[{ at: cLetter, s: 1.05, y: 10, dur: 40 }, { at: c47, s: 1.09, x: -30, dur: 30 }, { at: cBought - 8, s: 1, x: 0, y: 0, dur: 30 }, { at: cExist, s: 1.04, x: 30, dur: 40 }]}>
       <div style={{ position: 'absolute', left: 470 - aside * 360, top: 230, transform: `translateY(${(1 - slide) * 700}px) rotate(${-2 + slide - aside * 0.6}deg) scale(${1 - aside * 0.14})`, transformOrigin: 'left top' }}>
         <div style={{ width: 980, background: C.paper, borderRadius: 10, padding: '46px 56px', color: C.ink, fontFamily, boxShadow: '0 50px 120px rgba(0,0,0,0.55)' }}>
@@ -102,6 +126,8 @@ export const Hook: React.FC<SceneProps> = ({ cue }) => {
         <Stamp text="Not in your policy" at={cExist + 8} color={C.red} rotate={-6} size={46} />
       </div>
     </CamStage>
+    <Opener out={cBought - 14} />
+    </>
   );
 };
 
@@ -1141,7 +1167,7 @@ export const Proof: React.FC<SceneProps> = ({ cue }) => {
           </Card>
         </Pop>
         <Pop at={cAll - 4}>
-          <Pill color={P} style={{ fontSize: 30, marginTop: 30 }}>All 72: 7 of 24 overturns flagged · 0 false alarms in round 3</Pill>
+          <Pill color={P} style={{ fontSize: 30, marginTop: 30 }}>All 72: 7 of 24 overturns flagged · 5 false alarms in 48 · 0 in round 3</Pill>
         </Pop>
         <div style={{ display: 'flex', gap: 22, marginTop: 24 }}>
           <Pop at={cEvery - 4}>
@@ -1308,15 +1334,15 @@ const TECH: { icon: Parameters<typeof Icon>[0]['name']; label: string; color: st
   { icon: 'chat', label: 'Rovo agent + MCP', color: P, cue: [0, 'Rovo with'] },
   { icon: 'bolt', label: 'Atlassian Forge', color: C.blue, cue: [0, 'Atlassian Forge'] },
   { icon: 'db', label: 'Forge SQL', color: C.teal, cue: [0, 'Atlassian Forge'] },
-  { icon: 'test', label: '1,100+ automated tests', color: C.green, cue: [1, 'eleven hundred'] },
+  { icon: 'test', label: '1,281 automated tests', color: C.green, cue: [1, 'twelve hundred'] },
 ];
 export const Tech: React.FC<SceneProps> = ({ cue }) => {
   const cHood = cue(0, 'Under the hood');
   const cMcp = cue(0, 'with M C P');
   const cForge = cue(0, 'Atlassian Forge');
-  const cAI = cue(1, 'No A I');
+  const cAI = cue(1, 'No AI');
   const cRules = cue(1, 'Plain, published rules');
-  const cTests = cue(1, 'eleven hundred');
+  const cTests = cue(1, 'twelve hundred');
   const cSource = cue(1, 'every argument shows');
   return (
     <CamStage keys={[{ at: -1, s: 1.04, y: 40, dur: 1 }, { at: 2, s: 1, y: 0, dur: 60 }, { at: cHood + 40, s: 1.03, dur: Math.max(60, cForge - cHood) }, { at: cAI - 6, y: -60, s: 1.03, dur: 34 }, { at: cSource, x: -30, dur: 40 }]}>
@@ -1327,15 +1353,15 @@ export const Tech: React.FC<SceneProps> = ({ cue }) => {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 400px)', gap: 30 }}>
           {TECH.map((t, i) => {
             const at = cue(t.cue[0], t.cue[1]) - 4 + (t.label === 'Forge SQL' ? 8 : 0);
-            const p = usePulses(t.label === 'Rovo agent + MCP' ? [cMcp] : t.label.startsWith('1,100') ? [cTests + 30] : [], 0.08);
+            const p = usePulses(t.label === 'Rovo agent + MCP' ? [cMcp] : t.label.startsWith('1,281') ? [cTests + 30] : [], 0.08);
             return (
               <Pop key={t.label} at={at}>
                 <Card style={{ display: 'flex', alignItems: 'center', gap: 22, padding: 26, transform: `scale(${p})` }}>
                   <Badge icon={t.icon} color={t.color} size={74} />
                   <div style={{ fontSize: 30, fontWeight: 700 }}>
-                    {t.label.startsWith('1,100') ? (
+                    {t.label.startsWith('1,281') ? (
                       <>
-                        <Counter from={0} to={1100} at={cTests} dur={30} fmt={(n) => Math.round(n).toLocaleString('en-GB')} />+ automated tests
+                        <Counter from={0} to={1281} at={cTests} dur={30} fmt={(n) => Math.round(n).toLocaleString('en-GB')} /> automated tests
                       </>
                     ) : (
                       t.label

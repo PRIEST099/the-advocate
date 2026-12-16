@@ -145,7 +145,8 @@ The rows of `REGULATORY-FIT.md` map features to the rule each **supports evidenc
 - **Quoted lines:**
   - 2A.8.3R: "A firm must prepare a report for its governing body setting out the results of its monitoring under PRIN 2A.9 and any actions required as a result of the monitoring."
   - 2A.9.8R: "A firm must regularly monitor the outcomes retail customers receive from:" ... "(3) the customer support the firm provides to retail customers."
-- **Checked Dec 9 2026.**
+  - 2A.9.10R(2) (for the Vulnerable customers tab, REGULATORY-FIT.md row 11): the monitoring must enable the firm to identify "whether for any product the firm manufactures or distributes, any group of retail customers is experiencing different outcomes compared to another group of retail customers of the same product".
+- **Checked Dec 9 2026; 2A.9.10R(2) checked Dec 14 2026** (text dated 31/07/2023).
 
 ## PRIN 2A.6.2R: consumer support, including vulnerability
 

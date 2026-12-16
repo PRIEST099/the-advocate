@@ -258,6 +258,14 @@ describe('M6-12: a browse-only caller cannot clear a blocking independence findi
     expect(calls).toHaveLength(1);
     expect(await declineGate(x.deps, CLM2.issueId)).toMatchObject({ allow: false, code: 'NOT_INDEPENDENT' });
   });
+  it('M6-13: a caller with Edit who forces the re-check while the graph is throttled cannot clear the finding', async () => {
+    const x = await blocked();
+    const j = jira(['CLM-2'], ['CLM-2']);
+    const h = withGraph(x, j, throttled);
+    expect(await h.checkIndependence!({ context: ctx(CLM2) })).toMatchObject({ ok: true, data: { status: 'UNAVAILABLE' } });
+    expect(await x.w.kv.get(independenceKey(CLM2.issueId))).toMatchObject({ findings: [expect.objectContaining({ kind: 'SHARED_TEAM' })] });
+    expect(await declineGate(x.deps, CLM2.issueId)).toMatchObject({ allow: false, code: 'NOT_INDEPENDENT' });
+  });
 });
 
 describe('M6-12: the actor comes from the Forge context, never from the payload', () => {

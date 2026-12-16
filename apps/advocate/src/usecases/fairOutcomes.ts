@@ -15,6 +15,7 @@ import { outcomes } from '../core/report/outcomes';
 import { currentRisk } from '../core/review/risk';
 import type { BacktestResult, CaseFacts, LabelledCase, OutcomeRecord, OutcomesView, TermsIndex } from '../core/types';
 import { wordingChangesSection, wordingClaimFromFacts, wordingImpact, type WordingImpact } from '../report/wordingImpact';
+import { vulnerableOutcomes, vulnerableSection, type VulnerableOutcomes } from '../report/vulnerableOutcomes';
 import type { ConfluencePort } from '../core/ports';
 import type { CaseDeps } from './caseReview';
 import type { StatusMap } from '../triggers/gate';
@@ -34,6 +35,8 @@ export interface FairOutcomesView {
   backtest: { threshold: number; headline: string; result: BacktestResult; labelsSource: 'SEEDED' | 'REAL' } | null;
   /** The "Wording changes" tab, one entry per terms index the cases use; null if it could not be built. */
   wording: WordingImpact[] | null;
+  /** The "Vulnerable customers" tab: outcomes for customers flagged as possibly vulnerable next to everyone else. */
+  vulnerable: VulnerableOutcomes;
 }
 
 interface CaseState {
@@ -120,6 +123,7 @@ export async function fairOutcomes(deps: CaseDeps, project: { id: string; key: s
     records: rows,
     backtest: await runBacktest(deps, project.id, labels),
     wording: await wordingChanges(deps, states),
+    vulnerable: vulnerableOutcomes(rows.map((r, i) => ({ issueKey: r.issueKey, state: r.state, amountMinor: r.amountMinor, vulnerable: states[i]!.facts.vulnerable === true }))),
   };
 }
 
@@ -143,8 +147,9 @@ export async function publishBoardPack(
     outcomes: view.outcomes,
     ...(view.backtest ? { backtest: { result: view.backtest.result, threshold: view.backtest.threshold, labelsSource: view.backtest.labelsSource } } : {}),
   });
-  // The core board pack is left as it is; the short "Wording changes" section is appended after it.
-  const storage = view.wording && view.wording.length > 0 ? `${pack}\n${wordingChangesSection(view.wording)}` : pack;
+  // The core board pack is left as it is; the short "Wording changes" and "vulnerable customers" sections are appended after it.
+  const wording = view.wording && view.wording.length > 0 ? `\n${wordingChangesSection(view.wording)}` : '';
+  const storage = `${pack}${wording}\n${vulnerableSection(view.vulnerable)}`;
   const created = await deps.confluence.createPage({ spaceId: page.value.spaceId, title, storage });
   if (!created.ok) return { ok: false, message: `Confluence refused the page: ${created.message}` };
   return { ok: true, pageId: created.value.id, title };

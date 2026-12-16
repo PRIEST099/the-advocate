@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@forge/api', () => ({ route: (s: TemplateStringsArray, ...v: unknown[]) => s.reduce((a, p, i) => a + p + (i < v.length ? String(v[i]) : ''), ''), default: {} }));
 import { DEMO_PRECEDENTS, HERO_CASES, HOME_PLUS_TERMS_KEY, homePlusIndex } from '../../src/core/demo/fixtures';
 import type { Argument } from '../../src/core/types';
-import { checkIndependence, independenceKey, liveFindings, selfFindings, type IndependenceCheck } from '../../src/graph/independence';
+import { checkIndependence, independenceKey, keepEarlierFindings, liveFindings, selfFindings, type IndependenceCheck } from '../../src/graph/independence';
 import type { TwgCall, TwgResult } from '../../src/graph/handlerTeams';
 import {
   answer,
@@ -101,6 +101,21 @@ describe('checkIndependence (pure, with a fake graph)', () => {
     expect(liveFindings({ reviewId: 'r1', proposer: PROPOSER, arguments: [arg(2, 'REBUTTED', OTHER_TEAM, 3)] }, stored)).toHaveLength(0);
     expect(liveFindings({ reviewId: 'r2', proposer: PROPOSER, arguments: [arg(2, 'REBUTTED', SAME_TEAM, 1)] }, stored)).toHaveLength(0);
     expect(selfFindings({ reviewId: 'r2', proposer: PROPOSER, arguments: [arg(4, 'REBUTTED', PROPOSER)] })).toHaveLength(1);
+  });
+
+  it('M6-13: a kept finding does not drop what the new check said about arguments it could not read', () => {
+    const stored: IndependenceCheck = {
+      reviewId: 'r1', stateKey: 'a', status: 'CHECKED', checkedAt: 1, message: 'old',
+      findings: [{ n: 1, actor: SAME_TEAM, answerSeq: 1, kind: 'SHARED_TEAM', team: 'Claims North', message: 'Shared team on argument 1.' }],
+    };
+    const fresh: IndependenceCheck = {
+      reviewId: 'r1', stateKey: 'b', status: 'CHECKED', checkedAt: 2, findings: [],
+      message: "Independent review: no rebuttal came from the proposer or from someone in one of the proposer's Atlassian teams. Argument 6 not checked (more people than one graph read covers).",
+    };
+    const review = { reviewId: 'r1', proposer: PROPOSER, arguments: [arg(1, 'REBUTTED', SAME_TEAM, 1), arg(6, 'REBUTTED', OTHER_TEAM, 1)] };
+    const kept = keepEarlierFindings(fresh, stored, review);
+    expect(kept.findings.map((f) => f.n)).toEqual([1]);
+    expect(kept.message).toBe('Shared team on argument 1. Argument 6 not checked (more people than one graph read covers). Kept from the earlier check: argument 1; a later check cannot clear a finding, only answering the argument again can.');
   });
 });
 
@@ -205,6 +220,51 @@ describe('independence in the case review use cases and the decline gate', () =>
     expect(v.independence?.message).toMatch(/^Independence not checked \(Teamwork Graph unavailable\)/);
     expect(v.audit.some((e) => e.kind === 'INDEPENDENCE' && /not checked/.test(e.note ?? ''))).toBe(true);
     expect((await declineGate(deps, ISSUE.issueId))?.allow).toBe(true);
+  });
+
+  it('M6-13: a later check that cannot read the graph does not clear a stored shared-team finding', async () => {
+    await setIndependenceMode(w.kv, ISSUE.projectId, 'blocking');
+    await rebutAll(SAME_TEAM);
+    await refreshIndependence(deps, ISSUE, graphWith({ [PROPOSER]: [NORTH], [SAME_TEAM]: [NORTH], [OTHER_TEAM]: [SOUTH] }));
+    expect(await declineGate(deps, ISSUE.issueId)).toMatchObject({ allow: false, code: 'NOT_INDEPENDENT' });
+    const broken: TwgCall = async () => ({ errors: [{ message: 'no', extensions: { code: 'THROTTLED' } }] });
+    const check = await refreshIndependence(deps, ISSUE, broken, true);
+    expect(check).toMatchObject({ status: 'UNAVAILABLE', findings: [{ n: 1, kind: 'SHARED_TEAM', actor: SAME_TEAM }] });
+    expect(check?.message).toContain('Kept from the earlier check: argument 1');
+    expect(await declineGate(deps, ISSUE.issueId)).toMatchObject({ allow: false, code: 'NOT_INDEPENDENT' });
+  });
+
+  it('M6-13: a check that no longer sees the shared team (someone left the team) keeps the finding until argument 1 is answered again', async () => {
+    await setIndependenceMode(w.kv, ISSUE.projectId, 'blocking');
+    await rebutAll(SAME_TEAM);
+    await refreshIndependence(deps, ISSUE, graphWith({ [PROPOSER]: [NORTH], [SAME_TEAM]: [NORTH], [OTHER_TEAM]: [SOUTH] }));
+    const check = await refreshIndependence(deps, ISSUE, graphWith({ [PROPOSER]: [NORTH], [SAME_TEAM]: [SOUTH], [OTHER_TEAM]: [SOUTH] }), true);
+    expect(check).toMatchObject({ status: 'CHECKED', findings: [{ n: 1, kind: 'SHARED_TEAM' }] });
+    expect(await declineGate(deps, ISSUE.issueId)).toMatchObject({ allow: false, code: 'NOT_INDEPENDENT' });
+    // The remedy the refusal names still works: reopen 1 and have someone outside the proposer's teams answer.
+    w.clock.advance(10);
+    await answer(deps, ISSUE, { kind: 'REOPEN', n: 1, reason: 'Needs an answer from someone outside the proposer team.' }, PROPOSER);
+    w.clock.advance(10);
+    await answer(deps, ISSUE, { kind: 'REBUT', n: 1, reason: 'Checked independently: the renewal schedule names E4 for this customer.', evidenceRef: 'RENEWAL-SCHEDULE-2024' }, OTHER_TEAM);
+    await refreshIndependence(deps, ISSUE, graphWith({}, []), true);
+    expect((await caseView(deps, ISSUE)).independence?.findings ?? []).toEqual([]);
+    expect((await declineGate(deps, ISSUE.issueId))?.allow).toBe(true);
+  });
+
+  it('M6-13: a new answer on another argument, checked while the graph is down, keeps the earlier shared-team finding', async () => {
+    await setIndependenceMode(w.kv, ISSUE.projectId, 'blocking');
+    await propose(deps, ISSUE, PROPOSER);
+    const v = await caseView(deps, ISSUE);
+    const [a1, a2] = v.review!.arguments;
+    w.clock.advance(10);
+    await answer(deps, ISSUE, { kind: 'REBUT', n: a1!.n, reason: REASONS[0]!, evidenceRef: 'RENEWAL-SCHEDULE-2024' }, SAME_TEAM);
+    await refreshIndependence(deps, ISSUE, graphWith({ [PROPOSER]: [NORTH], [SAME_TEAM]: [NORTH] }));
+    w.clock.advance(10);
+    await answer(deps, ISSUE, { kind: 'REBUT', n: a2!.n, reason: REASONS[1]!, evidenceRef: 'RENEWAL-SCHEDULE-2024' }, OTHER_TEAM);
+    const broken: TwgCall = async () => ({ errors: [{ message: 'no', extensions: { code: 'FORBIDDEN' } }] });
+    const check = await refreshIndependence(deps, ISSUE, broken);
+    expect(check?.status).toBe('UNAVAILABLE');
+    expect(check?.findings).toEqual([expect.objectContaining({ n: a1!.n, kind: 'SHARED_TEAM' })]);
   });
 
   it('blocking refuses a decline whose argument the proposer rebutted themselves, even with no graph at all', async () => {

@@ -32,5 +32,20 @@ describe('Fair Outcomes', () => {
     expect(v.outcomes.declined.count + v.outcomes.settled.count).toBe(27);
     expect(v.backtest?.headline).toBe('8 of 9 overturned flagged, 2 false alarms (seeded labels)');
     expect(GOLDEN).toBeDefined();
+    // The "Vulnerable customers" tab: the four demo claims whose customer is flagged, next to everyone else.
+    const flagged = DEMO_CASES.filter((d) => d.facts.vulnerable);
+    expect(v.vulnerable.flagged.claims).toBe(flagged.length);
+    expect(v.vulnerable.flagged.claims + v.vulnerable.others.claims).toBe(30);
+    expect(v.vulnerable.declinedFlagged).toEqual(flagged.filter((d) => d.status === 'DECLINED').map((d) => d.facts.issueKey));
+    expect(v.vulnerable.small).toBe(true);
+
+    // After the judge path (JUDGES.md steps 2 to 6: CLM-1 settled, CLM-2 declined), the figures JUDGES.md gives.
+    const after = statuses.map((s) => (s.key === 'CLM-1' ? { ...s, statusId: '303' } : s.key === 'CLM-2' ? { ...s, statusId: '302' } : s));
+    const w2 = await fairOutcomes(deps, { id: '100', key: 'CLM' }, async () => after);
+    expect([w2.outcomes.open.count, w2.outcomes.declined.count, w2.outcomes.settled.count]).toEqual([1, 14, 15]);
+    expect(w2.vulnerable.flagged).toMatchObject({ claims: 4, open: 1, declined: 1, settled: 2, declinedOfDecided: { declined: 1, decided: 3 } });
+    expect(w2.vulnerable.others).toMatchObject({ claims: 26, open: 0, declined: 13, settled: 13, declinedOfDecided: { declined: 13, decided: 26 } });
+    expect(w2.vulnerable.declinedFlagged).toEqual(['CLM-2']);
+    expect(w2.vulnerable.openFlagged).toEqual(['CLM-3']);
   });
 });

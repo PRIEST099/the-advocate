@@ -37,7 +37,21 @@ export const GALLERY: GalleryItem[] = [
   { app: 'adv', src: 'live/adv-09-search.png', w: 1180, h: 370, title: '10. Case reviews in the Teamwork Graph', caption: 'The connector writes each review as a Document, visible only to people on the case; Rovo Search finds it.' },
   { app: 'adv', src: 'live/adv-10-confirm.png', w: 658, h: 690, title: '11. One write through Rovo, confirmed first', caption: 'The handler gives their own reason; Rovo shows “Please review → Answer argument” before anything is recorded.' },
   { app: 'adv', src: 'live/adv-11-rebutted.png', w: 1160, h: 800, title: '12. Recorded as the handler, under the panel’s rules', caption: 'Argument 3 is rebutted with the handler’s words; Jira still refuses the decline while 1 and 2 are unanswered.' },
-  { app: 'adv', src: 'live/adv-12-commits.png', w: 1800, h: 850, title: '13. The order is in the public git history', caption: 'Each sealed test: the seal (cases, labels, hashes), then the engine’s predictions, then the score.' },
+  {
+    app: 'adv', src: '', w: 0, h: 0, title: '13. Seal first, then predict, then score',
+    caption: 'Each round’s cases and hashes are tagged in the public repo before the engine runs (round 3: the labels only as a hash). Public CI rebuilds each round’s predictions from its seal tag on every push.',
+    stats: {
+      head: ['', 'Round 1', 'Round 2', 'Round 3'],
+      rows: [
+        ['Seal tag (cases and hashes)', 'fos1-seal', 'fos2-seal', 'fos3-seal'],
+        ['Seal commit', '1d948c7', 'a484d3c', '1d1c3bf'],
+        ['Labels in the seal', 'in full', 'in full', 'hash only'],
+        ['Engine predictions committed after the seal', 'yes', 'yes', 'yes'],
+        ['Labels private until predictions were public', 'no', 'no', 'yes'],
+        ['CI rebuilds the predictions from the tag', 'yes', 'yes', 'yes'],
+      ],
+    },
+  },
   {
     app: 'adv', src: '', w: 0, h: 0, title: '14. Tested blind on 72 real ombudsman decisions',
     caption: 'Three sealed rounds: cases and hashes committed before the engine ran, then predictions, then scores. Every case, miss and false alarm is published.',
@@ -52,6 +66,10 @@ export const GALLERY: GalleryItem[] = [
       ],
     },
   },
+  { app: 'adv', src: 'live/adv-13-verdict.png', w: 880, h: 455, title: '15. The verdict first', caption: 'Production 3.9.0: the panel opens on whether a decline can go out, then the editions, the score and each argument with its weight.' },
+  { app: 'adv', src: 'live/adv-14-start-here.png', w: 1360, h: 590, title: '16. Start here: checks before the walkthrough', caption: 'The admin tab reads what setup recorded (terms indexed, demo project, workflow gate) and introduces the six-step walkthrough. It changes nothing.' },
+  { app: 'adv', src: 'live/adv-15-wording.png', w: 1360, h: 670, title: '17. Wording changes across all claims', caption: 'Each edition change and silent edit, the claims that rely on it, and past declines that cite wording newer than the customer agreed to.' },
+  { app: 'adv', src: 'live/adv-16-vulnerable.png', w: 1360, h: 460, title: '18. Customers who may be vulnerable', caption: 'Outcomes for flagged customers next to everyone else’s, for Consumer Duty monitoring; small numbers are labelled as such.' },
 ];
 
 export const GalleryImage: React.FC<{ i: number }> = ({ i }) => {

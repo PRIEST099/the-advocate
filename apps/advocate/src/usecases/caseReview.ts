@@ -19,6 +19,7 @@ import {
   DEFAULT_INDEPENDENCE_MODE,
   independenceKey,
   independenceNoteId,
+  keepEarlierFindings,
   liveFindings,
   stateKeyOf,
   type IndependenceCheck,
@@ -233,7 +234,8 @@ export async function refreshIndependence(deps: CaseDeps, issue: IssueRef, tw: T
   if (!latest || !isOpenStatus(latest.status)) return null;
   const stored = await deps.kv.get<IndependenceCheck>(independenceKey(issue.issueId));
   if (!force && stored && stored.reviewId === latest.reviewId && stored.stateKey === stateKeyOf(latest)) return stored;
-  const check = await checkIndependence(tw, latest, deps.clock.now());
+  // Never store a weaker result than the one already held for this review (M6-13).
+  const check = keepEarlierFindings(await checkIndependence(tw, latest, deps.clock.now()), stored, latest);
   await deps.kv.set(independenceKey(issue.issueId), check);
   // The audit trail gets each finding once: after every answer the check runs again, and only findings that are
   // new for this review are written (seen live on Dec 4: three cumulative notes for three rebuttals).

@@ -41,7 +41,7 @@ export class StepError extends Error {
 /** Space keys this app may create, in order (prefixed so it never touches another app's or the spikes' data). */
 export const DEMO_SPACE_KEYS = ['ADVTERMS', 'ADVTERMS2', 'ADVTERMS3', 'ADVTERMS4', 'ADVTERMS5'] as const;
 export const DEMO_SPACE_NAME = 'Advocate demo terms';
-export const DEMO_SPACE_DESCRIPTION = 'Policy wording for The Advocate demo. Created by the app; safe to delete with Remove demo.';
+export const DEMO_SPACE_DESCRIPTION = 'Policy wording for The Advocate demo. Created by the app; to remove it, uninstall the app, then delete this space.';
 /** Statuses that mean "Confluence is not available to this identity": take the bundled rung of the ladder. */
 const UNAVAILABLE = new Set([0, 401, 403, 404]);
 

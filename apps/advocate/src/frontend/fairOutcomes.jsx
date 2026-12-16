@@ -1,4 +1,4 @@
-// Fair Outcomes project page (jira:projectPage `fair-outcomes`, UI Kit): outcomes, clauses, backtest, wording changes
+// Fair Outcomes project page (jira:projectPage `fair-outcomes`, UI Kit): outcomes, clauses, backtest, wording changes, vulnerable customers
 // and the board pack. The backtest says plainly that the demo labels are seeded: it shows the mechanism, not accuracy.
 import React, { useCallback, useEffect, useState } from 'react';
 import ForgeReconciler, { Box, Button, DynamicTable, Heading, Inline, Link, Lozenge, SectionMessage, Spinner, Stack, Tab, TabList, TabPanel, Tabs, Text, xcss } from '@forge/react';
@@ -170,6 +170,47 @@ function WordingChanges({ v }) {
   );
 }
 
+function VulnerableCustomers({ v }) {
+  const u = v.vulnerable;
+  if (!u) return <SectionMessage appearance="information"><Text>Not available for this project yet.</Text></SectionMessage>;
+  const phrase = (g) => (g.declinedOfDecided ? `${g.declinedOfDecided.declined} of ${g.declinedOfDecided.decided} decided claim${g.declinedOfDecided.decided === 1 ? '' : 's'} declined` : 'no decided claims');
+  const line = (key, label, g) => ({
+    key,
+    cells: [
+      { key: 'g', content: label },
+      { key: 'n', content: g.claims },
+      { key: 'o', content: g.open },
+      { key: 'd', content: g.declined },
+      { key: 's', content: g.settled },
+      { key: 'r', content: phrase(g) },
+      { key: 'a', content: gbp(g.amountMinor) },
+    ],
+  });
+  return (
+    <Stack space="space.200">
+      <Text>
+        Outcomes for customers the handler flagged as possibly vulnerable, next to every other customer, so a person can see whether they fare
+        as well (the Consumer Duty asks firms to monitor this). The flag is the handler's yes/no ("The customer may be vulnerable"), not a
+        vulnerability assessment. A difference is something to look at, not a finding, and it changes no score or gate.
+      </Text>
+      {u.flagged.claims === 0 ? (
+        <SectionMessage appearance="information"><Text>No claim has a customer flagged as possibly vulnerable.</Text></SectionMessage>
+      ) : (
+        <Stack space="space.150">
+          <DynamicTable
+            caption="Customers flagged as possibly vulnerable, and everyone else"
+            head={{ cells: [{ key: 'g', content: 'Customers' }, { key: 'n', content: 'Claims' }, { key: 'o', content: 'Open' }, { key: 'd', content: 'Declined' }, { key: 's', content: 'Settled' }, { key: 'r', content: 'Declines among decided claims' }, { key: 'a', content: 'Claim value' }] }}
+            rows={[line('f', 'Flagged as possibly vulnerable', u.flagged), line('o', 'Everyone else', u.others)]}
+          />
+          {u.small ? <Text color="color.text.subtle">Fewer than 10 decided claims are flagged, so a difference in rates means little on its own.</Text> : null}
+          <Text>Declined claims with a flagged customer (consider for review): {claimKeys(u.declinedFlagged.map((issueKey) => ({ issueKey })))}</Text>
+          {u.openFlagged.length ? <Text>Open claims with a flagged customer: {claimKeys(u.openFlagged.map((issueKey) => ({ issueKey })))}</Text> : null}
+        </Stack>
+      )}
+    </Stack>
+  );
+}
+
 function App() {
   const [view, setView] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -200,16 +241,18 @@ function App() {
           <Tab>Clauses</Tab>
           <Tab>Backtest</Tab>
           <Tab>Wording changes</Tab>
+          <Tab>Vulnerable customers</Tab>
           <Tab>Board pack</Tab>
         </TabList>
         <TabPanel><Box padding="space.200"><Outcomes v={v} /></Box></TabPanel>
         <TabPanel><Box padding="space.200"><Clauses v={v} /></Box></TabPanel>
         <TabPanel><Box padding="space.200"><Backtest v={v} /></Box></TabPanel>
         <TabPanel><Box padding="space.200"><WordingChanges v={v} /></Box></TabPanel>
+        <TabPanel><Box padding="space.200"><VulnerableCustomers v={v} /></Box></TabPanel>
         <TabPanel>
           <Box padding="space.200">
             <Stack space="space.150">
-              <Text>Publishes these figures as a Confluence page your board or risk committee can read: outcomes, the clauses behind declines, the backtest and the wording changes.</Text>
+              <Text>Publishes these figures as a Confluence page your board or risk committee can read: outcomes, the clauses behind declines, the backtest, the wording changes and outcomes for customers flagged as possibly vulnerable.</Text>
               <Inline space="space.100" alignBlock="center">
                 <Button appearance="primary" isDisabled={busy} onClick={publish}>Generate board pack</Button>
                 {busy ? <Spinner size="small" label="Publishing" /> : null}

@@ -19,7 +19,7 @@ const ServiceReceipt: React.FC = () => (
   <NarratedVideo narration={srNarration as Narration} scenes={SR_SCENES} glow={ACCENT.sr.glow} accent={ACCENT.sr.main} brand="Service Receipt" extra={SR_EXTRA} lives={SR_LIVES} />
 );
 const Advocate: React.FC = () => (
-  <NarratedVideo narration={advNarration as Narration} scenes={ADV_SCENES} glow={ACCENT.adv.glow} accent={ACCENT.adv.main} brand="The Advocate" extra={ADV_EXTRA} lives={ADV_LIVES} />
+  <NarratedVideo narration={advNarration as Narration} scenes={ADV_SCENES} glow={ACCENT.adv.glow} accent={ACCENT.adv.main} brand="The Advocate" brandFrom={260} extra={ADV_EXTRA} lives={ADV_LIVES} />
 );
 
 const FreshInstall: React.FC = () => (

@@ -120,6 +120,27 @@ export async function checkIndependence(tw: TwgCall | undefined, review: ReviewL
   return { ...base, status: 'CHECKED', findings, message: `${summary(findings)}${tail}` };
 }
 
+/**
+ * A new check never weakens the stored one for the same review (SECURITY.md, DECISIONS.md M6-13). A shared-team
+ * finding from the stored check that still holds (same argument, same person, same answer) is kept when the new
+ * check is UNAVAILABLE (graph throttled, forbidden, teams the caller cannot see) or no longer sees the shared
+ * team. It clears only when the argument is answered again (reopened and answered); the new answer is then checked
+ * on its own, and a graph error on that check never blocks (M6-3).
+ */
+export function keepEarlierFindings(check: IndependenceCheck, stored: IndependenceCheck | null | undefined, review: ReviewLike): IndependenceCheck {
+  const have = new Set(check.findings.map((f) => `${f.kind}:${f.n}`));
+  const kept = liveFindings(review, stored).filter((f) => f.kind === 'SHARED_TEAM' && !have.has(`${f.kind}:${f.n}`));
+  if (kept.length === 0) return check;
+  const findings = [...check.findings, ...kept].sort((a, b) => a.n - b.n);
+  const ns = kept.map((f) => f.n);
+  const note = ` Kept from the earlier check: argument${ns.length === 1 ? '' : 's'} ${ns.join(', ')}; a later check cannot clear a finding, only answering the argument again can.`;
+  // Keep what the new check said after its findings (for example "Argument 6 not checked ..."), so nothing is lost.
+  const head = summary(check.findings);
+  const tail = check.message.startsWith(head) ? check.message.slice(head.length) : '';
+  const message = check.status === 'CHECKED' ? `${summary(findings)}${tail}${note}` : `${check.message} ${kept.map((f) => f.message).join(' ')}${note}`;
+  return { ...check, findings, message };
+}
+
 function summary(findings: readonly IndependenceFinding[]): string {
   if (findings.length === 0) return 'Independent review: no rebuttal came from the proposer or from someone in one of the proposer\'s Atlassian teams.';
   return findings.map((f) => f.message).join(' ');

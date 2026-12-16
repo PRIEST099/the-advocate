@@ -1,3 +1,5 @@
+> **Reading this log.** Entries are in date order and were written on the day. The Dec 3 builds showed the overturn risk as a percentage ("70%", "78%"); later builds call it a score out of 100, and no surface shows "%" or "chance" now (JUDGES.md, "What the score means"). Dates are deploy dates: production 3.8.0 was deployed and walked on Dec 12, and the public repo commit that carries it (8b8741a) is dated Dec 13, because the repo is exported after the checks pass.
+
 # M2 live verification: The Advocate (Dec 3 2026)
 
 - **App:** Advocate Core, `ari:cloud:ecosystem::app/2f229906-37a4-43bd-8f60-4980aec7405c`, environment `development` (version 2.0.0), installed on one-atlas-varf.atlassian.net in Jira and Confluence.
@@ -184,3 +186,36 @@ A person reading each screen will be slower than a script; our estimate is 15 to
 - Replay afterwards put CLM-1 and CLM-2 back to Open for the next person.
 
 **The agent on 3.8.0's code.** On one-atlas-varf (development 4.11.0, the same code as production 3.8.0), from CLM-3's page, The Advocate agent was asked "Can we decline CLM-1 yet?" and answered for CLM-1, not CLM-3: decline not allowed, the gate blocked because the case facts or terms changed after the review was built, score 70 out of 100, as CLM-1's panel shows on that site. A read only; the demo data was not changed. Not checked live: the agent's write (`answer-argument`) under the new edit check; `test/adversarial/writePermission.test.ts` covers it.
+
+# Dec 14 2026: production 3.9.0, walked on the Dec 9 site; Runs on Atlassian eligibility
+
+`forge eligibility -e production` (Forge CLI 16.0.0), run on Dec 14: "The version of your app [3.8.0] that's deployed to [production] is eligible for the Runs on Atlassian program." The app makes no calls outside Atlassian (no `external` permissions in `manifest.yml`).
+
+**What 3.9.0 adds** (development 4.12.0 on one-atlas-varf, production 3.9.0): a later four-eyes check can no longer clear a shared-team finding (`DECISIONS.md` M6-13), and the Fair Outcomes **Vulnerable customers** tab and board-pack section (M6-14). Both deploys reported "eligible for the Runs on Atlassian program". On one-atlas-varf the new tab was opened read-only (4 flagged claims next to 26 others); its demo data was not changed.
+
+**Walk on advocate-walk-dec9** (second account, production 3.9.0, scripted over CDP), 07:59:43 to 08:04:48 UTC, **5 min 05 s** from Replay to the published board pack:
+- Start here: 3 of 3 checks ready. Replay: CLM-1, CLM-2, CLM-3 already Open (left so on Dec 12).
+- CLM-1 to Decline proposed through Jira's status menu: verdict first, "Decline blocked: 3 of 3 arguments unanswered"; agreed E3, cited E4; **78/100**, three arguments. Declined refused: "The Advocate: this decline cannot go out yet. 3 arguments unanswered (1, 2, 3)." Show what changed: "Not in this edition." for E3.
+- Concede 1 (written as the installing admin under the 3.8.0 edit check): "1 decisive argument conceded (1)", Declined refused again; Settle: status Settled and the customer letter drafted.
+- CLM-2: **75/100** (clause absent, four earlier cases, a possibly vulnerable customer). Three rebuttals, argument 1 with `RENEWAL-SCHEDULE-2024`: "A decline would be allowed", 0/100, three "Not an independent review: the proposer rebutted argument N themselves." notes. Declined went through.
+- Fair Outcomes: Open 1 (£3,121), Declined 14 (£38,509), Settled 15 (£124,068), All 30 (£165,698). Backtest: "8 of 9 overturned flagged, 2 false alarms (seeded labels)". **Vulnerable customers:** flagged 4 claims, 1 open, 1 declined, 2 settled, "1 of 3 decided claims declined", £19,136; everyone else 26, "13 of 26 decided claims declined", £146,562; "Fewer than 10 decided claims are flagged"; declined for review: CLM-2; open: CLM-3.
+- Generate board pack: page 1245185 published, with the Wording changes and "Customers flagged as possibly vulnerable" sections.
+- `forge logs -e production --since 10m`: 12 INFO lines, no warnings or errors. The site was then Replayed (after gallery screenshots) and left ready.
+
+Not checked live: the Rovo agent on 3.9.0 (this site has no Rovo, and one-atlas-varf's demo data stays as it is), and the agent's write (`answer-argument`) under the edit check. A step of the walk helper clicked the per-argument Rebut button instead of the form's once; re-sent, it went through. That was the helper, not the app.
+
+# Dec 14 2026 (later): production 3.10.0, review fixes, re-walked
+
+An independent review of the 3.9.0 changes found two details (`DECISIONS.md` M6-15): a kept four-eyes finding dropped the new check's "Argument N not checked" note, and the board pack's vulnerable-customers section rounded to whole pounds while the rest of the page shows pence. Both fixed; `npm run verify` 7 of 7, 1,281 tests. Deployed production 3.10.0 and development 4.13.0 (code only; one-atlas-varf's demo data untouched). `forge eligibility -e production`: "The version of your app [3.10.0] that's deployed to [production] is eligible for the Runs on Atlassian program." `forge install list`: advocate-walk-dec9 (production) and one-atlas-varf (development) both Up-to-date.
+
+**Walk on advocate-walk-dec9** (second account, production 3.10.0, scripted over CDP, after a Replay), 08:37:39 to 08:41:34 UTC, 3 min 55 s from the Start here check to the published board pack:
+- Start here: "3 of 3 checks ready".
+- CLM-1: "Decline blocked: 3 of 3 arguments unanswered", Agreed E3, Cited E4, 78/100. Declined refused: "3 arguments unanswered (1, 2, 3). Rebut or concede each one." Concede 1: "Decline blocked: decisive argument 1 conceded"; Declined refused again: "1 decisive argument conceded (1). Settle, or correct the cited clause and run the review again." Settled through Jira's status menu (not the panel's Settle button, so no letter was drafted this time; the letter code did not change since 3.9.0).
+- CLM-2: 75/100; three rebuttals (argument 1 with evidence reference RENEWAL-SCHEDULE-2024): "A decline would be allowed", 0/100, three "Not an independent review: the proposer rebutted argument N themselves." Declined went through.
+- Fair Outcomes: Open 1 (£3,121), Declined 14 (£38,509), Settled 15 (£124,068), All 30 (£165,698). Backtest "8 of 9 overturned flagged, 2 false alarms (seeded labels)". Vulnerable customers: flagged 4 (1 open, 1 declined, 2 settled, "1 of 3 decided claims declined", £19,136), everyone else 26 ("13 of 26 decided claims declined", £146,562).
+- Board pack: page 1277953, with the Wording changes section and the vulnerable section, now in pence: £19,135.75 and £146,561.75, which add up to the core pack's £165,697.50 (the tabs round to whole pounds).
+- Production logs, last 10 minutes: 15 INFO lines, no errors. Then Replay: CLM-1 and CLM-2 back to Open, CLM-3 already Open.
+
+Earlier the same morning (08:28 to 08:33 UTC) steps 2 to 5 were run once more on 3.9.0 to re-record the Fair Outcomes clip for the video with the end-of-walk figures, then Replayed.
+
+Still not checked live: the Rovo agent on 3.9.0 or 3.10.0 (the agent's own code is unchanged since 3.8.0, which was checked on Dec 12), and the agent's write under the edit check.

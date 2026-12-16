@@ -5,6 +5,7 @@ vi.mock('@forge/api', () => ({ route: (s: TemplateStringsArray, ...v: unknown[])
 import { DEMO_CASES, DEMO_PRECEDENTS, HOME_PLUS_TERMS_KEY, homePlusIndex } from '../../src/core/demo/fixtures';
 import { boardPack } from '../../src/core/report/boardPack';
 import { ENGINE_VERSION } from '../../src/core/version';
+import { vulnerableSection } from '../../src/report/vulnerableOutcomes';
 import { fairOutcomes, publishBoardPack } from '../../src/usecases/fairOutcomes';
 import type { CaseDeps } from '../../src/usecases/caseReview';
 import { wordingChangesSection } from '../../src/report/wordingImpact';
@@ -100,7 +101,8 @@ describe('Fair Outcomes: Wording changes', () => {
       outcomes: v.outcomes,
       backtest: { result: v.backtest!.result, threshold: v.backtest!.threshold, labelsSource: v.backtest!.labelsSource },
     });
-    expect(storage).toBe(`${core}\n${wordingChangesSection(v.wording!)}`);
+    expect(storage).toBe(`${core}\n${wordingChangesSection(v.wording!)}\n${vulnerableSection(v.vulnerable)}`);
+    expect(storage).toContain('<h2>Customers flagged as possibly vulnerable</h2>');
     expect(storage).toContain('<h2>Wording changes</h2>');
     expect(storage).toContain('past declines that cite wording from after the edition the customer agreed to (consider for review)');
   });
@@ -123,5 +125,6 @@ describe('Fair Outcomes: Wording changes', () => {
     const storage = w.confluence.pages.get(r.pageId)!.versions[0]!.storage;
     expect(storage).toContain('<h2>Backtest</h2>');
     expect(storage).not.toContain('Wording changes');
+    expect(storage).toContain('<h2>Customers flagged as possibly vulnerable</h2>');
   });
 });

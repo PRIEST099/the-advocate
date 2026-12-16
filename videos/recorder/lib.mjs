@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 export const HERE = dirname(fileURLToPath(import.meta.url));
 export const PROFILE = join(HERE, '.chrome'); // the signed-in Chrome profile: never commit or share this folder
 export const OUT = resolve(HERE, '..', 'public', 'rec');
-export const SITE = 'https://one-atlas-varf.atlassian.net';
+export const SITE = process.env.REC_SITE || 'https://one-atlas-varf.atlassian.net'; // REC_SITE: record on another test site
 export const VIEW = { width: 1280, height: 720 }; // shown at 1.5x, so the 1920x1080 video reads like a zoomed screen
 
 const CURSOR = `(() => {
@@ -102,17 +102,20 @@ export async function show(locator, wait = 1100) {
  * launches itself, so the recorder never launches one: it opens a new tab in that window, sets a 1280x720 view at
  * 1.5x, and closes only its own tab at the end.
  */
-export async function open() {
-  const browser = await chromium.connectOverCDP('http://127.0.0.1:9333');
+export async function open({ site = true } = {}) {
+  // REC_PORT picks the signed-in Chrome to attach to (start-chrome.sh opens 9333).
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.REC_PORT || 9333}`);
   const ctx = browser.contexts()[0];
   await ctx.addInitScript(CURSOR);
   const page = await ctx.newPage();
-  // Read the owner's display name once (in memory only) and redact it in every frame from now on.
-  await page.goto(`${SITE}/rest/api/3/myself`, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  let displayName = '';
-  try { displayName = JSON.parse(await page.locator('body').innerText()).displayName ?? ''; } catch {}
-  if (!displayName) throw new Error('could not read the display name to redact; not recording');
-  await ctx.addInitScript({ content: redactScript(displayName) });
+  if (site) {
+    // Read the owner's display name once (in memory only) and redact it in every frame from now on.
+    await page.goto(`${SITE}/rest/api/3/myself`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    let displayName = '';
+    try { displayName = JSON.parse(await page.locator('body').innerText()).displayName ?? ''; } catch {}
+    if (!displayName) throw new Error('could not read the display name to redact; not recording');
+    await ctx.addInitScript({ content: redactScript(displayName) });
+  }
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: VIEW.width, height: VIEW.height, deviceScaleFactor: 1.5, mobile: false });
   await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => {});

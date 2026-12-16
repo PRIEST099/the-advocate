@@ -1,6 +1,8 @@
 {
   "id": "adv",
   "voice": "af_bella",
+  "speed": 1.15,
+  "sounds": [{ "word": "AI", "from": "ˌeɪˈaɪ", "to": "ˈeɪː ˈaɪ" }],
   "scenes": [
     {
       "id": "hook",
@@ -40,8 +42,8 @@
       "id": "intro",
       "lines": [
         {
-          "cap": "The Advocate is an app for Jira and Confluence.",
-          "say": "The Advocate is an app for Jira and Confluence."
+          "cap": "The Advocate is an app for Jira and Confluence, for claims handlers and complaints teams at UK home insurers.",
+          "say": "The Advocate is an app for Jira and Confluence, for claims handlers and complaints teams at U K home insurers."
         },
         {
           "cap": "Before a claim is declined, it builds the strongest honest case for the customer.",
@@ -170,6 +172,10 @@
         {
           "cap": "And one click publishes a board pack to Confluence.",
           "say": "And one click publishes a board pack to Confluence."
+        },
+        {
+          "cap": "Two newer tabs list past declines that quote newer wording, and compare outcomes for customers who may be vulnerable.",
+          "say": "Two newer tabs list past declines that quote newer wording, and compare outcomes for customers who may be vulnerable."
         }
       ]
     },
@@ -177,12 +183,12 @@
       "id": "proof",
       "lines": [
         {
-          "cap": "We also tested it on 72 real ombudsman decisions it had never seen, sealed and committed before the engine ran.",
-          "say": "We also tested it on seventy-two real ombudsman decisions it had never seen, sealed and committed before the engine ran."
+          "cap": "We also tested it on 72 real ombudsman decisions it had never seen, labelled by AI agents, then sealed and committed before the engine ran.",
+          "say": "We also tested it on seventy-two real ombudsman decisions it had never seen, labelled by AI agents, then sealed and committed before the engine ran."
         },
         {
-          "cap": "On wording disputes it flagged 5 of the 7 overturned declines, 3 of them right at the threshold. Across all 72, it flagged 7 of 24 overturns, with no false alarm in the latest round. Every case is published, misses and false alarms included.",
-          "say": "On wording disputes, it flagged five of the seven overturned declines, three of them right at the threshold. Across all seventy-two, it flagged seven of twenty-four overturns, with no false alarm in the latest round. Every case is published, misses and false alarms included."
+          "cap": "On wording disputes it flagged 5 of the 7 overturns, 3 of them right at the threshold. Across all 72: 7 of 24 overturns, and 5 false alarms in 48. Every case is published, misses and false alarms included.",
+          "say": "On wording disputes, it flagged five of the seven overturns, three of them right at the threshold. Across all seventy-two: seven of twenty-four overturns, and five false alarms in forty-eight. Every case is published, misses and false alarms included."
         }
       ]
     },
@@ -190,8 +196,8 @@
       "id": "rovo",
       "lines": [
         {
-          "cap": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer.",
-          "say": "An admin connects it once. From then on, each review also goes into the Teamwork Graph, visible only to the people on the case. And the panel checks whether the person who answered is independent of the proposer."
+          "cap": "An admin connects it once, and each review goes into the Teamwork Graph, visible only to the people on the case. Then the panel checks whether the person who answered is independent of the proposer.",
+          "say": "An admin connects it once, and each review goes into the Teamwork Graph, visible only to the people on the case. Then the panel checks whether the person who answered is independent of the proposer."
         },
         {
           "cap": "Or handlers just ask the app's Rovo agent. It answers from the case, checks a decline letter, and records an answer once they confirm.",
@@ -207,8 +213,8 @@
           "say": "Under the hood: a Jira workflow gate, Confluence page history, J Q L fields, the Teamwork Graph, and Rovo with M C P, all on Atlassian Forge."
         },
         {
-          "cap": "No AI decides a claim. Plain, published rules, over 1,100 automated tests, and every argument shows its source.",
-          "say": "No A I decides a claim. Plain, published rules, over eleven hundred automated tests, and every argument shows its source."
+          "cap": "No AI decides a claim. Plain, published rules, 1,281 automated tests, and every argument shows its source.",
+          "say": "No AI decides a claim. Plain, published rules, twelve hundred and eighty-one automated tests, and every argument shows its source."
         }
       ]
     },
