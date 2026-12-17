@@ -5,7 +5,7 @@ The story below is the text pasted into Devpost (the root `DEVPOST-STORY-advocat
 **Category:** Apps for Specialized Industries (insurance claims and complaints)
 **Tagline:** Before a claim is declined, hear the customer's side, argued from the wording they actually agreed to.
 **Video:** https://youtu.be/fwq5U7TkDtg (4:54, public; file `videos/out/the-advocate.mp4`)
-**Built with (Devpost tags):** Atlassian Forge, Jira, Jira Service Management, Confluence, Forge SQL, Forge KVS, Forge UI Kit, Rovo, Teamwork Graph, TypeScript, React, Vitest, fast-check.
+**Built with (Devpost tags):** Atlassian Forge, Jira, Jira Service Management, Confluence, Forge SQL, Forge KVS, Forge UI Kit, Rovo, Rovo MCP server, Teamwork Graph, TypeScript, React, Vitest, fast-check.
 
 ---
 
