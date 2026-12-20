@@ -6,7 +6,7 @@
 
 An Atlassian Forge app for insurance claims: before a claim is declined, it builds the customer's side of the case from the policy wording they actually agreed to (read from Confluence page history), and Jira will not let the decline go out until every argument is answered. It runs entirely on Atlassian (no outside services).
 
-- **Video (4:54):** https://youtu.be/fwq5U7TkDtg
+- **Video (4:57):** https://youtu.be/SLvrezW7iW0
 - **Try it:** [apps/advocate/JUDGES.md](apps/advocate/JUDGES.md) (install link and a 6-step solo path with Replay). Measured on a brand-new site: 12 min 15 s from install link to board pack on production 3.7.0, Dec 9 (allow 15 to 20 minutes).
 - **No Atlassian site? Run it locally (about 1 minute):** see [Try it without a site](#try-it-without-a-site) below. It prints the CLM-1 review and replays the judge path on the real engine, with no login and no network.
 - **The write-up:** [apps/advocate/SUBMISSION.md](apps/advocate/SUBMISSION.md).

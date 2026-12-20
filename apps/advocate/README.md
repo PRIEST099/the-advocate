@@ -2,7 +2,7 @@
 
 A gate for adverse decisions made against versioned terms: before a claim or complaint is declined, a deterministic engine builds the customer's case, and Jira refuses the decline until a human rebuts or concedes every argument. Design: `ARCHITECTURE.md`; decisions taken while building: `DECISIONS.md`.
 
-**Judges: start with [JUDGES.md](JUDGES.md)** (install, the solo-judge path with Replay, why each permission, honest limits). Video (4:54): https://youtu.be/fwq5U7TkDtg. The live run log (installs, timed walks and the Rovo agent checks) is in [M2-LIVE.md](M2-LIVE.md); outside sources are in [SOURCES.md](SOURCES.md).
+**Judges: start with [JUDGES.md](JUDGES.md)** (install, the solo-judge path with Replay, why each permission, honest limits). Video (4:57): https://youtu.be/SLvrezW7iW0. The live run log (installs, timed walks and the Rovo agent checks) is in [M2-LIVE.md](M2-LIVE.md); outside sources are in [SOURCES.md](SOURCES.md).
 
 ## Forge app: build and check
 

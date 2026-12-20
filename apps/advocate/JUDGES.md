@@ -4,7 +4,7 @@
 
 **Why it matters:** many wrongful declines come from quoting the wrong version of the terms: the wording live today instead of the edition the customer actually agreed to. They get overturned months later by an ombudsman, at real cost to the customer and the firm. The terms already live in Confluence, with full page history, and the cases live in Jira. The Advocate reads both and puts a gate in the workflow. Every outside figure the submission uses, with its link and the quoted line: [SOURCES.md](SOURCES.md).
 
-**Video (4:54):** https://youtu.be/fwq5U7TkDtg · **Install:** see Install below (Jira with JSM, Confluence, an organization admin; measured 12 min 15 s from install link to board pack on a brand-new site on production 3.7.0 (Dec 9), allow 15 to 20 minutes).
+**Video (4:57):** https://youtu.be/SLvrezW7iW0 · **Install:** see Install below (Jira with JSM, Confluence, an organization admin; measured 12 min 15 s from install link to board pack on a brand-new site on production 3.7.0 (Dec 9), allow 15 to 20 minutes).
 
 **No Atlassian site?** [Run it locally](#no-atlassian-site-run-it-locally) in about a minute: the CLM-1 review and the judge path on the real engine, and the 1,281 tests, with no login.
 
