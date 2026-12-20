@@ -1,5 +1,7 @@
 # 07 - Forge UI (UI Kit vs Custom UI), module syntax, REST recipes
 
+> **Build-time research notes, dated Dec 2 2026** (written before the build started, from the docs as they stood that day). Kept because the app's ARCHITECTURE.md refers to them; what the app actually does is described under `apps/`.
+
 Verified 2026-12-02 against live docs, the Jira v3 and Confluence v2 OpenAPI specs, and npm. `UNVERIFIED` = no primary source found; test on a dev site. Doc base `D` = https://developer.atlassian.com/platform/forge, modules `M` = `D`/manifest-reference/modules.
 
 ## 1. Packages (npm today)

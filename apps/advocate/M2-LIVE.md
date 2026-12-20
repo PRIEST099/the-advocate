@@ -1,4 +1,4 @@
-> **Reading this log.** Entries are in date order and were written on the day. The Dec 3 builds showed the overturn risk as a percentage ("70%", "78%"); later builds call it a score out of 100, and no surface shows "%" or "chance" now (JUDGES.md, "What the score means"). Dates are deploy dates: production 3.8.0 was deployed and walked on Dec 12, and the public repo commit that carries it (8b8741a) is dated Dec 13, because the repo is exported after the checks pass.
+> **Reading this log.** Entries are in date order and were written on the day. The Dec 3 builds showed the overturn risk as a percentage ("70%", "78%"); later builds call it a score out of 100, and no surface shows "%" or "chance" now (JUDGES.md, "What the overturn risk score is"). Dates are deploy dates: production 3.8.0 was deployed and walked on Dec 12, and the public repo commit that carries it (8b8741a) is dated Dec 13, because the repo is exported after the checks pass.
 
 # M2 live verification: The Advocate (Dec 3 2026)
 

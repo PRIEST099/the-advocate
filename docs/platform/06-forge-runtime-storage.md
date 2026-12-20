@@ -1,5 +1,7 @@
 # 06 — Forge core platform, runtime, storage (verified 2026-12-02)
 
+> **Build-time research notes, dated Dec 2 2026** (written before the build started, from the docs as they stood that day). Kept because the app's ARCHITECTURE.md refers to them; what the app actually does is described under `apps/`.
+
 `D` = `https://developer.atlassian.com/platform/forge`. "src" = read from the published npm tarball. Anything not confirmed is marked **UNVERIFIED**.
 
 ## 1. Toolchain

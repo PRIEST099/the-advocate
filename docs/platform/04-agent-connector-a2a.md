@@ -1,5 +1,7 @@
 # 04 — Forge Remote Agents (`rovo:agentConnector`, A2A 1.0)
 
+> **Build-time research notes, dated Dec 2 2026** (written before the build started, from the docs as they stood that day). Kept because the app's ARCHITECTURE.md refers to them; what the app actually does is described under `apps/`.
+
 Verified 2026-12-02 against live docs + starter repo. "UNVERIFIED" = not confirmed in a primary source.
 
 **Sources**

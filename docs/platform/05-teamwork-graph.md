@@ -1,5 +1,7 @@
 # 05 — Teamwork Graph (TWG) for Forge: verified build notes
 
+> **Build-time research notes, dated Dec 2 2026** (written before the build started, from the docs as they stood that day). Kept because the app's ARCHITECTURE.md refers to them; what the app actually does is described under `apps/`.
+
 Verified 2026-12-02 against developer.atlassian.com, npm tarballs and Atlassian's Bitbucket samples. `[C]` = community-reported, not in official docs. `UNVERIFIED` = could not confirm.
 Docs root: https://developer.atlassian.com/platform/teamwork-graph/ · Changelog: https://developer.atlassian.com/platform/teamwork-graph/changelog/
 

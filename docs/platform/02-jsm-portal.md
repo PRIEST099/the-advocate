@@ -1,5 +1,7 @@
 # 02 — JSM portal Forge modules, customer context, servicedeskapi (verified 2026-12-02)
 
+> **Build-time research notes, dated Dec 2 2026** (written before the build started, from the docs as they stood that day). Kept because the app's ARCHITECTURE.md refers to them; what the app actually does is described under `apps/`.
+
 Legend: **[V]** verified in official docs/API today · **[C]** community/staff thread only · **UNVERIFIED** = not confirmed, test before relying on it.
 Doc root: `https://developer.atlassian.com` (abbreviated `DAC` below).
 

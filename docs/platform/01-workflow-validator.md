@@ -1,5 +1,7 @@
 # 01 - Jira workflow rules in Forge (validator / condition / post function)
 
+> **Build-time research notes, dated Dec 2 2026** (written before the build started, from the docs as they stood that day). Kept because the app's ARCHITECTURE.md refers to them; what the app actually does is described under `apps/`.
+
 Verified 2026-12-02 against live docs + the Jira REST v3 OpenAPI spec. `UNVERIFIED` = not confirmed by a primary source. "3P" = corroborated only by public third-party code, test on a dev site.
 
 Sources (short names used below):

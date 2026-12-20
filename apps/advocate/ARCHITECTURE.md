@@ -278,7 +278,7 @@ Seeding creates no customers, sends no mentions and never emails anyone.
 
 | | Scope | Verified by |
 |---|---|---|
-| **M1** | All of `src/core`, packs, fixtures, trap suite, property tests, `npm run demo:cli` | `npm test` green with no Atlassian login: 150+ tests, 20 traps, 95% core coverage; CLI prints the `CLM-1` review (3 arguments, 78%) and the backtest. No network after `npm ci`; any Node from 22.12 up (vitest 5 needs 22.12; only the Forge CLI needs 24, so `engines` is not strict); `test/integration` is excluded; CI never runs `forge lint` |
+| **M1** | All of `src/core`, packs, fixtures, trap suite, property tests, `npm run demo:cli` | `npm test` green with no Atlassian login: 150+ tests, 20 traps, 95% core coverage; CLI prints the `CLM-1` review (3 arguments, a score of 78/100) and the backtest. No network after `npm ci`; Node 22.12+, 24 or 26 (vitest 5 needs one of these; only the Forge CLI needs 24, so `engines` is not strict); `test/integration` is excluded; CI never runs `forge lint` |
 | **M2** | Composed manifest, migrations, ports and adapters, Confluence seed and index, Admin Preflight and Terms | Dev deploy: "5 versions read, 4 editions, hashes match" |
 | **M3** | Panel, review and answer use cases, entity property, risk field | Hand-made issue: facts, run, diff, concede, audit trail |
 | **M4** | Validator, workflow ladder, product trigger, panel gate | `test/integration/gate.ts`: REST transition returns 400 with the message, then 204 |

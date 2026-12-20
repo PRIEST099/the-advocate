@@ -1,5 +1,7 @@
 # 03 — Rovo in Forge: `rovo:agent`, `action`, `rovo:skill`, `rovo:mcp`
 
+> **Build-time research notes, dated Dec 2 2026** (written before the build started, from the docs as they stood that day). Kept because the app's ARCHITECTURE.md refers to them; what the app actually does is described under `apps/`.
+
 Verified 2 Dec 2026 against live docs, the Forge changelog, npm, and by running the CLI's own validator locally. "DOCS" = developer.atlassian.com/platform/forge. Anything not confirmed is marked **UNVERIFIED**.
 
 ## 0. Toolchain (checked with `npm view`)

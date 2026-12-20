@@ -6,9 +6,11 @@
 
 **Video (4:54):** https://youtu.be/fwq5U7TkDtg · **Install:** see Install below (Jira with JSM, Confluence, an organization admin; measured 12 min 15 s from install link to board pack on a brand-new site on production 3.7.0 (Dec 9), allow 15 to 20 minutes).
 
+**No Atlassian site?** [Run it locally](#no-atlassian-site-run-it-locally) in about a minute: the CLM-1 review and the judge path on the real engine, and the 1,281 tests, with no login.
+
 ## Proof from outside
 
-**72 published UK Financial Ombudsman decisions, tested in three sealed rounds.** A separate agent labelled each outcome from the published decision, and the cases and their hashes were committed before the engine ran. In rounds 1 and 2, encoders recorded only the facts on file when the claim was declined (they could read the whole decision, and two verifiers checked every file for leaks). Round 3 was stricter: encoders read only the text before the ombudsman's findings (in five cases that text still carried some reasoning, all disclosed), and the labels stayed private, sealed by hash, until the predictions were public. The predictions were pushed 3 hours 7 minutes after the seal. Every case is published with the engine's answer: [round 1](evaluation/fos/RESULTS.md), [round 2](evaluation/fos2/RESULTS.md), [round 3](evaluation/fos3/RESULTS.md).
+**72 published UK Financial Ombudsman decisions (general insurance: 46 home, 9 travel, 6 pet, 6 legal expenses, 5 motor), tested in three sealed rounds.** A separate agent labelled each outcome from the published decision, and the cases and their hashes were committed before the engine ran. In rounds 1 and 2, encoders recorded only the facts on file when the claim was declined (they could read the whole decision, and two verifiers checked every file for leaks). Round 3 was stricter: encoders read only the text before the ombudsman's findings (in five cases that text still carried some reasoning, all disclosed), and the labels stayed private, sealed by hash, until the predictions were public. The predictions were pushed 3 hours 7 minutes after the seal. Every case is published with the engine's answer: [round 1](evaluation/fos/RESULTS.md), [round 2](evaluation/fos2/RESULTS.md), [round 3](evaluation/fos3/RESULTS.md).
 
 | | |
 |---|---|
@@ -19,6 +21,7 @@
 
 - **What an error costs.** In the app, a false alarm costs the handler one written answer. A miss can cost the customer their claim.
 - **Who did the work.** The finders, encoders, labeller and verifiers were AI agents. The finders were briefed by group (the control and other-reason groups are defined by the outcome); the encoders and verifiers were briefed outcome-blind; a separate labeller read the outcome. All briefs are published (`evaluation/fos*/agent-briefs.js`), and so is every disclosure.
+- **Why this is hard to fake.** The cases and their outcomes are the ombudsman's published decisions, not cases we wrote; false alarms are counted on the upheld declines, not only hits on the overturns; and in `apps/advocate`, `npm run verify` re-checks every round's sealed hashes and scores, and `npm run verify:tags` re-makes each round's predictions from its seal tag; public CI runs both on every push.
 - **How to read the numbers.** The labels come from outside decisions, not a test set we wrote, and in round 3 they stayed private until our answers were public. Scores on test sets a team writes itself are usually higher; ours are harder to earn and harder to fake. The rounds are small, so treat every rate as rough.
 - **Reproduce** at the round's seal, because the engine has moved on since: `git checkout fos3-seal`, then in `apps/advocate`: `npx tsx evaluation/fos3/engine-fingerprint.ts && npx tsx evaluation/fos3/predict.ts`, and after checking out the latest commit (which adds the labels), `npx tsx evaluation/fos3/score.ts`. Use `fos2-seal` with `evaluation/fos2` and `fos1-seal` with `evaluation/fos` for the earlier rounds.
 
@@ -43,6 +46,36 @@ Each line is backed by the round's `PROTOCOL.md` and `RESULTS.md`.
 - **Site needs:** Jira with **Jira Service Management** (the demo creates a claims service project) and **Confluence** for the terms (without Confluence it falls back to bundled terms and says so). Rovo is optional and needed only for the agent. Codegeist demo sites (made with `forge site provision`) come with Rovo; our development site, one-atlas-varf, is one. On other sites, turning Rovo on may start usage-based billing. If you skip it, the agent's live answers are logged in `M2-LIVE.md` (Dec 4, Dec 9 and Dec 12) and shown in the video.
 - **Who installs:** an **organization admin**, because the app requests Teamwork Graph scopes. A site admin who is not an organization admin cannot install it.
 - **Teamwork Graph connection (optional, one click by an organization admin):** Atlassian Administration → **Connectors** → **Add connector** → "The Advocate case reviews" (under *Other*) → **Next** → give it a name → **Connect**. **Until someone connects it, nothing is written to the Teamwork Graph**; the Admin page's Teamwork Graph tab says "Not connected". Once connected, each case review is written as a Document linked to its work item, visible only to the people working the case (re-checked against Jira on every update), with no case facts, amounts, names or anything about vulnerability. **Verified live on Dec 4:** connected on one-atlas-varf, the reviews of CLM-1, CLM-2 and SPK-2 were accepted, and Rovo Search finds "Case review: CLM-1" (E3 agreed, E4 cited, clause 4.7). After connecting, the Teamwork Graph tab's **Push reviews now** writes the existing reviews at once.
+
+## No Atlassian site? Run it locally
+
+Node 22.12+, 24 or 26; no Atlassian account, no login, no network after `npm ci`. On a fresh clone (Dec 20) the whole block took under a minute.
+
+```bash
+git clone https://github.com/PRIEST099/the-advocate
+cd the-advocate/apps/advocate
+npm ci
+npm run demo:cli   # the CLM-1 review and the 7 judge-path steps, on the real engine
+npm test           # 1,281 tests
+```
+
+What `npm run demo:cli` prints, in part:
+
+```text
+CLM-1: Home Plus policy wording, claim £12,845.00
+  Agreed on 2023-09-14: edition E3 applies (basis AGREED_ON).
+  The decline cites clause 4.7 of edition E4. Diff: ABSENT.
+  Risk score 78/100, 3 arguments:
+    1. CLAUSE_ABSENT (weight 60, decisive) Clause 4.7 was not part of edition E3, the terms in force when the customer agreed. It was first added in E4.
+    2. PRECEDENT (weight 25) 3 earlier case(s) on clause 4.7 in this category were overturned or conceded.
+    3. EVIDENCE_GAP (weight 25) The decision asserts "leak-gradual" but no plumber-report is on file.
+...
+  Step 3. Transition to Declined: refused (UNANSWERED): 3 arguments unanswered (1, 2, 3). Rebut or concede each one.
+  Step 5. Concede 1. Declined: refused (DECISIVE_CONCEDED): 1 decisive argument conceded (1). Settle, or correct the cited clause and run the review again.
+  Step 6. ... Rebut the rest. Declined: allowed (ALLOW): Every argument has been answered. Current risk score 0.
+```
+
+The steps follow the solo path below (numbered differently, and step 6 also moves CLM-2's agreed date to show a stale review), but run on the engine code alone (`src/core`), not in Jira or Confluence: the refusals are the validator's answers, not Jira's on-screen message. Its backtest uses the 21 seeded demo claims, so it shows the mechanism, not accuracy; the outside evidence is the 72 ombudsman decisions above.
 
 ## Solo-judge path (one account, about 6 steps)
 
@@ -113,7 +146,7 @@ A number from 0 to 99, shown as N/100, that combines the hand-set weights of the
 ## Honest limits
 
 - **Seeded demo data.** The 30 claims, the 6 precedents and the backtest's outcome labels ("overturned" or "stood") are seeded by the app. "8 of 9 flagged" shows the mechanism on labels the author wrote, not accuracy; the page says so.
-- **Facts are partly entered by hand.** The agreed date and amounts are typed into the panel (or seeded). The cited clause and edition can come from the pasted decline letter: **Read the letter** matches its quoted words against every edition, and **Use these facts** fills them for the handler to confirm. Nothing reads a policy system yet, so a mistyped agreement date still misleads the engine.
+- **Facts are mostly entered by hand.** The agreed date and amounts are typed into the panel (or seeded). The cited clause and edition can come from the pasted decline letter: **Read the letter** matches its quoted words against every edition, and **Use these facts** fills them for the handler to confirm. Nothing reads a policy system yet, so a mistyped agreement date still misleads the engine.
 - **The score is not a probability**, and the weights are set by hand per argument type.
 - **Not legal advice.** It is decision support: the handler decides; The Advocate makes sure the customer's side was heard first.
 - **Install needs an organization admin** because of the Teamwork Graph scopes.
