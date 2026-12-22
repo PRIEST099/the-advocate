@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="%CSP%">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>The Advocate: change the date, change the case</title>
+<meta name="description" content="Move the date a customer agreed to their policy and watch a declined claim's case change. The Advocate's real engine, running in your browser. No login.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B3FD6'/%3E%3Cpath d='M9 23 16 8l7 15M12 18h8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>%CSS%</style>
+</head>
+<body>
+<a class="skip" href="#playground">Skip to the demo</a>
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand"><span class="mark" aria-hidden="true">A</span>The Advocate</span>
+    <nav aria-label="Project links">
+      <a href="#real-cases">72 real cases</a>
+      <a href="https://youtu.be/SLvrezW7iW0">Video</a>
+      <a href="https://github.com/PRIEST099/the-advocate">Code</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap hero">
+    <h1>Your claim is declined under clause 4.7. The policy you agreed to has no clause 4.7.</h1>
+    <p class="lead">The Advocate finds the wording a customer actually agreed to, argues their side, and stops the decline in Jira until every point is answered. Move the date below and watch the case change.</p>
+    <p class="fine">This page runs the app's own engine in your browser on made-up claims. It is not Jira: the app itself runs inside Jira and Confluence.</p>
+  </section>
+  <section class="wrap" id="playground" aria-label="Interactive demo"></section>
+  <section class="wrap block" id="letter" aria-labelledby="letter-h"></section>
+  <section class="wrap block" id="real-cases" aria-labelledby="cases-h"></section>
+  <section class="wrap block" aria-labelledby="about-h">
+    <h2 id="about-h">What is real on this page</h2>
+    <div class="cols">
+      <div>
+        <h3>The same as in the app</h3>
+        <ul>
+          <li>The engine: the files in <code>src/core</code>, unchanged. It works out the edition, compares the wording, writes the arguments, scores them and decides whether the decline may go out.</li>
+          <li>The rules for answering: a reason of 30 characters or more, no repeated reasons, and evidence for a decisive point.</li>
+          <li>The settlement letter, and the message Jira shows when it refuses.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Different here</h3>
+        <ul>
+          <li>There is no Jira, Confluence, Rovo or Forge on this page. In the app, the wording comes from Confluence page history and the gate is a Jira workflow validator.</li>
+          <li>The policy and the three claims are invented for the demo.</li>
+          <li>Here the review re-runs as you move the date. In the app, changing a fact makes the review out of date, and Jira refuses the decline until it is run again.</li>
+          <li>In the app an answered point can be reopened, and a project can insist that rebuttals come from someone independent of the person proposing the decline.</li>
+          <li>On CLM-3 this page puts the edited wording side by side. In the app the edited wording is quoted in the point, and the comparison uses the edition as issued.</li>
+          <li>Nothing is saved or sent. Reloading the page starts again.</li>
+        </ul>
+      </div>
+    </div>
+    <p><a href="https://github.com/PRIEST099/the-advocate/blob/main/apps/advocate/JUDGES.md">Install the app on your own Jira site</a> or <a href="https://youtu.be/SLvrezW7iW0">watch it in Jira</a>.</p>
+  </section>
+</main>
+<footer class="wrap foot"><span id="version"></span></footer>
+<noscript><p class="wrap">This demo needs JavaScript. The <a href="https://github.com/PRIEST099/the-advocate">code and results</a> are readable without it.</p></noscript>
+<script>%JS%</script>
+</body>
+</html>

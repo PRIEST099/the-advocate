@@ -16,12 +16,15 @@
     "manifest": "tsx scripts/compose-manifest.ts --variant core",
     "manifest:check": "tsx scripts/check-manifest.ts",
     "bundle:check": "node scripts/bundle-check.mjs",
+    "web:build": "node scripts/web-demo.mjs",
+    "web:check": "node scripts/web-demo.mjs --check",
     "verify": "node scripts/verify.mjs",
     "verify:tags": "node scripts/verify.mjs --tags"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "0.28.2",
     "fast-check": "^4.11.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",

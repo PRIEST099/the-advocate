@@ -4,6 +4,7 @@
 #                 fingerprint equal to the round 3 seal;
 #   verify:tags   each seal tag (fos1-seal, fos2-seal, fos3-seal) checked out into its own worktree, installed from
 #                 its own lock file, and its sealed engine re-making that round's committed predictions.json.
+#   web:check     the browser demo page (docs/index.html) rebuilt from source, byte for byte, and its figures checked.
 # It does not test the live Forge app, Jira or Confluence, or Rovo; those need a site and a login.
 # No schedule on purpose: it runs only when the code changes. Standard GitHub-hosted runners are free for public repos.
 name: verify
@@ -44,6 +45,10 @@ jobs:
 
       - name: Verify (tests, coverage gate, manifest, seals, scores, fingerprint)
         run: npm run verify
+
+      - name: Browser demo (docs/index.html is what src/core and web-demo build; its figures match the engine's)
+        if: ${{ !cancelled() }}
+        run: npm run web:check
 
       - name: Verify seal tags (each tag's own engine re-makes its predictions)
         if: ${{ !cancelled() }}
